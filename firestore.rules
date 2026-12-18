@@ -1,0 +1,198 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: is admin?
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // ─── Admins ──────────────────────────────────────────
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // ─── Users ───────────────────────────────────────────
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.totalXp == 0
+                    && request.resource.data.coins == 0
+                    && request.resource.data.gamesPlayed == 0
+                    && request.resource.data.status == 'active'
+                    && request.resource.data.username is string;
+      allow update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // ─── Questions ───────────────────────────────────────
+    match /questions/{qid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isAdmin()
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.options is list
+                    && request.resource.data.options.size() == 4
+                    && request.resource.data.correctIndex is int
+                    && request.resource.data.correctIndex >= 0
+                    && request.resource.data.correctIndex <= 3
+                    && request.resource.data.difficulty is int
+                    && request.resource.data.difficulty >= 1
+                    && request.resource.data.difficulty <= 3;
+      allow update: if request.auth != null && isAdmin();
+      allow delete: if request.auth != null && isAdmin();
+    }
+
+    // ─── Categories ──────────────────────────────────────
+    match /categories/{cid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── Events ──────────────────────────────────────────
+    match /events/{eid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── Announcements ───────────────────────────────────
+    match /announcements/{aid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── Game Config ───────────────────────────────────
+    match /game_config/{cid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && isAdmin()
+                    && request.resource.data.maintenance is bool
+                    && request.resource.data.adsEnabled is bool
+                    && request.resource.data.quizEnabled is bool
+                    && request.resource.data.forceUpdate is bool
+                    && request.resource.data.dailyRewardXp is number
+                    && request.resource.data.dailyRewardXp >= 0
+                    && request.resource.data.dailyRewardXp <= 10000
+                    && request.resource.data.dailyRewardCoins is number
+                    && request.resource.data.dailyRewardCoins >= 0
+                    && request.resource.data.dailyRewardCoins <= 10000;
+      allow update: if request.auth != null && isAdmin();
+    }
+
+    // ─── Versions ────────────────────────────────────────
+    match /versions/{platform} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── Leaderboards ────────────────────────────────────
+    match /leaderboards/{lid} {
+      allow read: if request.auth != null;
+
+      match /users/{uid} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.auth.uid == uid;
+        allow update: if request.auth != null && request.auth.uid == uid
+                      && request.resource.data.totalXp is int
+                      && request.resource.data.totalXp >= 0
+                      && request.resource.data.totalXp <= 10000000
+                      && request.resource.data.coins is int
+                      && request.resource.data.coins >= 0
+                      && request.resource.data.coins <= 10000000
+                      && request.resource.data.gamesPlayed is int
+                      && request.resource.data.gamesPlayed >= 0
+                      && request.resource.data.gamesPlayed <= 100000
+                      && request.resource.data.gamesWon is int
+                      && request.resource.data.gamesWon >= 0
+                      && request.resource.data.gamesWon <= request.resource.data.gamesPlayed
+                      && request.resource.data.bestScore is int
+                      && request.resource.data.bestScore >= 0
+                      && request.resource.data.bestScore <= 10000
+                      && request.resource.data.level is int
+                      && request.resource.data.level >= 1
+                      && request.resource.data.level <= 500;
+        allow delete: if false;
+      }
+    }
+
+    // ─── Game Sessions ───────────────────────────────────
+    match /game_sessions/{sid} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && isAdmin();
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid
+                    && request.resource.data.userId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ─── Continental Management ──────────────────────────
+    match /continents/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    match /countries/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    match /country_categories/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── Tournaments ─────────────────────────────────────
+    match /seasons/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    match /tournaments/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    match /tournament_participants/{docId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && resource.data.userId == request.auth.uid
+                    && request.resource.data.gamesPlayed is int
+                    && request.resource.data.gamesPlayed >= 0
+                    && request.resource.data.gamesPlayed <= resource.data.gamesPlayed + 20
+                    && request.resource.data.correctAnswers is int
+                    && request.resource.data.correctAnswers >= 0
+                    && request.resource.data.correctAnswers <= request.resource.data.gamesPlayed
+                    && request.resource.data.totalQuestions is int
+                    && request.resource.data.totalQuestions >= 0
+                    && request.resource.data.totalQuestions <= request.resource.data.gamesPlayed * 15
+                    && request.resource.data.score is int
+                    && request.resource.data.score >= 0
+                    && request.resource.data.score <= request.resource.data.totalQuestions * 1000;
+      allow delete: if false;
+    }
+
+    match /tournament_rankings/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    match /tournament_activity/{docId} {
+      allow read: if request.auth != null && isAdmin();
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── AdMob / Monetization — admin-only read ──────────
+    match /ad_reward_logs/{docId} {
+      allow read: if request.auth != null && isAdmin();
+      allow write: if request.auth != null && isAdmin();
+    }
+
+    // ─── Audit Logs — admin-only read ────────────────────
+    match /audit_logs/{docId} {
+      allow read: if request.auth != null && isAdmin();
+      allow write: if request.auth != null && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,188 @@
+import React, { useEffect, useState } from 'react';
+import { logger } from '../../utils/logger';
+import { stripHtml } from '../../utils/validation';
+import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, getDoc as getDocFn } from 'firebase/firestore';
+import { db, auth } from '../../config/firebase';
+import { IEvent } from '../../interfaces';
+import { useCanDelete } from '../../context/AdminContext';
+
+export const EventsList: React.FC = () => {
+  const canDelete = useCanDelete();
+  const [events, setEvents] = useState<IEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [editEvent, setEditEvent] = useState<IEvent | null>(null);
+
+  useEffect(() => { loadEvents(); }, []);
+
+  const loadEvents = async () => {
+    setLoading(true);
+    try {
+      const snap = await getDocs(collection(db, 'events'));
+      setEvents(snap.docs.map(d => ({ id: d.id, ...d.data() } as IEvent)));
+    } catch (e) { logger.error(e); }
+    setLoading(false);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm('Supprimer cet événement ?')) return;
+    try {
+      const eDoc = await getDocFn(doc(db, 'events', id));
+      const eData = eDoc.exists() ? eDoc.data() : null;
+      await deleteDoc(doc(db, 'events', id));
+      await addDoc(collection(db, 'audit_logs'), {
+        admin: auth.currentUser?.email || 'unknown',
+        action: 'delete',
+        entity: 'event',
+        entityId: id,
+        oldValue: eData,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (e) { logger.error(e); }
+    loadEvents();
+  };
+
+  return (
+    <div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+        <div>
+          <h2 style={{ color: '#f1f5f9', fontSize: 22, fontWeight: 700 }}>Événements</h2>
+          <p style={{ color: '#64748b', fontSize: 13 }}>{events.length} événements</p>
+        </div>
+        <button className="btn btn-primary" onClick={() => { setEditEvent(null); setShowForm(true); }}>
+          + Nouvel événement
+        </button>
+      </div>
+
+      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden' }}>
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Description</th>
+              <th>Période</th>
+              <th>XP Bonus</th>
+              <th>Coins Bonus</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+            ) : events.length === 0 ? (
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucun événement</td></tr>
+            ) : events.map(e => (
+              <tr key={e.id}>
+                <td className="row-primary">{e.title}</td>
+                <td style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.description || '—'}</td>
+                <td style={{ fontSize: 12, color: '#94a3b8' }}>
+                  {e.startDate ? new Date(e.startDate).toLocaleDateString('fr') : '—'}
+                  {e.startDate && e.endDate ? ' → ' : ''}
+                  {e.endDate ? new Date(e.endDate).toLocaleDateString('fr') : ''}
+                  {!e.startDate && !e.endDate && 'Permanent'}
+                </td>
+                <td style={{ color: '#ffd700' }}>+{e.bonusXp || 0} XP</td>
+                <td style={{ color: '#f97316' }}>+{e.bonusCoins || 0}</td>
+                <td><span className={`tag ${e.enabled ? 'tag-green' : 'tag-red'}`}>{e.enabled ? 'Actif' : 'Inactif'}</span></td>
+                <td>
+                  <button className="btn btn-ghost" onClick={() => { setEditEvent(e); setShowForm(true); }}>Modifier</button>
+                  {canDelete && (
+                    <button className="btn btn-ghost" style={{ color: '#ef4444' }} onClick={() => handleDelete(e.id)}>Supprimer</button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {showForm && <EventFormDialog event={editEvent} onClose={() => { setShowForm(false); setEditEvent(null); }} onSaved={() => { setShowForm(false); setEditEvent(null); loadEvents(); }} />}
+    </div>
+  );
+};
+
+const toDatetimeLocal = (iso?: string) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return d.toISOString().slice(0, 16);
+};
+
+const EventFormDialog: React.FC<{ event: IEvent | null; onClose: () => void; onSaved: () => void }> = ({ event, onClose, onSaved }) => {
+  const [title, setTitle] = useState(event?.title || '');
+  const [description, setDescription] = useState(event?.description || '');
+  const [bonusXp, setBonusXp] = useState(event?.bonusXp || 0);
+  const [bonusCoins, setBonusCoins] = useState(event?.bonusCoins || 0);
+  const [enabled, setEnabled] = useState(event?.enabled ?? true);
+  const [startDate, setStartDate] = useState(toDatetimeLocal(event?.startDate));
+  const [endDate, setEndDate] = useState(toDatetimeLocal(event?.endDate));
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    if (!title.trim()) return;
+    setSaving(true);
+    const data = {
+      title: stripHtml(title.trim()), description: stripHtml(description.trim()),
+      bonusXp, bonusCoins, enabled,
+      startDate: startDate ? new Date(startDate).toISOString() : null,
+      endDate: endDate ? new Date(endDate).toISOString() : null,
+      updatedAt: new Date().toISOString(),
+    };
+    if (event) { await updateDoc(doc(db, 'events', event.id), data); }
+    else { await addDoc(collection(db, 'events'), { ...data, createdAt: new Date().toISOString() }); }
+    setSaving(false);
+    onSaved();
+  };
+
+  return (
+    <div className="dialog-overlay" onClick={onClose}>
+      <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 500 }}>
+        <div className="dialog-header">
+          <h3 style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{event ? 'Modifier' : 'Nouvel'} événement</h3>
+          <button className="btn btn-ghost" onClick={onClose}>✕</button>
+        </div>
+        <div className="dialog-body">
+          <div className="form-group">
+            <label className="form-label">Titre</label>
+            <input className="form-input" value={title} onChange={e => setTitle(e.target.value)} />
+          </div>
+          <div className="form-group">
+            <label className="form-label">Description</label>
+            <textarea className="form-textarea" value={description} onChange={e => setDescription(e.target.value)} rows={2} />
+          </div>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <div className="form-group" style={{ flex: 1 }}>
+              <label className="form-label">Date de début</label>
+              <input className="form-input" type="datetime-local" value={startDate} onChange={e => setStartDate(e.target.value)} />
+            </div>
+            <div className="form-group" style={{ flex: 1 }}>
+              <label className="form-label">Date de fin</label>
+              <input className="form-input" type="datetime-local" value={endDate} onChange={e => setEndDate(e.target.value)} />
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <div className="form-group" style={{ flex: 1 }}>
+              <label className="form-label">XP Bonus</label>
+              <input className="form-input" type="number" value={bonusXp} onChange={e => setBonusXp(parseInt(e.target.value) || 0)} />
+            </div>
+            <div className="form-group" style={{ flex: 1 }}>
+              <label className="form-label">Coins Bonus</label>
+              <input className="form-input" type="number" value={bonusCoins} onChange={e => setBonusCoins(parseInt(e.target.value) || 0)} />
+            </div>
+          </div>
+          <div className="form-group">
+            <label className="form-label">Statut</label>
+            <select className="form-select" value={enabled ? 'true' : 'false'} onChange={e => setEnabled(e.target.value === 'true')}>
+              <option value="true">Actif</option>
+              <option value="false">Inactif</option>
+            </select>
+          </div>
+        </div>
+        <div className="dialog-footer">
+          <button className="btn btn-secondary" onClick={onClose}>Annuler</button>
+          <button className="btn btn-primary" onClick={handleSave} disabled={saving}>{saving ? '...' : 'Enregistrer'}</button>
+        </div>
+      </div>
+    </div>
+  );
+};

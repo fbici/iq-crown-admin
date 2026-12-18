@@ -1,0 +1,172 @@
+import React, { useState, useEffect } from 'react';
+import { db } from '../../config/firebase';
+import { collection, getDocs, query, orderBy, limit, startAfter, Timestamp } from 'firebase/firestore';
+
+interface GameSession {
+  id: string;
+  userId: string;
+  mode: string;
+  category: string;
+  score: number;
+  totalQuestions: number;
+  correctAnswers: number;
+  timestamp?: Timestamp;
+  createdAt?: Timestamp;
+}
+
+export const GameSessionsPage: React.FC = () => {
+  const [sessions, setSessions] = useState<GameSession[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [modeFilter, setModeFilter] = useState('all');
+  const [stats, setStats] = useState({ total: 0, avgScore: 0, avgAccuracy: 0, byMode: {} as Record<string, number> });
+
+  useEffect(() => { loadSessions(); }, []);
+
+  const loadSessions = async () => {
+    setLoading(true);
+    try {
+      const q = query(collection(db, 'game_sessions'), orderBy('createdAt', 'desc'), limit(200));
+      const snap = await getDocs(q);
+      const data = snap.docs.map(d => ({ id: d.id, ...d.data() } as GameSession));
+      setSessions(data);
+
+      // Compute stats
+      const total = data.length;
+      const avgScore = total > 0 ? data.reduce((s, x) => s + x.score, 0) / total : 0;
+      const avgAccuracy = total > 0 ? data.reduce((s, x) => s + (x.totalQuestions > 0 ? (x.correctAnswers / x.totalQuestions) * 100 : 0), 0) / total : 0;
+      const byMode: Record<string, number> = {};
+      data.forEach(s => { byMode[s.mode] = (byMode[s.mode] || 0) + 1; });
+      setStats({ total, avgScore, avgAccuracy, byMode });
+    } catch (e) {
+      console.error('Error loading sessions:', e);
+    }
+    setLoading(false);
+  };
+
+  const modeEmoji: Record<string, string> = {
+    quiz: '⚡', millionaire: '🏆', daily: '📅', continental: '🌍',
+  };
+  const modeColor: Record<string, string> = {
+    quiz: '#3b82f6', millionaire: '#ffd700', daily: '#4169e1', continental: '#10b981',
+  };
+
+  const filtered = modeFilter === 'all' ? sessions : sessions.filter(s => s.mode === modeFilter);
+
+  const formatDate = (ts?: Timestamp) => {
+    if (!ts) return '—';
+    const d = ts.toDate();
+    return d.toLocaleDateString('fr') + ' ' + d.toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' });
+  };
+
+  return (
+    <div>
+      <div style={{ marginBottom: 20 }}>
+        <h1 style={{ color: 'var(--text-primary)', fontSize: 24, fontWeight: 700, margin: 0 }}>Sessions de jeu</h1>
+        <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '4px 0 0' }}>
+          Historique des parties jouées
+        </p>
+      </div>
+
+      {/* Stats */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 20 }}>
+        {[
+          { label: 'Total sessions', value: stats.total, color: '#3b82f6' },
+          { label: 'Score moyen', value: Math.round(stats.avgScore), color: '#ffd700' },
+          { label: 'Précision moy.', value: `${stats.avgAccuracy.toFixed(1)}%`, color: '#10b981' },
+          { label: 'Modes joués', value: Object.keys(stats.byMode).length, color: '#4169e1' },
+        ].map(item => (
+          <div key={item.label} style={{
+            background: 'var(--bg-card)', border: '1px solid var(--border)',
+            borderRadius: 12, padding: '14px 16px',
+          }}>
+            <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 4 }}>{item.label}</div>
+            <div style={{ color: item.color, fontSize: 22, fontWeight: 700 }}>{item.value}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Mode breakdown */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        {Object.entries(stats.byMode).map(([mode, count]) => (
+          <div key={mode} style={{
+            background: `${modeColor[mode] || '#666'}15`,
+            border: `1px solid ${modeColor[mode] || '#666'}30`,
+            borderRadius: 8, padding: '6px 12px', fontSize: 12, color: modeColor[mode] || '#666',
+          }}>
+            {modeEmoji[mode] || '🎮'} {mode}: {count}
+          </div>
+        ))}
+      </div>
+
+      {/* Filters */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+        {['all', 'quiz', 'millionaire', 'daily', 'continental'].map(f => (
+          <button
+            key={f}
+            onClick={() => setModeFilter(f)}
+            style={{
+              padding: '6px 14px',
+              background: modeFilter === f ? '#4169e1' : 'var(--bg-card)',
+              border: `1px solid ${modeFilter === f ? '#4169e1' : 'var(--border)'}`,
+              borderRadius: 20, color: modeFilter === f ? '#fff' : 'var(--text-secondary)',
+              fontSize: 12, fontWeight: 500, cursor: 'pointer',
+            }}
+          >
+            {f === 'all' ? 'Toutes' : `${modeEmoji[f] || ''} ${f}`}
+          </button>
+        ))}
+      </div>
+
+      {/* Table */}
+      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>Catégorie</th>
+              <th>Score</th>
+              <th>Correct</th>
+              <th>Précision</th>
+              <th>Utilisateur</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
+            ) : filtered.length === 0 ? (
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune session</td></tr>
+            ) : filtered.map(s => (
+              <tr key={s.id}>
+                <td>
+                  <span className="tag" style={{ background: `${modeColor[s.mode] || '#666'}18`, color: modeColor[s.mode] || '#666' }}>
+                    {modeEmoji[s.mode] || '🎮'} {s.mode}
+                  </span>
+                </td>
+                <td style={{ color: 'var(--text-secondary)', fontSize: 12, maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {s.category || '—'}
+                </td>
+                <td style={{ color: '#ffd700', fontWeight: 600 }}>{s.score.toLocaleString()}</td>
+                <td>{s.correctAnswers}/{s.totalQuestions}</td>
+                <td>
+                  <span style={{
+                    color: s.totalQuestions > 0 && (s.correctAnswers / s.totalQuestions) >= 0.7 ? '#10b981' : '#ef4444',
+                    fontWeight: 500,
+                  }}>
+                    {s.totalQuestions > 0 ? `${((s.correctAnswers / s.totalQuestions) * 100).toFixed(0)}%` : '—'}
+                  </span>
+                </td>
+                <td style={{ color: 'var(--text-muted)', fontSize: 11, fontFamily: 'monospace' }}>
+                  {s.userId.substring(0, 12)}...
+                </td>
+                <td style={{ color: 'var(--text-muted)', fontSize: 12 }}>
+                  {formatDate(s.createdAt || s.timestamp)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};

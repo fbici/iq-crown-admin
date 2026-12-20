@@ -75,10 +75,10 @@ export const ContinentalQuestionsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>📝</span> Questions Continental
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>{filtered.length} questions / {questions.length} total</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>{filtered.length} questions / {questions.length} total</p>
         </div>
       </div>
 
@@ -122,13 +122,13 @@ export const ContinentalQuestionsPage: React.FC = () => {
           {continentFilter && <span className="tag tag-blue">{CONTINENTS.find(c => c.id === continentFilter)?.emoji} {CONTINENTS.find(c => c.id === continentFilter)?.name}</span>}
           {countryFilter && <span className="tag tag-cyan">{getFlagEmoji(countryFilter)} {getCountryName(countryFilter)}</span>}
           {categoryFilter && <span className="tag tag-violet">{categoryFilter}</span>}
-          <span style={{ color: '#64748b', fontSize: 12, display: 'flex', alignItems: 'center' }}>{filtered.length} résultats</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: 12, display: 'flex', alignItems: 'center' }}>{filtered.length} résultats</span>
         </div>
       )}
 
       {/* Table */}
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
-        <table className="data-table">
+      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
+        <table className="data-table studio-secondary-table">
           <thead>
             <tr>
               <th style={{ minWidth: 250 }}>Question</th>
@@ -141,9 +141,9 @@ export const ContinentalQuestionsPage: React.FC = () => {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
             ) : paged.length === 0 ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucune question</td></tr>
+              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune question</td></tr>
             ) : paged.map(q => (
               <tr key={q.id}>
                 <td className="row-primary" style={{ maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{q.text}</td>
@@ -170,7 +170,7 @@ export const ContinentalQuestionsPage: React.FC = () => {
       </div>
 
       {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, color: '#64748b', fontSize: 13 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, color: 'var(--text-muted)', fontSize: 13 }}>
           <span>{filtered.length} résultats</span>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)} style={{ padding: '6px 10px' }}>←</button>

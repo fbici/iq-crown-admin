@@ -1,3 +1,4 @@
+import { Bell, Clock3, Info, Users, PartyPopper, Plus, RefreshCw, Send, Trash2, TriangleAlert, X } from 'lucide-react';
 import { parseFirestoreDate } from '../../utils/firestoreDates';
 import React, { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
@@ -106,12 +107,8 @@ export const NotificationsPage: React.FC = () => {
     }
   };
 
-  const typeEmoji: Record<string, string> = {
-    info: 'ℹ️',
-    update: '🔄',
-    event: '🎉',
-    warning: '⚠️',
-  };
+  const typeIcons: Record<string, React.ReactNode> = { info: <Info size={17} />, update: <RefreshCw size={17} />, event: <PartyPopper size={17} />, warning: <TriangleAlert size={17} /> };
+  const typeNames: Record<string, string> = { all: 'Toutes', info: 'Info', update: 'Mise à jour', event: 'Événement', warning: 'Avertissement' };
 
   const typeColor: Record<string, string> = {
     info: '#3b82f6',
@@ -123,7 +120,7 @@ export const NotificationsPage: React.FC = () => {
   const filtered = filter === 'all' ? notifications : notifications.filter(n => n.type === filter);
 
   return (
-    <div>
+    <div className="template-notifications">
       {/* Header */}
       <div className="page-header">
         <div>
@@ -134,14 +131,14 @@ export const NotificationsPage: React.FC = () => {
         </div>
         <button className="btn btn-primary" aria-expanded={showForm} onClick={() => setShowForm(!showForm)}
         >
-          {showForm ? '✕ Annuler' : '＋ Nouvelle notification'}
+          {showForm ? <><X size={16} /> Annuler</> : <><Plus size={16} /> Nouvelle notification</>}
         </button>
       </div>
 
-      {!loading && !loadError && <div className="stat-grid studio-module-kpis studio-notification-kpis">
-        <div className="stat-card"><div className="stat-card-label">Notifications enregistrées</div><div className="stat-card-value">{notifications.length.toLocaleString('fr')}</div></div>
-        <div className="stat-card"><div className="stat-card-label">Destinataires distincts</div><div className="stat-card-value">{new Set(notifications.flatMap(item => item.targetUserId ? [item.targetUserId] : [])).size.toLocaleString('fr')}</div></div>
-        <div className="stat-card"><div className="stat-card-label">Dernière notification</div><p className="studio-last-notification">{parseFirestoreDate(notifications[0]?.createdAt)?.toLocaleString('fr') ?? '—'}</p><p className="page-subtitle">{notifications[0]?.title ?? 'Aucun envoi'}</p></div>
+      {!loading && !loadError && <div className="template-notification-stats">
+        <div className="panel"><div><span>Notifications enregistrées</span><strong>{notifications.length.toLocaleString('fr')}</strong></div><Bell size={20} /></div>
+        <div className="panel"><div><span>Destinataires distincts</span><strong>{new Set(notifications.flatMap(item => item.targetUserId ? [item.targetUserId] : [])).size.toLocaleString('fr')}</strong></div><Users size={20} /></div>
+        <div className="panel"><div><span>Dernière notification</span><strong>{parseFirestoreDate(notifications[0]?.createdAt)?.toLocaleDateString('fr') ?? '—'}</strong><small>{notifications[0]?.title ?? 'Aucun envoi'}</small></div><Clock3 size={20} /></div>
       </div>}
       {/* Form */}
       {showForm && (
@@ -199,10 +196,10 @@ export const NotificationsPage: React.FC = () => {
                     border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text-primary)', fontSize: 13,
                   }}
                 >
-                  <option value="info">ℹ️ Info</option>
-                  <option value="update">🔄 Mise à jour</option>
-                  <option value="event">🎉 Événement</option>
-                  <option value="warning">⚠️ Avertissement</option>
+                  <option value="info">Info</option>
+                  <option value="update">Mise à jour</option>
+                  <option value="event">Événement</option>
+                  <option value="warning">Avertissement</option>
                 </select>
               </div>
               <div>
@@ -238,7 +235,7 @@ export const NotificationsPage: React.FC = () => {
                 width: 'fit-content',
               }}
             >
-              {sending ? '⏳ Envoi...' : '📤 Envoyer'}
+              {sending ? 'Envoi…' : <><Send size={14} /> Envoyer</>}
             </button>
           </div>
         </div>
@@ -248,7 +245,7 @@ export const NotificationsPage: React.FC = () => {
       <div className="studio-chipbar">
         {['all', 'info', 'update', 'event', 'warning'].map(f => (
           <button
-            key={f} aria-pressed={filter === f}
+            key={f} className="btn template-notification-filter" aria-pressed={filter === f}
             onClick={() => setFilter(f)}
             style={{
               padding: '6px 14px',
@@ -261,7 +258,7 @@ export const NotificationsPage: React.FC = () => {
               cursor: 'pointer',
             }}
           >
-            {f === 'all' ? 'Toutes' : `${typeEmoji[f]} ${f.charAt(0).toUpperCase() + f.slice(1)}`}
+            {typeIcons[f]} {typeNames[f]}
           </button>
         ))}
       </div>
@@ -272,7 +269,7 @@ export const NotificationsPage: React.FC = () => {
       ) : loadError ? (
         <div className="panel studio-data-state" role="alert">Impossible de charger les notifications. <button className="btn btn-secondary btn-sm" onClick={loadNotifications}>Réessayer</button></div>
       ) : filtered.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune notification</div>
+        <div className="panel template-editorial-empty"><Bell size={32} /><strong>Aucune notification</strong><button className="btn btn-secondary" onClick={() => setShowForm(true)}><Plus size={16} /> Nouvelle notification</button></div>
       ) : (
         <div style={{ display: 'grid', gap: 8 }}>
           {filtered.map((notif, i) => (
@@ -294,7 +291,7 @@ export const NotificationsPage: React.FC = () => {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 18, flexShrink: 0,
               }}>
-                {typeEmoji[notif.type] || 'ℹ️'}
+                {typeIcons[notif.type] ?? typeIcons.info}
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: 13 }}>{notif.title}</div>
@@ -312,7 +309,7 @@ export const NotificationsPage: React.FC = () => {
                   padding: 4, fontSize: 12, flexShrink: 0,
                 }}
               >
-                🗑️
+                <Trash2 size={16} />
               </button>
             </div>
           ))}

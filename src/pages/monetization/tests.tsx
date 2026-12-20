@@ -20,8 +20,8 @@ const TestCard: React.FC<{
       <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
         <div style={{ padding: 12, borderRadius: 14, background: `${color}15`, color, fontSize: 22 }}>{icon}</div>
         <div>
-          <div style={{ color: '#f1f5f9', fontSize: 16, fontWeight: 700 }}>{title}</div>
-          <div style={{ color: '#64748b', fontSize: 12, marginTop: 2 }}>{description}</div>
+          <div style={{ color: 'var(--text-primary)', fontSize: 16, fontWeight: 700 }}>{title}</div>
+          <div style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 2 }}>{description}</div>
         </div>
       </div>
       <button className="btn btn-primary" onClick={onTest} disabled={testing} style={{ fontSize: 12 }}>
@@ -36,9 +36,9 @@ const TestCard: React.FC<{
             borderRadius: 8, background: r.status === 'success' ? 'rgba(16,185,129,0.06)' : r.status === 'error' ? 'rgba(239,68,68,0.06)' : 'rgba(100,116,139,0.06)',
             border: `1px solid ${r.status === 'success' ? 'rgba(16,185,129,0.15)' : r.status === 'error' ? 'rgba(239,68,68,0.15)' : 'rgba(100,116,139,0.15)'}`,
           }}>
-            <div style={{ width: 6, height: 6, borderRadius: '50%', background: r.status === 'success' ? colors.green : r.status === 'error' ? colors.red : '#64748b', flexShrink: 0 }} />
-            <span style={{ color: '#94a3b8', fontSize: 12, flex: 1 }}>{r.name}</span>
-            <span style={{ color: r.status === 'success' ? colors.green : r.status === 'error' ? colors.red : '#64748b', fontSize: 12, fontWeight: 600 }}>
+            <div style={{ width: 6, height: 6, borderRadius: '50%', background: r.status === 'success' ? colors.green : r.status === 'error' ? colors.red : 'var(--text-muted)', flexShrink: 0 }} />
+            <span style={{ color: 'var(--text-secondary)', fontSize: 12, flex: 1 }}>{r.name}</span>
+            <span style={{ color: r.status === 'success' ? colors.green : r.status === 'error' ? colors.red : 'var(--text-muted)', fontSize: 12, fontWeight: 600 }}>
               {r.message}
             </span>
             {r.duration !== undefined && <span style={{ color: '#475569', fontSize: 11 }}>{r.duration}ms</span>}
@@ -178,10 +178,10 @@ export const TestsPage: React.FC = () => {
   return (
     <div style={anim.fadeIn}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 28 }}>🧪</span> Tests
         </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Vérifiez le bon fonctionnement des publicités et services</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Vérifiez le bon fonctionnement des publicités et services</p>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

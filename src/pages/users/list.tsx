@@ -1,3 +1,4 @@
+import { Ban, Check, ChevronLeft, ChevronRight, Coins, Eye, Gamepad2, Mail, MapPin, RefreshCw, Search, Shield, Star, Trash2, Wallet, Zap } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs, doc, updateDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
@@ -12,6 +13,7 @@ export const UserList: React.FC = () => {
   const canDeletePlayer = canManageUsers && adminDeletionEnabled;
   const [deletingPlayer, setDeletingPlayer] = useState(false);
   const [users, setUsers] = useState<IUser[]>([]);
+  const [page, setPage] = useState(0);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -186,21 +188,25 @@ export const UserList: React.FC = () => {
     }
   };
 
+  const pages = Math.max(1, Math.ceil(filtered.length / 25));
+  const currentPage = Math.min(page, pages - 1);
+  const visiblePlayers = filtered.slice(currentPage * 25, (currentPage + 1) * 25);
+  const statusText: Record<string, string> = { active: 'Actif', banned: 'Banni', suspended: 'Suspendu' };
   return (
-    <div>
+    <div className="template-players">
       <div className="page-header">
         <div>
           <h2 className="page-title">Joueurs</h2>
           <p className="page-subtitle">Comptes, progression et actions de modération</p>
         </div>
         <div className="page-actions">
-          <button className="btn btn-secondary btn-sm" onClick={loadUsers}>↻ Actualiser</button>
+          <button className="btn btn-secondary btn-sm" onClick={loadUsers}><RefreshCw size={15} /> Actualiser</button>
         </div>
       </div>
 
       <div className="toolbar">
-        <input className="header-search" placeholder="Pseudo, email, pays, UID..." value={search} onChange={e => setSearch(e.target.value)} style={{ width: 280 }} />
-        <select className="form-select" style={{ width: 150 }} value={leagueFilter} onChange={e => setLeagueFilter(e.target.value)}>
+        <label className="template-search-field"><Search size={16} /><input className="form-input" aria-label="Rechercher un joueur" placeholder="Pseudo, email, pays, UID…" value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} /></label>
+        <select className="form-select" style={{ width: 150 }} aria-label="Filtrer les joueurs par ligue" value={leagueFilter} onChange={e => { setLeagueFilter(e.target.value); setPage(0); }}>
           <option value="all">Toutes ligues</option>
           <option value="bronze">Bronze</option>
           <option value="silver">Argent</option>
@@ -244,38 +250,38 @@ export const UserList: React.FC = () => {
                   <div className="empty-state-hint">Aucun compte ne correspond à la recherche ou aux filtres appliqués.</div>
                 </div>
               </td></tr>
-            ) : filtered.map(u => (
+            ) : visiblePlayers.map(u => (
               <tr key={u.id}>
                 <td className="row-primary"><span className="studio-player"><span className="studio-player-avatar" aria-hidden="true">{u.username?.trim().charAt(0).toUpperCase() || '?'}</span>{u.username || 'Joueur'}</span></td>
                 <td style={{ color: '#94a3b8' }}>{u.email || '—'}</td>
-                <td style={{ color: '#94a3b8' }}>{u.country || '—'}</td>
-                <td>{u.level || 1}</td>
+                <td style={{ color: '#94a3b8' }}>{u.country ? <span className="template-player-meta"><MapPin size={13} /> {u.country}</span> : '—'}</td>
+                <td>Niv. {u.level || 1}</td>
                 <td>
                   <span className="tag" style={{ background: `${leagueColor(u.league)}18`, color: leagueColor(u.league) }}>
-                    {leagueLabel(u.league)}
+                    <Shield size={13} /> {leagueLabel(u.league)}
                   </span>
                 </td>
                 <td className="studio-value">{(u.totalXp || 0).toLocaleString('fr')} XP</td>
-                <td className="studio-coins">{(u.coins || 0).toLocaleString('fr')}</td>
+                <td className="studio-coins"><span className="template-player-meta"><Coins size={13} /> {(u.coins || 0).toLocaleString('fr')}</span></td>
                 <td>{u.gamesPlayed || 0}</td>
-                <td><span className={`tag tag-${statusColor(u.status || 'active')}`}>{u.status || 'active'}</span></td>
+                <td><span className={`tag tag-${statusColor(u.status || 'active')}`}><span aria-hidden="true" className="template-status-dot" /> {statusText[u.status || 'active'] ?? u.status}</span></td>
                 <td>
                   <div className="row-actions" style={{ display: 'flex', gap: 2 }}>
-                  <button className="btn btn-ghost btn-sm" style={{ color: '#3b82f6' }} title="Voir le profil" onClick={() => setShowDetail(u)}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                  </button>
-                  <button className="btn btn-ghost btn-sm" style={{ color: '#ef4444' }} title="Supprimer le joueur (compte compris)"
-                    disabled={!canDeletePlayer || deletingPlayer}
-                    aria-label="Supprimer définitivement le joueur"
-                    onClick={() => handleDeleteUser(u)}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                  </button>
+                  <button className="btn template-edit-btn btn-sm" aria-label="Voir le profil" title="Voir le profil" onClick={() => setShowDetail(u)}><Eye size={15} /></button>
+                  <button className="btn btn-danger-outline btn-sm" title="Supprimer le joueur (compte compris)" disabled={!canDeletePlayer || deletingPlayer} aria-label="Supprimer définitivement le joueur" onClick={() => handleDeleteUser(u)}><Trash2 size={15} /></button>
                   </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        {!loading && !loadError && <div className="studio-table-footer studio-embedded-footer">
+          <span className="toolbar-count">Page {currentPage + 1} sur {pages}</span>
+          <div className="page-actions">
+            <button className="btn btn-secondary btn-sm" aria-label="Page précédente" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}><ChevronLeft size={15} /></button>
+            <button className="btn btn-secondary btn-sm" aria-label="Page suivante" disabled={currentPage + 1 >= pages} onClick={() => setPage(currentPage + 1)}><ChevronRight size={15} /></button>
+          </div>
+        </div>}
       </div>
 
       {/* User Detail Dialog */}
@@ -321,9 +327,9 @@ export const UserList: React.FC = () => {
               {/* ── Info Grid ── */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, marginBottom: 20 }}>
                 {[
-                  { label: 'XP Total', value: (showDetail.totalXp || 0).toLocaleString(), color: '#ffd700', icon: '⭐' },
-                  { label: 'Coins', value: (showDetail.coins || 0).toLocaleString(), color: '#f97316', icon: '🪙' },
-                  { label: 'Parties', value: `${showDetail.gamesWon || 0}/${showDetail.gamesPlayed || 0}`, color: '#10b981', icon: '🎮' },
+                  { label: 'XP Total', value: (showDetail.totalXp || 0).toLocaleString(), color: '#ffd700', icon: <Star size={18} /> },
+                  { label: 'Coins', value: (showDetail.coins || 0).toLocaleString(), color: '#f97316', icon: <Coins size={18} /> },
+                  { label: 'Parties', value: `${showDetail.gamesWon || 0}/${showDetail.gamesPlayed || 0}`, color: '#10b981', icon: <Gamepad2 size={18} /> },
                 ].map(item => (
                   <div key={item.label} style={{
                     background: 'var(--bg-input, #1a1a2e)', border: '1px solid var(--border)',
@@ -357,7 +363,7 @@ export const UserList: React.FC = () => {
               {/* ── XP / Coins Adjustment ── */}
               <div style={{ marginBottom: 20 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: '#f1f5f9', marginBottom: 10 }}>
-                  💰 Ajustement Rapide
+                  <Wallet size={16} /> Ajustement rapide
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                   <div style={{ background: 'var(--bg-input, #1a1a2e)', border: '1px solid var(--border)', borderRadius: 10, padding: 12 }}>
@@ -388,13 +394,13 @@ export const UserList: React.FC = () => {
               {/* ── Status Actions ── */}
               <div style={{ marginBottom: 16 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: '#f1f5f9', marginBottom: 10 }}>
-                  ⚡ Actions
+                  <Zap size={16} /> Actions
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {(showDetail.status || 'active') !== 'active' && (
                     <button className="btn" style={{ background: 'rgba(16,185,129,0.15)', color: '#10b981', border: '1px solid rgba(16,185,129,0.3)', fontSize: 12 }}
                       onClick={() => handleStatusAction('active')}>
-                      ✅ Réactiver
+                      <Check size={15} /> Réactiver
                     </button>
                   )}
                   {(showDetail.status || 'active') !== 'suspended' && (
@@ -406,17 +412,17 @@ export const UserList: React.FC = () => {
                   {(showDetail.status || 'active') !== 'banned' && (
                     <button className="btn" style={{ background: 'rgba(239,68,68,0.15)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.3)', fontSize: 12 }}
                       onClick={() => handleStatusAction('banned')}>
-                      🚫 Bannir
+                      <Ban size={15} /> Bannir
                     </button>
                   )}
                   <button className="btn" style={{ background: 'rgba(65,105,225,0.15)', color: '#8aa6ff', border: '1px solid rgba(65,105,225,0.3)', fontSize: 12 }}
                     onClick={() => handleSendNotification()}>
-                    📩 Envoyer notification
+                    <Mail size={15} /> Envoyer une notification
                   </button>
                   <button className="btn" style={{ background: 'rgba(239,68,68,0.12)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.35)', fontSize: 12 }}
                     disabled={!canDeletePlayer || deletingPlayer}
                     onClick={() => handleDeleteUser()}>
-                    {deletingPlayer ? 'Suppression en cours…' : adminDeletionEnabled ? '🗑️ Supprimer le joueur' : 'Suppression définitive indisponible'}
+                    {deletingPlayer ? 'Suppression en cours…' : adminDeletionEnabled ? <><Trash2 size={15} /> Supprimer le joueur</> : 'Suppression définitive indisponible'}
                   </button>
                 </div>
               </div>

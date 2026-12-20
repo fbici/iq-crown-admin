@@ -1,3 +1,4 @@
+import { Settings, TriangleAlert, Gamepad2, Gift, Package, RotateCcw, Save } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
@@ -34,31 +35,9 @@ const DEFAULTS: GameConfig = {
 const Toggle: React.FC<{ checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string; danger?: boolean }> = ({
   checked, onChange, label, hint, danger,
 }) => (
-  <div style={{
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    background: 'var(--bg-input, #1a1a2e)', border: '1px solid var(--border)',
-    borderRadius: 10, padding: '12px 14px',
-  }}>
-    <div>
-      <div style={{ fontSize: 13, fontWeight: 600, color: danger && checked ? '#ef4444' : '#f1f5f9' }}>{label}</div>
-      {hint && <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>{hint}</div>}
-    </div>
-    <button
-      type="button"
-      onClick={() => onChange(!checked)}
-      aria-pressed={checked}
-      style={{
-        width: 44, height: 24, borderRadius: 12, border: 'none', cursor: 'pointer',
-        background: checked ? (danger ? '#ef4444' : '#10b981') : '#334155',
-        position: 'relative', transition: 'background 0.2s', flexShrink: 0,
-      }}
-    >
-      <span style={{
-        position: 'absolute', top: 3, left: checked ? 23 : 3,
-        width: 18, height: 18, borderRadius: '50%', background: '#fff',
-        transition: 'left 0.2s', display: 'block',
-      }} />
-    </button>
+  <div className="template-config-row">
+    <div><span>{label}</span>{hint && <small>{hint}</small>}</div>
+    <button className="template-switch" data-danger={danger || undefined} type="button" role="switch" aria-label={label} aria-checked={checked} onClick={() => onChange(!checked)} />
   </div>
 );
 
@@ -143,15 +122,15 @@ export const GameConfigPage: React.FC = () => {
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
-      <div style={{ marginBottom: 24 }}>
+      <div className="page-header template-game-heading"><div>
         <h2 className="page-title">
-          <span style={{ fontSize: 28 }}>⚙️</span> Configuration du jeu
+          <Settings className="template-section-icon" size={26} /> Configuration du jeu
         </h2>
         <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>
           <code style={{ background: '#1a1a2e', padding: '2px 6px', borderRadius: 4 }}>game_config/current</code>
           {' — '}appliquée en direct sans redémarrage de l'application
         </p>
-      </div>
+      </div></div>
 
       {msg && (
         <div style={{
@@ -162,11 +141,11 @@ export const GameConfigPage: React.FC = () => {
         }}>{msg}</div>
       )}
 
-      <div className="studio-config-grid">
+      <div className="studio-config-grid template-game-config-grid">
         {/* ── État / urgences ── */}
         <div className="panel studio-config-card">
-          <div className="studio-config-title">🚨 État général</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="studio-config-title"><TriangleAlert size={19} /> État général</div>
+          <div className="template-config-rows">
             <Toggle
               checked={config.maintenance} danger
               onChange={v => set('maintenance', v)}
@@ -190,8 +169,8 @@ export const GameConfigPage: React.FC = () => {
 
         {/* ── Modes de jeu ── */}
         <div className="panel studio-config-card">
-          <div className="studio-config-title">🎮 Modes de jeu</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="studio-config-title"><Gamepad2 size={19} /> Modes de jeu</div>
+          <div className="template-config-rows">
             <Toggle checked={config.quizEnabled} onChange={v => set('quizEnabled', v)} label="Quick Quiz" />
             <Toggle checked={config.millionaireEnabled} onChange={v => set('millionaireEnabled', v)} label="Millionnaire" />
             <Toggle checked={config.dailyChallengeEnabled} onChange={v => set('dailyChallengeEnabled', v)} label="Défi du jour" />
@@ -200,7 +179,7 @@ export const GameConfigPage: React.FC = () => {
 
         {/* ── Récompenses ── */}
         <div className="panel studio-config-card">
-          <div className="studio-config-title">🎁 Récompenses quotidiennes</div>
+          <div className="studio-config-title"><Gift size={19} /> Récompenses quotidiennes</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <NumberField label="XP journalier" value={config.dailyRewardXp} onChange={v => set('dailyRewardXp', v)} />
             <NumberField label="Coins journaliers" value={config.dailyRewardCoins} onChange={v => set('dailyRewardCoins', v)} />
@@ -209,7 +188,7 @@ export const GameConfigPage: React.FC = () => {
 
         {/* ── Versions ── */}
         <div className="panel studio-config-card">
-          <div className="studio-config-title">📦 Versions</div>
+          <div className="studio-config-title"><Package size={19} /> Versions</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <TextField label="Version minimum" value={config.minimumVersion} onChange={v => set('minimumVersion', v)} />
             <TextField label="Dernière version" value={config.latestVersion} onChange={v => set('latestVersion', v)} />
@@ -222,9 +201,9 @@ export const GameConfigPage: React.FC = () => {
 
       <div className="studio-config-actions">
         <button className="btn btn-primary" disabled={saving} onClick={handleSave}>
-          {saving ? 'Enregistrement...' : '💾 Enregistrer'}
+          {saving ? 'Enregistrement…' : <><Save size={16} /> Enregistrer</>}
         </button>
-        <button className="btn btn-secondary" onClick={load}>↺ Recharger</button>
+        <button className="btn btn-secondary" disabled={saving} onClick={load}><RotateCcw size={16} /> Recharger</button>
       </div>
     </div>
   );

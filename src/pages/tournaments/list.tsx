@@ -89,7 +89,7 @@ export const TournamentsListPage: React.FC = () => {
 
       {/* Table */}
       <div className="panel" style={glass.slideIn(0.1)}>
-        <table className="data-table">
+        <table className="data-table studio-secondary-table">
           <thead>
             <tr>
               <th>Nom</th>
@@ -103,7 +103,7 @@ export const TournamentsListPage: React.FC = () => {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
             ) : filtered.length === 0 ? (
               <tr><td colSpan={7}>
                 <div className="empty-state">
@@ -121,7 +121,7 @@ export const TournamentsListPage: React.FC = () => {
                     <div style={{ width: 8, height: 8, borderRadius: '50%', background: t.color || '#4169e1', flexShrink: 0 }} />
                     <div>
                       <div style={{ fontWeight: 600 }}>{t.name}</div>
-                      <div style={{ color: '#64748b', fontSize: 11 }}>{t.id}</div>
+                      <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{t.id}</div>
                     </div>
                   </div>
                 </td>

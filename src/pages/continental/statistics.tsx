@@ -62,19 +62,19 @@ export const ContinentalStatsPage: React.FC = () => {
 
   const pieColors = ['#4CAF50', '#E53935', '#1E88E5', '#8E24AA', '#FF8F00', '#00ACC1', '#B0BEC5'];
 
-  if (loading) return <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</div>;
+  if (loading) return <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</div>;
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 28 }}>📊</span> Statistiques Continental
         </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Analyse du mode Continental</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Analyse du mode Continental</p>
       </div>
 
       {/* Summary KPIs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 180px), 1fr))', gap: 16, marginBottom: 24 }}>
         {[
           { label: 'Questions', value: summary.totalQuestions, color: '#4169e1' },
           { label: 'Difficulté moy.', value: summary.avgDifficulty.toFixed(1), color: '#ffd700' },
@@ -86,7 +86,7 @@ export const ContinentalStatsPage: React.FC = () => {
           <div key={i} style={{ ...glass.card, ...glass.slideIn(i * 0.05) }}>
             <div style={glass.glow(kpi.color)} />
             <div style={{ fontSize: 28, fontWeight: 800, color: kpi.color }}>{kpi.value}</div>
-            <div style={{ fontSize: 11, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', marginTop: 4 }}>{kpi.label}</div>
+            <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginTop: 4 }}>{kpi.label}</div>
           </div>
         ))}
       </div>
@@ -96,13 +96,13 @@ export const ContinentalStatsPage: React.FC = () => {
         {/* Questions par continent */}
         <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
           <div style={glass.glow('#4169e1')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Questions par continent</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Questions par continent</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={continentData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis dataKey="name" stroke="#475569" fontSize={11} />
               <YAxis stroke="#475569" fontSize={11} />
-              <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
+              <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
               <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                 {continentData.map((_, i) => <Cell key={i} fill={pieColors[i % pieColors.length]} />)}
               </Bar>
@@ -113,13 +113,13 @@ export const ContinentalStatsPage: React.FC = () => {
         {/* Top pays */}
         <div style={{ ...glass.card, ...glass.slideIn(0.4) }}>
           <div style={glass.glow('#ffd700')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Top pays joués</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top pays joués</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={topCountries} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis type="number" stroke="#475569" fontSize={11} />
               <YAxis type="category" dataKey="name" stroke="#475569" fontSize={11} width={100} />
-              <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
+              <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
               <Bar dataKey="questions" fill="#ffd700" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -128,13 +128,13 @@ export const ContinentalStatsPage: React.FC = () => {
         {/* Top catégories */}
         <div style={{ ...glass.card, ...glass.slideIn(0.5) }}>
           <div style={glass.glow('#10b981')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Top catégories</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top catégories</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={categoryData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis dataKey="name" stroke="#475569" fontSize={11} />
               <YAxis stroke="#475569" fontSize={11} />
-              <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
+              <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
               <Bar dataKey="value" fill="#10b981" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -143,14 +143,14 @@ export const ContinentalStatsPage: React.FC = () => {
         {/* Répartition difficulté */}
         <div style={{ ...glass.card, ...glass.slideIn(0.6) }}>
           <div style={glass.glow('#ef4444')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Répartition difficulté</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Répartition difficulté</h3>
           <ResponsiveContainer width="100%" height={280}>
             <PieChart>
               <Pie data={difficultyData} cx="50%" cy="50%" outerRadius={90} innerRadius={50} dataKey="value" paddingAngle={4}>
                 {difficultyData.map((entry, i) => <Cell key={i} fill={entry.color} />)}
               </Pie>
-              <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
-              <Legend formatter={(v) => <span style={{ color: '#94a3b8', fontSize: 12 }}>{v}</span>} />
+              <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
+              <Legend formatter={(v) => <span style={{ color: 'var(--text-secondary)', fontSize: 12 }}>{v}</span>} />
             </PieChart>
           </ResponsiveContainer>
         </div>

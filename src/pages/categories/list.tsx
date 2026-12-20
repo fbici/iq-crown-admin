@@ -1,3 +1,4 @@
+import { BookOpen, BriefcaseBusiness, ChevronLeft, ChevronRight, Clapperboard, Cpu, Eye, Gamepad2, Globe2, Landmark, Map, Palette, PawPrint, Pencil, Plus, Rocket, Shapes, Trash2, Trophy } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { stripHtml, validateForm, validateRequired, validateLength } from '../../utils/validation';
@@ -15,6 +16,8 @@ export const CategoryList: React.FC = () => {
   const theme = useTheme();
   const isLight = theme === 'light';
   const [categories, setCategories] = useState<ICategory[]>([]);
+  const [page, setPage] = useState(0);
+  const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'standard' | 'continental'>('standard');
   const [showForm, setShowForm] = useState(false);
@@ -27,10 +30,11 @@ export const CategoryList: React.FC = () => {
 
   const loadCategories = async () => {
     setLoading(true);
+    setFailed(false);
     try {
       const snap = await getDocs(collection(db, 'categories'));
       setCategories(snap.docs.map(d => ({ id: d.id, ...d.data() } as ICategory)));
-    } catch (e) { logger.error(e); }
+    } catch (e) { logger.error(e); setFailed(true); }
     setLoading(false);
   };
 
@@ -52,6 +56,14 @@ export const CategoryList: React.FC = () => {
     loadCategories();
   };
 
+  const pages = Math.max(1, Math.ceil(categories.length / 12));
+  const current = Math.min(page, pages - 1);
+  const maxQuestions = categories.reduce((max, category) => Math.max(max, category.questionCount ?? 0), 1);
+  const categoryIcons = [
+    [/animal/i, PawPrint], [/art/i, Palette], [/basket|foot|sport/i, Trophy], [/business|économie/i, BriefcaseBusiness],
+    [/cinéma|film/i, Clapperboard], [/culture|littérature/i, BookOpen], [/espace|astronomie/i, Rocket],
+    [/géo/i, Map], [/histoire/i, Landmark], [/informatique/i, Cpu], [/jeux/i, Gamepad2],
+  ] as const;
   return (
     <div>
       <div className="page-header">
@@ -60,64 +72,44 @@ export const CategoryList: React.FC = () => {
           <p style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 13 }}>Gérez les catégories par mode de jeu</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditCategory(null); setShowForm(true); }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <Plus size={16} />
           Nouvelle catégorie
         </button>
       </div>
 
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: 4, marginBottom: 16, background: isLight ? '#ffffff' : '#16162a', borderRadius: 12, padding: 4, border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}` }}>
-        {[
-          { id: 'standard', label: 'Standard (Quiz / Millionnaire / Défi)' },
-          { id: 'continental', label: 'Continental (Par continent)' },
-        ].map(t => (
-          <button key={t.id} className="btn" aria-pressed={tab === t.id} onClick={() => setTab(t.id as any)} style={{
-            flex: 1, background: 'transparent', borderRadius: 8,
-            color: tab === t.id ? '#4169e1' : (isLight ? '#94a3b8' : '#64748b'),
-            borderBottom: tab === t.id ? '2px solid #4169e1' : '2px solid transparent',
-          }}>
-            {t.label}
-          </button>
-        ))}
+      <div className="template-categories-tabs" role="group" aria-label="Mode de jeu">
+        <button className="btn" aria-pressed={tab === 'standard'} onClick={() => setTab('standard')}>Standard (Quiz / Millionnaire / Défi)</button>
+        <button className="btn" aria-pressed={tab === 'continental'} onClick={() => setTab('continental')}>Continental (Par continent)</button>
       </div>
 
       {tab === 'standard' ? (
-        <div className="studio-category-grid">
-          {loading ? (
-            <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: 40, color: isLight ? '#94a3b8' : '#64748b' }}>Chargement...</div>
-          ) : categories.length === 0 ? (
-            <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: 40, color: isLight ? '#94a3b8' : '#64748b' }}>Aucune catégorie</div>
-          ) : categories.map(cat => (
-            <div key={cat.id} className="panel studio-category-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-                <div style={{
-                  width: 40, height: 40, borderRadius: 10,
-                  background: `#${(cat.color || 0x8b5cf6).toString(16).padStart(6, '0')}18`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: `#${(cat.color || 0x8b5cf6).toString(16).padStart(6, '0')}`,
-                }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5z"/></svg>
-                </div>
-                <div style={{ display: 'flex', gap: 4 }}>
-                  <button className="btn btn-ghost" style={{ padding: '4px' }} title="Voir les détails" onClick={() => setViewCategory(cat)}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#3b82f6"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                  </button>
-                  <button className="btn btn-ghost" style={{ padding: '4px' }} title="Modifier" onClick={() => { setEditCategory(cat); setShowForm(true); }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd700"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                  </button>
-                  {canDelete && (
-                    <button className="btn btn-ghost" style={{ padding: '4px' }} title="Supprimer" onClick={() => handleDelete(cat.id)}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                    </button>
-                  )}
-                </div>
-              </div>
-              <div style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontWeight: 600, fontSize: 14, marginBottom: 4 }}>{cat.name}</div>
-              <div style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 12 }}>{cat.questionCount || 0} questions</div>
-              <meter className="studio-category-meter" aria-label={`Nombre de questions : ${cat.name}`} value={cat.questionCount || 0} max={Math.max(1, ...categories.map(category => category.questionCount || 0))} />
-            </div>
-          ))}
-        </div>
+        <>
+          <div className="studio-category-grid template-categories-grid">
+            {loading ? <div className="studio-data-state" role="status">Chargement…</div>
+              : failed ? <div className="studio-data-state" role="alert">Impossible de charger les catégories. <button className="btn btn-secondary btn-sm" onClick={loadCategories}>Réessayer</button></div>
+              : categories.length === 0 ? <div className="studio-data-state">Aucune catégorie</div>
+              : categories.slice(current * 12, (current + 1) * 12).map(cat => {
+                const Icon = categoryIcons.find(([pattern]) => pattern.test(cat.name))?.[1] ?? Shapes;
+                const color = `#${((cat.color ?? 0x808dff) & 0xffffff).toString(16).padStart(6, '0')}`;
+                return <article key={cat.id} className="panel studio-category-card template-category-card" style={{ '--category-accent': color } as React.CSSProperties}>
+                  <div className="template-category-card-header"><span className="template-category-icon"><Icon size={21} /></span>
+                    <div className="page-actions">
+                      <button className="btn btn-ghost btn-sm" aria-label="Voir les détails" onClick={() => setViewCategory(cat)}><Eye size={16} /></button>
+                      <button className="btn btn-ghost btn-sm" aria-label="Modifier" onClick={() => { setEditCategory(cat); setShowForm(true); }}><Pencil size={16} /></button>
+                      {canDelete && <button className="btn btn-ghost btn-sm" aria-label="Supprimer" onClick={() => handleDelete(cat.id)}><Trash2 size={16} /></button>}
+                    </div>
+                  </div>
+                  <h3>{cat.name}</h3><p>{cat.questionCount ?? 0} questions</p>
+                  <meter className="studio-category-meter" aria-label={`Nombre de questions : ${cat.name}`} value={cat.questionCount ?? 0} max={maxQuestions} />
+                </article>;
+              })}
+          </div>
+          {!loading && !failed && <div className="studio-table-footer"><span className="toolbar-count">{categories.length} catégories au total</span><div className="page-actions">
+            <button className="btn btn-secondary btn-sm" aria-label="Page précédente" disabled={current === 0} onClick={() => setPage(current - 1)}><ChevronLeft size={16} /></button>
+            <span className="toolbar-count">{current + 1} / {pages}</span>
+            <button className="btn btn-secondary btn-sm" aria-label="Page suivante" disabled={current + 1 >= pages} onClick={() => setPage(current + 1)}><ChevronRight size={16} /></button>
+          </div></div>}
+        </>
       ) : (
         /* Continental Tab — Interactive */
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -130,7 +122,7 @@ export const CategoryList: React.FC = () => {
                   style={{ padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', transition: 'background 0.2s' }}
                   onClick={() => { setExpandedContinent(isExpanded ? null : c.id); setExpandedCountry(null); }}
                 >
-                  <span style={{ fontSize: 22 }}>{c.emoji}</span>
+                  <Globe2 size={22} style={{ color: c.color }} />
                   <div style={{ flex: 1 }}>
                     <div style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontWeight: 600, fontSize: 14 }}>{c.name}</div>
                     <div style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 12 }}>{c.countries.length} pays</div>
@@ -325,7 +317,7 @@ const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) 
                   <label className="form-label" style={{ color: '#06b6d4' }}>Continent</label>
                   <select className="form-select" value={continent} onChange={e => { setContinent(e.target.value); setCountry(''); }}>
                     <option value="">Choisir</option>
-                    {CONTINENTS.map(c => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
+                    {CONTINENTS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div style={{ flex: 1 }}>

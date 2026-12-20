@@ -83,10 +83,10 @@ export const ParticipantsPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 28 }}>👥</span> Participants
         </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>{filtered.length} participants</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>{filtered.length} participants</p>
       </div>
 
       <div style={{ display: 'flex', gap: 10, marginBottom: 16, flexWrap: 'wrap' }}>
@@ -97,21 +97,21 @@ export const ParticipantsPage: React.FC = () => {
         </select>
       </div>
 
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
-        <table className="data-table">
+      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
+        <table className="data-table studio-secondary-table">
           <thead>
             <tr><th>Rang</th><th>Joueur</th><th>Score</th><th>Parties</th><th>Précision</th><th>Statut</th><th>Actions</th></tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
             ) : paged.length === 0 ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucun participant</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucun participant</td></tr>
             ) : paged.map(p => (
               <tr key={p.id}>
-                <td style={{ fontWeight: 700, color: p.rank <= 3 ? '#ffd700' : '#94a3b8' }}>#{p.rank || '—'}</td>
+                <td style={{ fontWeight: 700, color: p.rank <= 3 ? '#ffd700' : 'var(--text-secondary)' }}>#{p.rank || '—'}</td>
                 <td className="row-primary">
-                  <div><div style={{ fontWeight: 600 }}>{p.username || '—'}</div><div style={{ color: '#64748b', fontSize: 11 }}>{p.uid?.substring(0, 12)}...</div></div>
+                  <div><div style={{ fontWeight: 600 }}>{p.username || '—'}</div><div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{p.uid?.substring(0, 12)}...</div></div>
                 </td>
                 <td style={{ fontWeight: 600 }}>{p.score || 0}</td>
                 <td>{p.gamesPlayed || 0}</td>
@@ -138,7 +138,7 @@ export const ParticipantsPage: React.FC = () => {
       {totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 16, gap: 6, alignItems: 'center' }}>
           <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)} style={{ padding: '6px 10px' }}>←</button>
-          <span style={{ color: '#64748b', fontSize: 12 }}>{page + 1} / {totalPages}</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>{page + 1} / {totalPages}</span>
           <button className="btn btn-secondary" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)} style={{ padding: '6px 10px' }}>→</button>
         </div>
       )}

@@ -70,8 +70,8 @@ export const RankingsPage: React.FC = () => {
   const totalPages = Math.ceil(filtered.length / pageSize);
 
   const leagueColor = (l: string) => {
-    const map: Record<string, string> = { bronze: '#cd7f32', silver: '#94a3b8', gold: '#ffd700', platinum: '#06b6d4', diamond: '#4169e1', legend: '#ef4444' };
-    return map[l] || '#64748b';
+    const map: Record<string, string> = { bronze: '#cd7f32', silver: 'var(--text-secondary)', gold: '#ffd700', platinum: '#06b6d4', diamond: '#4169e1', legend: '#ef4444' };
+    return map[l] || 'var(--text-muted)';
   };
 
   const exportCSV = () => {
@@ -88,10 +88,10 @@ export const RankingsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>🥇</span> Classements
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Top {Math.min(filtered.length, 100)} joueurs</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Top {Math.min(filtered.length, 100)} joueurs</p>
         </div>
         <button className="btn btn-secondary" onClick={exportCSV}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -103,16 +103,16 @@ export const RankingsPage: React.FC = () => {
         <input className="form-input" placeholder="Rechercher..." value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} style={{ width: 250 }} />
       </div>
 
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
-        <table className="data-table">
+      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
+        <table className="data-table studio-secondary-table">
           <thead>
             <tr><th style={{ width: 60 }}>#</th><th>Joueur</th><th>Score</th><th>Parties</th><th>Précision</th><th>Ligue</th><th>Niveau</th></tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
             ) : paged.length === 0 ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucun classement</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucun classement</td></tr>
             ) : paged.map((r, i) => (
               <tr key={`${r.uid}_${i}`}>
                 <td>
@@ -120,13 +120,13 @@ export const RankingsPage: React.FC = () => {
                     width: 32, height: 32, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontWeight: 800, fontSize: 14,
                     background: r.rank <= 3 ? (r.rank === 1 ? '#ffd70018' : r.rank === 2 ? '#94a3b818' : '#cd7f3218') : 'transparent',
-                    color: r.rank === 1 ? '#ffd700' : r.rank === 2 ? '#94a3b8' : r.rank === 3 ? '#cd7f32' : '#64748b',
+                    color: r.rank === 1 ? '#ffd700' : r.rank === 2 ? 'var(--text-secondary)' : r.rank === 3 ? '#cd7f32' : 'var(--text-muted)',
                   }}>
                     {r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}
                   </div>
                 </td>
                 <td className="row-primary">
-                  <div><div style={{ fontWeight: 600 }}>{r.username || '—'}</div><div style={{ color: '#64748b', fontSize: 11 }}>{r.uid?.substring(0, 12)}...</div></div>
+                  <div><div style={{ fontWeight: 600 }}>{r.username || '—'}</div><div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{r.uid?.substring(0, 12)}...</div></div>
                 </td>
                 <td style={{ fontWeight: 700, color: '#ffd700' }}>{(r.score || 0).toLocaleString()}</td>
                 <td>{r.gamesPlayed || 0}</td>
@@ -142,7 +142,7 @@ export const RankingsPage: React.FC = () => {
       {totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 16, gap: 6, alignItems: 'center' }}>
           <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)} style={{ padding: '6px 10px' }}>←</button>
-          <span style={{ color: '#64748b', fontSize: 12 }}>{page + 1} / {totalPages}</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>{page + 1} / {totalPages}</span>
           <button className="btn btn-secondary" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)} style={{ padding: '6px 10px' }}>→</button>
         </div>
       )}

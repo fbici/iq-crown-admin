@@ -1,3 +1,4 @@
+import { Bell, CalendarDays, CheckCircle2, CircleHelp, Download, RefreshCw, Shapes, Users } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { parseFirestoreDate } from '../utils/firestoreDates';
 import { logger } from '../utils/logger';
@@ -101,23 +102,26 @@ export const DashboardPage: React.FC = () => {
   };
 
   const kpiCards = [
-    { title: 'Joueurs', value: stats.users, icon: Icons.people, color: '#4169e1', gradient: 'rgba(65,105,225,0.12)' },
-    { title: 'Questions', value: stats.questions, icon: Icons.quiz, color: '#10b981', gradient: 'rgba(16,185,129,0.12)' },
-    { title: 'Catégories', value: stats.categories, icon: Icons.category, color: '#3b82f6', gradient: 'rgba(59,130,246,0.12)' },
-    { title: 'Événements', value: stats.events, icon: Icons.event, color: '#ffd700', gradient: 'rgba(255,215,0,0.12)' },
-    { title: 'Annonces', value: stats.announcements, icon: Icons.campaign, color: '#ef4444', gradient: 'rgba(239,68,68,0.12)' },
+    { title: 'Joueurs', value: stats.users, icon: Users, color: '#929aff' },
+    { title: 'Questions', value: stats.questions, icon: CircleHelp, color: '#56c6eb' },
+    { title: 'Catégories', value: stats.categories, icon: Shapes, color: '#efb859' },
+    { title: 'Événements', value: stats.events, icon: CalendarDays, color: '#f67c94' },
+    { title: 'Annonces', value: stats.announcements, icon: Bell, color: '#5fdbb8' },
   ];
+  const rangeButtons = (label: string) => <div className="template-periods" role="group" aria-label={label}>
+    {[7, 30, 90].map(range => <button key={range} type="button" aria-pressed={days === range} onClick={() => setDays(range)}>{range}j</button>)}
+  </div>;
 
   return (
-    <div>
+    <div className="template-dashboard">
       <div className="page-header studio-dashboard-header">
         <div><h1 className="page-title">Indicateurs clés</h1><p className="page-subtitle">Vue d’ensemble · {days} derniers jours</p></div>
         <div className="page-actions">
-          <select className="form-select" aria-label="Période des graphiques" value={days} onChange={e => setDays(Number(e.target.value))}>
+          <label className="template-date-select"><CalendarDays size={14} /><select className="form-select" aria-label="Période des graphiques" value={days} onChange={e => setDays(Number(e.target.value))}>
             {[7, 30, 90].map(range => <option key={range} value={range}>{range} derniers jours</option>)}
-          </select>
-          <button className="btn btn-secondary" disabled={loading || error} onClick={exportSeries}>↓ Exporter les données</button>
-          <button className="btn btn-secondary" disabled={loading} onClick={() => refresh(value => value + 1)}>↻ Actualiser</button>
+          </select></label>
+          <button className="btn btn-secondary" disabled={loading || error} onClick={exportSeries}><Download size={14} /> Exporter les données</button>
+          <button className="btn btn-secondary" disabled={loading} onClick={() => refresh(value => value + 1)}><RefreshCw size={14} /> Actualiser</button>
         </div>
       </div>
       {loading ? <div className="panel studio-data-state" role="status">Chargement des indicateurs…</div>
@@ -125,23 +129,20 @@ export const DashboardPage: React.FC = () => {
         : <>
       {/* KPI Cards */}
       <div className="stat-grid studio-kpis">
-        {kpiCards.map((c, i) => (
-          <div key={i} className="stat-card" style={{ animation: `slideUp 0.3s ease ${i * 0.05}s both` }}>
-            <div className="stat-card-header">
-              <div className="stat-card-icon" style={{ background: c.gradient, color: c.color }}>{c.icon}</div>
-              <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>{c.title}</span>
-            </div>
-            <div className="stat-card-value">{c.value.toLocaleString('fr')}</div>
+        {kpiCards.map(({ title, value, icon: Icon, color }) => (
+          <div key={title} className="stat-card template-dashboard-kpi">
+            <div className="stat-card-header"><span className="stat-card-icon" style={{ color, background: `${color}25` }}><Icon size={20} /></span><span>{title}</span></div>
+            <div className="stat-card-value">{value.toLocaleString('fr')}</div>
+            <small>Total enregistré</small>
           </div>
         ))}
       </div>
 
       {/* Charts */}
       <div className="studio-grid">
-        <div className="panel" style={{ padding: 20 }}>
-          <h3 className="panel-title">Évolution des inscriptions</h3>
-          <p className="panel-subtitle" style={{ marginBottom: 16 }}>{days} derniers jours</p>
-          <ResponsiveContainer width="100%" height={200}>
+        <div className="panel template-chart-panel">
+          <div className="template-chart-title"><h3 className="panel-title">Évolution des inscriptions · {days} derniers jours</h3>{rangeButtons("Période des inscriptions")}</div>
+          <ResponsiveContainer width="100%" height={205}>
             <AreaChart data={chartData.registrations}>
               <defs>
                 <linearGradient id="colorReg" x1="0" y1="0" x2="0" y2="1">
@@ -153,15 +154,14 @@ export const DashboardPage: React.FC = () => {
               <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={11} />
               <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
               <Tooltip contentStyle={{ background: isLight ? '#ffffff' : '#1a1a2e', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 8, color: isLight ? '#0f172a' : '#f1f5f9' }} />
-              <Area type="monotone" dataKey="value" name="Inscriptions" stroke="#818cf8" fillOpacity={1} fill="url(#colorReg)" strokeWidth={2} />
+              <Area isAnimationActive={false} dot={days === 7 ? { r: 3, strokeWidth: 0 } : false} type="monotone" dataKey="value" name="Inscriptions" stroke="#818cf8" fillOpacity={1} fill="url(#colorReg)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="panel" style={{ padding: 20 }}>
-          <h3 className="panel-title">Évolution des questions</h3>
-          <p className="panel-subtitle" style={{ marginBottom: 16 }}>{days} derniers jours</p>
-          <ResponsiveContainer width="100%" height={200}>
+        <div className="panel template-chart-panel">
+          <div className="template-chart-title"><h3 className="panel-title">Évolution des questions</h3>{rangeButtons("Période des questions")}</div>
+          <ResponsiveContainer width="100%" height={205}>
             <AreaChart data={chartData.questions}>
               <defs>
                 <linearGradient id="colorGame" x1="0" y1="0" x2="0" y2="1">
@@ -173,7 +173,7 @@ export const DashboardPage: React.FC = () => {
               <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={11} />
               <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
               <Tooltip contentStyle={{ background: isLight ? '#ffffff' : '#1a1a2e', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 8, color: isLight ? '#0f172a' : '#f1f5f9' }} />
-              <Area type="monotone" dataKey="value" name="Questions" stroke="#22b8d6" fillOpacity={1} fill="url(#colorGame)" strokeWidth={2} />
+              <Area isAnimationActive={false} dot={days === 7 ? { r: 3, strokeWidth: 0 } : false} type="monotone" dataKey="value" name="Questions" stroke="#22b8d6" fillOpacity={1} fill="url(#colorGame)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -184,7 +184,7 @@ export const DashboardPage: React.FC = () => {
         {/* Stats Summary */}
         <div className="panel" style={{ padding: 24 }}>
           <h3 className="panel-title" style={{ marginBottom: 16 }}>Aperçu rapide</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
+          <div className="template-quick-stats">
             <div>
               <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 4 }}>Questions/Joueur</div>
               <div style={{ color: '#4169e1', fontSize: 22, fontWeight: 700 }}>
@@ -212,7 +212,7 @@ export const DashboardPage: React.FC = () => {
               { label: 'Auth', status: 'Firebase Auth', color: '#4169e1' },
             ].map((s, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: 'var(--text-secondary)', fontSize: 13 }}>{s.label}</span>
+                <span className="template-service-label"><CheckCircle2 size={15} /> {s.label}</span>
                 <span className="tag" style={{ background: `${s.color}18`, color: s.color }}>{s.status}</span>
               </div>
             ))}

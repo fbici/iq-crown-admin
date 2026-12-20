@@ -28,8 +28,8 @@ const RewardField: React.FC<{
       {icon}
     </div>
     <div style={{ flex: 1 }}>
-      <div style={{ color: '#f1f5f9', fontSize: 13, fontWeight: 600 }}>{label}</div>
-      <div style={{ color: '#64748b', fontSize: 11, marginTop: 2 }}>Récompense pour pub regardée</div>
+      <div style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 600 }}>{label}</div>
+      <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 2 }}>Récompense pour pub regardée</div>
     </div>
     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
       <input
@@ -39,7 +39,7 @@ const RewardField: React.FC<{
         onChange={e => onChange(Math.min(max, Math.max(min, parseInt(e.target.value) || 0)))}
         style={{ width: 80, textAlign: 'right', height: 36, fontSize: 14 }}
       />
-      <span style={{ color: '#64748b', fontSize: 12, minWidth: 40 }}>{suffix}</span>
+      <span style={{ color: 'var(--text-muted)', fontSize: 12, minWidth: 40 }}>{suffix}</span>
     </div>
   </div>
 );
@@ -80,10 +80,10 @@ export const RewardsPage: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>🎁</span> Récompenses Publicités
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Configurez les récompenses distribuées pour chaque pub regardée</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Configurez les récompenses distribuées pour chaque pub regardée</p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           {saving && <span className="tag tag-blue">Sauvegarde...</span>}
@@ -128,21 +128,21 @@ export const RewardsPage: React.FC = () => {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ color: '#f1f5f9', fontSize: 13, fontWeight: 600 }}>Coffre au trésor</div>
-              <div style={{ color: '#64748b', fontSize: 11, marginTop: 2 }}>Bonus aléatoire en regardant une pub</div>
+              <div style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 600 }}>Coffre au trésor</div>
+              <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 2 }}>Bonus aléatoire en regardant une pub</div>
             </div>
             <Toggle enabled={rewards.chestRewardEnabled} onToggle={() => update({ chestRewardEnabled: !rewards.chestRewardEnabled })} />
           </div>
           {rewards.chestRewardEnabled && (
             <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ color: '#94a3b8', fontSize: 12 }}>Coins du coffre</span>
+              <span style={{ color: 'var(--text-secondary)', fontSize: 12 }}>Coins du coffre</span>
               <input
                 type="number" className="form-input"
                 value={rewards.chestRewardCoins}
                 onChange={e => update({ chestRewardCoins: parseInt(e.target.value) || 0 })}
                 style={{ width: 80, textAlign: 'right', height: 32, fontSize: 13 }}
               />
-              <span style={{ color: '#64748b', fontSize: 12 }}>coins</span>
+              <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>coins</span>
             </div>
           )}
         </div>
@@ -154,8 +154,8 @@ export const RewardsPage: React.FC = () => {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ color: '#f1f5f9', fontSize: 13, fontWeight: 600 }}>Relance Défi du Jour</div>
-              <div style={{ color: '#64748b', fontSize: 11, marginTop: 2 }}>Permet de relancer le défi en regardant une pub</div>
+              <div style={{ color: 'var(--text-primary)', fontSize: 13, fontWeight: 600 }}>Relance Défi du Jour</div>
+              <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 2 }}>Permet de relancer le défi en regardant une pub</div>
             </div>
             <Toggle enabled={rewards.dailyChallengeReroll} onToggle={() => update({ dailyChallengeReroll: !rewards.dailyChallengeReroll })} />
           </div>
@@ -169,7 +169,7 @@ export const RewardsPage: React.FC = () => {
           Aperçu joueur
         </h3>
         <div style={{ background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.15)', borderRadius: 12, padding: 16 }}>
-          <div style={{ color: '#94a3b8', fontSize: 13, marginBottom: 12 }}>Le joueur verra :</div>
+          <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 12 }}>Le joueur verra :</div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {rewards.coinsBonus > 0 && <span className="tag tag-gold">+{rewards.coinsBonus} Coins</span>}
             {rewards.xpBonus > 0 && <span className="tag tag-violet">+{rewards.xpBonus} XP</span>}

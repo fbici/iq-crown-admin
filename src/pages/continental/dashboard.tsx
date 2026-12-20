@@ -1,38 +1,56 @@
+import world from '../../assets/world-outline.json';
+import { Download, Earth, Flag, Globe2, ListChecks, Shapes, Star } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../config/firebase';
-import { CONTINENTS, getFlagEmoji, getCountryName } from '../../config/continentalData';
+import { CONTINENTS, COUNTRY_FLAGS, getFlagEmoji, getCountryName } from '../../config/continentalData';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 import { glass } from '../../styles/glass';
 
-const KpiCard: React.FC<{ title: string; value: string | number; icon: React.ReactNode; color: string; delay: number }> = ({ title, value, icon, color, delay }) => (
-  <div className="stat-card" style={{ ...glass.card, ...glass.slideIn(delay) }}>
-    <div style={glass.glow(color)} />
-    <div style={{ padding: 12, borderRadius: 14, background: `${color}15`, color, display: 'inline-flex' }}>{icon}</div>
-    <div style={{ fontSize: 32, fontWeight: 800, color, marginTop: 16, letterSpacing: '-1px' }}>{value}</div>
-    <div style={{ fontSize: 12, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: 6 }}>{title}</div>
+const KpiCard: React.FC<{ title: string; value: string | number; icon: React.ReactNode; color: string; delay: number }> = ({ title, value, icon, color }) => (
+  <div className="panel template-continent-kpi" style={{ '--kpi-accent': color } as React.CSSProperties}>
+    <div>{icon}<span>{title}</span></div><strong>{typeof value === 'number' ? value.toLocaleString('fr') : value}</strong>
   </div>
 );
+
+function CountryMap({ ids }: { ids: string[] }) {
+  const points: Record<string, number[]> = world.points;
+  const markers = ids.flatMap(id => {
+    const code = Array.from(COUNTRY_FLAGS[id] ?? '').map(letter => String.fromCharCode((letter.codePointAt(0) ?? 0) - 0x1f1e6 + 65)).join('');
+    const point = points[code];
+    return point ? [{ id, x: point[0], y: point[1] }] : [];
+  });
+  return <div className="panel template-world-map"><h3>Pays avec des questions</h3>
+    <svg viewBox="0 0 400 216" role="img" aria-label={`${markers.length} pays représentés sur la carte`}>
+      <g className="template-world-land">{world.shapes.map((path, index) => <path key={index} d={path} />)}</g>
+      <g className="template-world-points">{markers.map(({ id, x, y }) => <circle key={id} cx={x} cy={y} r="2.5"><title>{getCountryName(id)}</title></circle>)}</g>
+    </svg><small><i /> {markers.length} pays sur la carte · {ids.length} avec des questions</small>
+  </div>;
+}
 
 export const ContinentalDashboard: React.FC = () => {
   const [stats, setStats] = useState({ continents: 7, countries: 0, categories: 0, questions: 0, activeCountries: 0, inactiveCountries: 0, publishedQuestions: 0, draftQuestions: 0 });
   const [chartData, setChartData] = useState<any[]>([]);
   const [topCountries, setTopCountries] = useState<any[]>([]);
+  const [activeIds, setActiveIds] = useState<string[]>([]);
+  const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => { loadData(); }, []);
 
   const loadData = async () => {
+    setLoading(true);
+    setFailed(false);
     try {
       const [qSnap, cSnap] = await Promise.all([
-        getDocs(collection(db, 'questions')).catch(() => ({ docs: [] })),
-        getDocs(collection(db, 'categories')).catch(() => ({ docs: [] })),
+        getDocs(collection(db, 'questions')),
+        getDocs(collection(db, 'categories')),
       ]);
 
       const questions = qSnap.docs.map(d => d.data());
       const continental = questions.filter(q => q.continentId || q.countryId);
-      const standard = questions.filter(q => !q.continentId && !q.countryId);
+
 
       // Count by continent
       const byContinent: Record<string, number> = {};
@@ -44,7 +62,8 @@ export const ContinentalDashboard: React.FC = () => {
         if (q.countryId) byCountry[q.countryId] = (byCountry[q.countryId] || 0) + 1;
       });
 
-      const uniqueCountries = new Set(continental.map(q => q.countryId).filter(Boolean));
+      const uniqueCountries = new Set<string>(continental.flatMap(q => typeof q.countryId === 'string' && q.countryId ? [q.countryId] : []));
+      setActiveIds([...uniqueCountries]);
 
       setStats({
         continents: 7,
@@ -53,8 +72,8 @@ export const ContinentalDashboard: React.FC = () => {
         questions: continental.length,
         activeCountries: uniqueCountries.size,
         inactiveCountries: 0,
-        publishedQuestions: continental.length,
-        draftQuestions: 0,
+        publishedQuestions: continental.filter(q => q.status === 'published' || q.published === true).length,
+        draftQuestions: continental.filter(q => q.status === 'draft').length,
       });
 
       setChartData(CONTINENTS.map(c => ({ name: c.name, value: byContinent[c.id] || 0, emoji: c.emoji })));
@@ -64,7 +83,7 @@ export const ContinentalDashboard: React.FC = () => {
         .slice(0, 10)
         .map(([id, count]) => ({ name: getCountryName(id), questions: count, flag: getFlagEmoji(id) }));
       setTopCountries(sorted);
-    } catch (e) { logger.error(e); }
+    } catch (e) { logger.error(e); setFailed(true); }
     setLoading(false);
   };
 
@@ -72,27 +91,28 @@ export const ContinentalDashboard: React.FC = () => {
 
   if (loading) return <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh', color: '#64748b' }}>Chargement...</div>;
 
+  if (failed) return <div className="panel studio-data-state" role="alert">Impossible de charger les données continentales. <button className="btn btn-secondary" onClick={loadData}>Réessayer</button></div>;
+  const exportSummary = () => {
+    const rows = chartData.map(row => `${row.name};${row.value}`);
+    const url = URL.createObjectURL(new Blob([`\uFEFFContinent;Questions\n${rows.join('\n')}`], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a'); link.href = url; link.download = 'iq-crown-continental.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
   return (
-    <div style={{ animation: 'fadeIn 0.3s ease' }}>
-      <div style={{ marginBottom: 28 }}>
-        <h2 className="page-title">
-          <span style={{ fontSize: 28 }}>🌍</span> Mode Continental
-        </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Vue d'ensemble du Mode Continental</p>
-      </div>
-
-      {/* KPIs */}
-      <div className="stat-grid studio-module-kpis">
-        <KpiCard title="Continents" value={stats.continents} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>} color="#1E88E5" delay={0} />
-        <KpiCard title="Pays" value={stats.countries} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>} color="#4CAF50" delay={0.05} />
-        <KpiCard title="Catégories" value={stats.categories} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l-5.5 9h11L12 2z"/></svg>} color="#FF8F00" delay={0.1} />
-        <KpiCard title="Questions" value={stats.questions} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>} color="#4169e1" delay={0.15} />
-        <KpiCard title="Pays actifs" value={stats.activeCountries} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>} color="#10b981" delay={0.2} />
-        <KpiCard title="Publiées" value={stats.publishedQuestions} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>} color="#ffd700" delay={0.25} />
+    <div className="template-continental">
+      <div className="page-header"><div><h2 className="page-title"><Globe2 className="template-section-icon" size={28} /> Mode Continental</h2><p className="page-subtitle">Vue d’ensemble du Mode Continental</p></div>
+        <button className="btn btn-secondary" onClick={exportSummary}><Download size={16} /> Exporter</button></div>
+      <div className="template-continental-kpis">
+        <KpiCard title="Continents" value={stats.continents} icon={<Earth size={19} />} color="#56c6eb" delay={0} />
+        <KpiCard title="Pays" value={stats.countries} icon={<Flag size={19} />} color="#929aff" delay={0} />
+        <KpiCard title="Catégories" value={stats.categories} icon={<Shapes size={19} />} color="#efb859" delay={0} />
+        <KpiCard title="Questions" value={stats.questions} icon={<ListChecks size={19} />} color="#929aff" delay={0} />
+        <KpiCard title="Pays représentés" value={stats.activeCountries} icon={<Globe2 size={19} />} color="#55dcb1" delay={0} />
+        <KpiCard title="Publiées" value={stats.publishedQuestions || (stats.questions > 0 && !stats.draftQuestions ? '—' : 0)} icon={<Star size={19} />} color="#efb859" delay={0} />
       </div>
 
       {/* Charts */}
-      <div className="studio-grid">
+      <div className="template-continental-charts">
+        <CountryMap ids={activeIds} />
         {/* Questions par continent */}
         <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
           <div style={glass.glow('#4169e1')} />
@@ -103,8 +123,8 @@ export const ContinentalDashboard: React.FC = () => {
               <XAxis dataKey="name" stroke="#475569" fontSize={11} />
               <YAxis stroke="#475569" fontSize={11} />
               <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
-              <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-                {chartData.map((_, i) => <Cell key={i} fill={pieColors[i % pieColors.length]} />)}
+              <Bar isAnimationActive={false} dataKey="value" radius={[6, 6, 0, 0]}>
+                {chartData.map((_, i) => <Cell key={i} fill={i % 2 ? "#22bfd6" : "#39d4ad"} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -120,7 +140,7 @@ export const ContinentalDashboard: React.FC = () => {
               <XAxis type="number" stroke="#475569" fontSize={11} />
               <YAxis type="category" dataKey="name" stroke="#475569" fontSize={11} width={100} />
               <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
-              <Bar dataKey="questions" fill="#ffd700" radius={[0, 6, 6, 0]} />
+              <Bar isAnimationActive={false} dataKey="questions" fill="#efae3f" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -132,7 +152,7 @@ export const ContinentalDashboard: React.FC = () => {
           <div key={c.id} style={{ ...glass.card, ...glass.slideIn(0.5 + i * 0.05), cursor: 'default' }}>
             <div style={glass.glow(c.color)} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-              <span style={{ fontSize: 28 }}>{c.emoji}</span>
+              <Globe2 size={25} style={{ color: c.color }} />
               <div>
                 <div style={{ color: '#f1f5f9', fontSize: 16, fontWeight: 700 }}>{c.name}</div>
                 <div style={{ color: '#64748b', fontSize: 12 }}>{c.countries.length} pays</div>

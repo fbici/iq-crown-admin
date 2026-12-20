@@ -50,15 +50,15 @@ export const SeasonsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: isLight ? '#0f172a' : '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: isLight ? '#0f172a' : 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>📅</span> Saisons
           </h2>
-          <p style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 13, marginTop: 4 }}>{seasons.length} saisons</p>
+          <p style={{ color: isLight ? 'var(--text-secondary)' : 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>{seasons.length} saisons</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditItem(null); setShowForm(true); }}>+ Nouvelle saison</button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 16 }}>
         {seasons.sort((a, b) => b.number - a.number).map((s, i) => (
           <div key={s.id} style={{
             background: isLight ? '#ffffff' : glass.card.background,
@@ -68,8 +68,8 @@ export const SeasonsPage: React.FC = () => {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
               <div>
-                <div style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{s.name}</div>
-                <div style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 12, marginTop: 2 }}>Saison #{s.number}</div>
+                <div style={{ color: isLight ? '#0f172a' : 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>{s.name}</div>
+                <div style={{ color: isLight ? 'var(--text-secondary)' : 'var(--text-muted)', fontSize: 12, marginTop: 2 }}>Saison #{s.number}</div>
               </div>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                 {statusTag(s.status)}
@@ -81,8 +81,8 @@ export const SeasonsPage: React.FC = () => {
                 </button>
               </div>
             </div>
-            {s.description && <div style={{ color: isLight ? '#475569' : '#94a3b8', fontSize: 13, marginBottom: 12 }}>{s.description}</div>}
-            <div style={{ display: 'flex', gap: 12, fontSize: 12, color: isLight ? '#94a3b8' : '#64748b' }}>
+            {s.description && <div style={{ color: isLight ? '#475569' : 'var(--text-secondary)', fontSize: 13, marginBottom: 12 }}>{s.description}</div>}
+            <div style={{ display: 'flex', gap: 12, fontSize: 12, color: isLight ? 'var(--text-secondary)' : 'var(--text-muted)' }}>
               <span>{s.startDate ? new Date(s.startDate).toLocaleDateString('fr') : '—'} → {s.endDate ? new Date(s.endDate).toLocaleDateString('fr') : '—'}</span>
             </div>
           </div>
@@ -108,7 +108,7 @@ const SeasonForm: React.FC<{ item: SeasonDoc | null; onSave: (d: Partial<SeasonD
     <div className="dialog-overlay" onClick={onClose}>
       <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 500 }}>
         <div className="dialog-header">
-          <h3 style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{item ? 'Modifier' : 'Nouvelle'} saison</h3>
+          <h3 style={{ color: isLight ? '#0f172a' : 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>{item ? 'Modifier' : 'Nouvelle'} saison</h3>
           <button className="btn btn-ghost" onClick={onClose}>✕</button>
         </div>
         <div className="dialog-body">

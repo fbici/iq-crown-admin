@@ -1,3 +1,4 @@
+import { Pencil, Trash2 } from 'lucide-react';
 import { Shapes } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
@@ -27,20 +28,22 @@ export const ContinentalCategoriesPage: React.FC = () => {
       const questions = qSnap.docs.map(d => d.data());
       const counts: Record<string, number> = {};
       questions.filter(q => q.continentId).forEach(q => {
-        const cat = q.category?.split('_').slice(1).join('_') || q.category;
-        if (cat) counts[cat] = (counts[cat] || 0) + 1;
+        if (typeof q.category !== 'string' || !q.category) return;
+        counts[q.category] = (counts[q.category] || 0) + 1;
+        const prefix = q.countryId ? `${q.countryId}_` : '';
+        if (prefix && q.category.startsWith(prefix)) {
+          const suffix = q.category.slice(prefix.length);
+          counts[suffix] = (counts[suffix] || 0) + 1;
+        }
       });
-
-      if (catSnap.docs.length > 0) {
-        setDocs(catSnap.docs.map(d => ({ id: d.id, ...d.data(), questionCount: counts[d.id] || (d.data() as any).questionCount || 0 } as CatDoc)));
-      } else {
-        // Initialize from static data
-        setDocs(CONTINENTAL_CATS.map((c, i) => ({
-          id: c, name: c.charAt(0).toUpperCase() + c.slice(1), icon: '📚',
-          color: [0x8b5cf6, 0x10b981, 0xf59e0b, 0x3b82f6, 0xef4444, 0x06b6d4, 0xec4899, 0xf97316][i] || 0x8b5cf6,
-          description: '', order: i, enabled: true, countryIds: [], questionCount: counts[c] || 0,
-        })));
-      }
+      const stored = catSnap.docs.map(d => ({ ...d.data(), id: d.id, questionCount: counts[d.id] ?? 0 } as CatDoc));
+      const configured = new Set(stored.map(category => category.id));
+      const defaults = CONTINENTAL_CATS.map((id, i) => ({
+        id, name: id.charAt(0).toUpperCase() + id.slice(1), icon: '',
+        color: [0x8b5cf6, 0x10b981, 0xf59e0b, 0x3b82f6, 0xef4444, 0x06b6d4, 0xec4899, 0xf97316][i],
+        description: '', order: i, enabled: true, countryIds: [], questionCount: counts[id] || 0,
+      })).filter(category => !configured.has(category.id));
+      setDocs([...defaults, ...stored]);
     } catch (e) { logger.error(e); }
     setLoading(false);
   };
@@ -90,7 +93,7 @@ export const ContinentalCategoriesPage: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   <div style={{ width: 44, height: 44, borderRadius: 12, background: `#${c.color?.toString(16).padStart(6, '0') || '8b5cf6'}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: `#${c.color?.toString(16).padStart(6, '0') || '8b5cf6'}`, fontSize: 20 }}>
-                    {c.icon || '📚'}
+                    <Shapes size={20} aria-hidden="true" />
                   </div>
                   <div>
                     <div style={{ color: 'var(--text-primary)', fontSize: 16, fontWeight: 700, textTransform: 'capitalize' }}>{c.name}</div>
@@ -98,12 +101,12 @@ export const ContinentalCategoriesPage: React.FC = () => {
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 4 }}>
-                  <button className="btn btn-ghost" style={{ padding: '4px' }} onClick={() => { setEditItem(c); setShowForm(true); }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffd700"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/></svg>
+                  <button type="button" aria-label="Modifier" className="btn btn-ghost studio-icon-action" style={{ padding: '4px' }} onClick={() => { setEditItem(c); setShowForm(true); }}>
+                    <Pencil size={15} aria-hidden="true" />
                   </button>
                   {!CONTINENTAL_CATS.includes(c.id) && (
-                    <button className="btn btn-ghost" style={{ padding: '4px' }} onClick={() => handleDelete(c.id)}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <button type="button" aria-label="Supprimer" className="btn btn-ghost studio-icon-action studio-icon-action-danger" style={{ padding: '4px' }} onClick={() => handleDelete(c.id)}>
+                      <Trash2 size={15} aria-hidden="true" />
                     </button>
                   )}
                 </div>

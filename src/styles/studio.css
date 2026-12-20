@@ -459,3 +459,8 @@ body.light .studio-editor-errors { color: #991b1b; }
   .studio-subpage-split { grid-template-columns: minmax(0, 1fr); }
   .studio-secondary-route .studio-subpage-panel :is(.form-group, .form-input, .form-select) { min-width: 0; }
 }
+
+.studio-country-flag { display: inline-block; width: 28px; height: 21px; border-radius: 3px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px var(--border); vertical-align: middle; }
+.studio-country-flag-fallback { display: inline-grid; place-items: center; color: var(--text-secondary); background: var(--bg-input); font-size: 10px; font-weight: 700; }
+.btn.studio-icon-action { min-width: 31px; min-height: 31px; color: var(--text-secondary) !important; }
+.btn.studio-icon-action-danger:hover { color: #f87171 !important; }

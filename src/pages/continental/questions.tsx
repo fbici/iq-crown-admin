@@ -1,9 +1,11 @@
+import { CountryFlag } from '../../components/CountryFlag';
+import { Pencil, Trash2 } from 'lucide-react';
 import { HelpCircle } from 'lucide-react';
 import React, { useEffect, useState, useMemo } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
 import { db } from '../../config/firebase';
-import { CONTINENTS, CONTINENTAL_CATS, getFlagEmoji, getCountryName } from '../../config/continentalData';
+import { CONTINENTS, CONTINENTAL_CATS, getCountryName } from '../../config/continentalData';
 import { IQuestion } from '../../interfaces';
 import { useNavigate } from 'react-router-dom';
 import { glass } from '../../styles/glass';
@@ -97,7 +99,7 @@ export const ContinentalQuestionsPage: React.FC = () => {
         {continentFilter && (
           <select className="form-select" style={{ width: 170 }} value={countryFilter} onChange={e => { setCountryFilter(e.target.value); setCategoryFilter(''); setPage(0); }}>
             <option value="">Tous les pays</option>
-            {countriesForContinent.map(c => <option key={c} value={c}>{getFlagEmoji(c)} {getCountryName(c)}</option>)}
+            {countriesForContinent.map(c => <option key={c} value={c}>{getCountryName(c)}</option>)}
           </select>
         )}
         {countryFilter && (
@@ -120,7 +122,7 @@ export const ContinentalQuestionsPage: React.FC = () => {
       {(continentFilter || countryFilter || categoryFilter) && (
         <div style={{ display: 'flex', gap: 6, marginBottom: 12, flexWrap: 'wrap' }}>
           {continentFilter && <span className="tag tag-blue">{CONTINENTS.find(c => c.id === continentFilter)?.emoji} {CONTINENTS.find(c => c.id === continentFilter)?.name}</span>}
-          {countryFilter && <span className="tag tag-cyan">{getFlagEmoji(countryFilter)} {getCountryName(countryFilter)}</span>}
+          {countryFilter && <span className="tag tag-cyan"><CountryFlag countryId={countryFilter} /> {getCountryName(countryFilter)}</span>}
           {categoryFilter && <span className="tag tag-violet">{categoryFilter}</span>}
           <span style={{ color: 'var(--text-muted)', fontSize: 12, display: 'flex', alignItems: 'center' }}>{filtered.length} résultats</span>
         </div>
@@ -148,18 +150,18 @@ export const ContinentalQuestionsPage: React.FC = () => {
               <tr key={q.id}>
                 <td className="row-primary" style={{ maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{q.text}</td>
                 <td>
-                  <span className="tag tag-cyan">{getFlagEmoji(q.countryId || '')} {(q.countryId || '').replace(/_/g, ' ')}</span>
+                  <span className="tag tag-cyan">{q.countryId && <CountryFlag countryId={q.countryId} />} {(q.countryId || '').replace(/_/g, ' ')}</span>
                 </td>
                 <td><span className="tag tag-blue">{(q.category || '').replace(/_/g, ' ')}</span></td>
                 <td><span className={`tag tag-${diffColor(q.difficulty)}`}>{diffLabel(q.difficulty)}</span></td>
                 <td>{q.timeLimitSeconds || 30}s</td>
                 <td>
                   <div style={{ display: 'flex', gap: 2 }}>
-                    <button className="btn btn-ghost" style={{ padding: '6px', color: '#ffd700' }} onClick={() => navigate(`/questions?search=${encodeURIComponent(q.text || '')}`)}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/></svg>
+                    <button type="button" aria-label="Modifier" className="btn btn-ghost studio-icon-action" style={{ padding: '6px', color: '#ffd700' }} onClick={() => navigate(`/questions?search=${encodeURIComponent(q.text || '')}`)}>
+                      <Pencil size={15} aria-hidden="true" />
                     </button>
-                    <button className="btn btn-ghost" style={{ padding: '6px', color: '#ef4444' }} onClick={() => handleDelete(q.id)}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <button type="button" aria-label="Supprimer" className="btn btn-ghost studio-icon-action studio-icon-action-danger" style={{ padding: '6px', color: '#ef4444' }} onClick={() => handleDelete(q.id)}>
+                      <Trash2 size={15} aria-hidden="true" />
                     </button>
                   </div>
                 </td>

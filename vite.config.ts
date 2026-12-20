@@ -14,6 +14,7 @@ export default defineConfig({
     allowedHosts: process.env.ARENA_PREVIEW_HOST ? [process.env.ARENA_PREVIEW_HOST] : [],
   },
   build: {
+    assetsInlineLimit: file => file.includes('/flag-icons/flags/') || file.includes('\\flag-icons\\flags\\') ? false : undefined,
     // Le gzip réel des gros chunks est < 160 kB (firebase = 148 kB):
     // le seuil par défaut (500 kB minifié) est trop strict pour ce vendor.
     chunkSizeWarningLimit: 650,

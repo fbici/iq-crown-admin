@@ -1,10 +1,12 @@
+import { Pencil, Trash2 } from 'lucide-react';
+import { CountryFlag } from '../../components/CountryFlag';
 import { MapPin } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { useParams, useNavigate } from 'react-router-dom';
 import { collection, getDocs, doc, getDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '../../config/firebase';
-import { CONTINENTS, getFlagEmoji, getCountryName, CONTINENTAL_CATS } from '../../config/continentalData';
+import { CONTINENTS, getCountryName, CONTINENTAL_CATS } from '../../config/continentalData';
 import { glass } from '../../styles/glass';
 
 export const CountryDetailPage: React.FC = () => {
@@ -41,7 +43,7 @@ export const CountryDetailPage: React.FC = () => {
       setData({
         id: id,
         name: countryData?.name || getCountryName(id),
-        flagEmoji: getFlagEmoji(id),
+        countryCode: countryData?.countryCode || countryData?.iso2,
         continentId,
         continentName: continent?.name || continentId,
         description: countryData?.description || '',
@@ -121,20 +123,20 @@ export const CountryDetailPage: React.FC = () => {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           Retour
         </button>
-        <span style={{ fontSize: 48 }}>{data.flagEmoji}</span>
+        <CountryFlag countryId={data.id} code={data.countryCode} />
         <div style={{ flex: 1 }}>
           <h2 className="page-title studio-subpage-title"><MapPin className="template-section-icon" size={24} aria-hidden="true" /> {data.name}</h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>{data.continentName} • {data.id}</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <button className="btn btn-secondary" onClick={() => setEditing(!editing)}>
-            {editing ? 'Annuler' : 'Modifier'}
+            {editing ? 'Annuler' : <><Pencil size={15} aria-hidden="true" /> Modifier</>}
           </button>
           <button className="btn btn-secondary" onClick={handleToggle}>
             {data.enabled ? 'Désactiver' : 'Activer'}
           </button>
           <button className="btn btn-secondary" onClick={handleDuplicate}>Dupliquer</button>
-          <button className="btn btn-danger" onClick={handleDelete}>Supprimer</button>
+          <button className="btn btn-danger" onClick={handleDelete}><Trash2 size={15} aria-hidden="true" /> Supprimer</button>
         </div>
       </div>
 

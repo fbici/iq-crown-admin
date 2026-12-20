@@ -2,12 +2,10 @@
 
 export const glass = {
   card: {
-    background: 'rgba(22, 22, 42, 0.8)',
-    backdropFilter: 'blur(20px)',
-    WebkitBackdropFilter: 'blur(20px)',
-    border: '1px solid rgba(65, 105, 225, 0.15)',
-    borderRadius: 20,
-    padding: 24,
+    background: 'var(--bg-card)',
+    border: '1px solid var(--border)',
+    borderRadius: 13,
+    padding: 18,
     transition: 'all 0.3s ease',
     position: 'relative' as const,
     overflow: 'hidden' as const,

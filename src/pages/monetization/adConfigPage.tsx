@@ -29,7 +29,7 @@ const ConfigField: React.FC<{
   suffix?: string; min?: number; max?: number; step?: number; disabled?: boolean;
 }> = ({ label, value, onChange, suffix, min = 0, max = 9999, step = 1, disabled }) => (
   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: '1px solid rgba(30,41,59,0.5)' }}>
-    <span style={{ color: '#94a3b8', fontSize: 13, fontWeight: 500 }}>{label}</span>
+    <span style={{ color: 'var(--text-secondary)', fontSize: 13, fontWeight: 500 }}>{label}</span>
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
       <input
         type="number"
@@ -40,7 +40,7 @@ const ConfigField: React.FC<{
         style={{ width: 100, textAlign: 'right', height: 36, fontSize: 14 }}
         disabled={disabled}
       />
-      {suffix && <span style={{ color: '#64748b', fontSize: 12, minWidth: 30 }}>{suffix}</span>}
+      {suffix && <span style={{ color: 'var(--text-muted)', fontSize: 12, minWidth: 30 }}>{suffix}</span>}
     </div>
   </div>
 );
@@ -100,10 +100,10 @@ export const AdConfigPage: React.FC<{
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>{icon}</span> {title}
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Configuration des publicités {type}</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Configuration des publicités {type}</p>
         </div>
         {saving && <span className="tag tag-blue">Sauvegarde...</span>}
         {saved && <span className="tag tag-green">Enregistré ✓</span>}
@@ -114,8 +114,8 @@ export const AdConfigPage: React.FC<{
         <div style={glass.glow(color)} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <div style={{ color: '#f1f5f9', fontSize: 16, fontWeight: 700 }}>Publicités {type}</div>
-            <div style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>
+            <div style={{ color: 'var(--text-primary)', fontSize: 16, fontWeight: 700 }}>Publicités {type}</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>
               {isEnabled ? 'Activées — les utilisateurs voient ces publicités' : 'Désactivées — masquées pour les utilisateurs'}
             </div>
           </div>
@@ -152,7 +152,7 @@ export const AdConfigPage: React.FC<{
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
           </div>
           <div>
-            <div style={{ color: '#94a3b8', fontSize: 13, lineHeight: 1.6 }}>
+            <div style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.6 }}>
               {type === 'rewarded' && 'Les vidéos récompensées sont regardées volontairement par le joueur en échange de bonus (coins, XP, jokers). Le joueur peut annuler à tout moment.'}
               {type === 'interstitial' && 'Les interstitiels s\'affichent automatiquement après un nombre défini de parties. Ne pas en abuser pour ne pas frustrer les joueurs.'}
               {type === 'banner' && 'Les bannières s\'affichent en bas de l\'écran. Elles se rafraîchissent automatiquement selon l\'intervalle défini.'}

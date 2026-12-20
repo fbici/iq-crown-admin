@@ -100,7 +100,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
     <div className="dialog-overlay" onClick={onClose}>
       <div className="dialog" onClick={e => e.stopPropagation()}>
         <div className="dialog-header">
-          <h3 style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>
+          <h3 style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>
             {isEditing ? 'Modifier la question' : 'Nouvelle question'}
           </h3>
           <button className="btn btn-ghost" onClick={onClose}>✕</button>
@@ -131,9 +131,9 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                   className="btn"
                   onClick={() => { setMode(m.id); setCategory(''); setContinent(''); setCountry(''); }}
                   style={{
-                    background: mode === m.id ? 'rgba(65,105,225,0.15)' : '#14142a',
-                    border: `1px solid ${mode === m.id ? '#4169e1' : '#1e293b'}`,
-                    color: mode === m.id ? '#4169e1' : '#94a3b8',
+                    background: mode === m.id ? 'rgba(65,105,225,0.15)' : 'var(--bg-input)',
+                    border: `1px solid ${mode === m.id ? '#4169e1' : 'var(--border)'}`,
+                    color: mode === m.id ? '#4169e1' : 'var(--text-secondary)',
                     flex: 1,
                   }}
                 >
@@ -198,15 +198,15 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
             {options.map((opt, i) => (
               <div key={i} style={{
                 display: 'flex', gap: 10, marginBottom: 8, padding: '10px 12px', borderRadius: 12,
-                background: correctIndex === i ? 'rgba(16,185,129,0.08)' : '#14142a',
-                border: `1px solid ${correctIndex === i ? '#10b981' : '#1e293b'}`,
+                background: correctIndex === i ? 'rgba(16,185,129,0.08)' : 'var(--bg-input)',
+                border: `1px solid ${correctIndex === i ? '#10b981' : 'var(--border)'}`,
               }}>
                 <button
                   onClick={() => setCorrectIndex(i)}
                   style={{
-                    width: 32, height: 32, borderRadius: 8, border: `1px solid ${correctIndex === i ? '#10b981' : '#1e293b'}`,
-                    background: correctIndex === i ? 'rgba(16,185,129,0.15)' : '#16162a',
-                    color: correctIndex === i ? '#10b981' : '#64748b', cursor: 'pointer', fontWeight: 600,
+                    width: 32, height: 32, borderRadius: 8, border: `1px solid ${correctIndex === i ? '#10b981' : 'var(--border)'}`,
+                    background: correctIndex === i ? 'rgba(16,185,129,0.15)' : 'var(--bg-card)',
+                    color: correctIndex === i ? '#10b981' : 'var(--text-muted)', cursor: 'pointer', fontWeight: 600,
                   }}
                 >
                   {correctIndex === i ? '✓' : String.fromCharCode(65 + i)}
@@ -233,9 +233,9 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                   { v: 3, l: 'Difficile', c: '#ef4444' },
                 ].map(d => (
                   <button key={d.v} className="btn" onClick={() => setDifficulty(d.v)} style={{
-                    flex: 1, background: difficulty === d.v ? `${d.c}18` : '#14142a',
-                    border: `1px solid ${difficulty === d.v ? d.c : '#1e293b'}`,
-                    color: difficulty === d.v ? d.c : '#94a3b8',
+                    flex: 1, background: difficulty === d.v ? `${d.c}18` : 'var(--bg-input)',
+                    border: `1px solid ${difficulty === d.v ? d.c : 'var(--border)'}`,
+                    color: difficulty === d.v ? d.c : 'var(--text-secondary)',
                   }}>
                     {d.l}
                   </button>
@@ -262,7 +262,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                 <img
                   src={imagePreview || imageUrl}
                   alt=""
-                  style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 10, border: '1px solid #1e293b' }}
+                  style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--border)' }}
                 />
               )}
               <div style={{ display: 'flex', gap: 6, flex: 1, flexWrap: 'wrap' }}>
@@ -325,7 +325,7 @@ export const QuestionDetailDialog: React.FC<{
     <div className="dialog-overlay" onClick={onClose}>
       <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 560 }}>
         <div className="dialog-header">
-          <h3 style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>Détail de la question</h3>
+          <h3 style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>Détail de la question</h3>
           <button className="btn btn-ghost" onClick={onClose}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#64748b"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
           </button>
@@ -337,14 +337,14 @@ export const QuestionDetailDialog: React.FC<{
               <img
                 src={question.imageUrl}
                 alt=""
-                style={{ width: '100%', maxHeight: 220, objectFit: 'cover', borderRadius: 10, border: '1px solid #1e293b' }}
+                style={{ width: '100%', maxHeight: 220, objectFit: 'cover', borderRadius: 10, border: '1px solid var(--border)' }}
               />
             </div>
           )}
           {/* Question text */}
           <div style={{ marginBottom: 20 }}>
-            <div style={{ color: '#64748b', fontSize: 11, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>Question</div>
-            <div style={{ color: '#f1f5f9', fontSize: 16, fontWeight: 600, lineHeight: 1.5 }}>{question.text}</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>Question</div>
+            <div style={{ color: 'var(--text-primary)', fontSize: 16, fontWeight: 600, lineHeight: 1.5 }}>{question.text}</div>
           </div>
 
           {/* Tags */}
@@ -365,27 +365,27 @@ export const QuestionDetailDialog: React.FC<{
 
           {/* Options */}
           <div style={{ marginBottom: 20 }}>
-            <div style={{ color: '#64748b', fontSize: 11, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5 }}>Réponses</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5 }}>Réponses</div>
             {(question.options || []).map((opt, i) => {
               const isCorrect = i === (question as any).correctIndex;
               return (
                 <div key={i} style={{
                   display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px',
                   marginBottom: 6, borderRadius: 10,
-                  background: isCorrect ? 'rgba(16,185,129,0.08)' : '#14142a',
-                  border: `1px solid ${isCorrect ? '#10b981' : '#1e293b'}`,
+                  background: isCorrect ? 'rgba(16,185,129,0.08)' : 'var(--bg-input)',
+                  border: `1px solid ${isCorrect ? '#10b981' : 'var(--border)'}`,
                 }}>
                   <div style={{
                     width: 28, height: 28, borderRadius: 6,
-                    background: isCorrect ? 'rgba(16,185,129,0.15)' : '#1a1a2e',
-                    border: `1px solid ${isCorrect ? '#10b981' : '#1e293b'}`,
+                    background: isCorrect ? 'rgba(16,185,129,0.15)' : 'var(--bg-card)',
+                    border: `1px solid ${isCorrect ? '#10b981' : 'var(--border)'}`,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 12, fontWeight: 600,
-                    color: isCorrect ? '#10b981' : '#64748b',
+                    color: isCorrect ? '#10b981' : 'var(--text-muted)',
                   }}>
                     {isCorrect ? '✓' : String.fromCharCode(65 + i)}
                   </div>
-                  <span style={{ color: isCorrect ? '#f1f5f9' : '#94a3b8', fontSize: 14 }}>
+                  <span style={{ color: isCorrect ? 'var(--text-primary)' : 'var(--text-secondary)', fontSize: 14 }}>
                     {opt}
                   </span>
                   {isCorrect && <span style={{ marginLeft: 'auto', color: '#10b981', fontSize: 12, fontWeight: 600 }}>Correcte</span>}
@@ -401,7 +401,7 @@ export const QuestionDetailDialog: React.FC<{
               borderRadius: 10, padding: 14,
             }}>
               <div style={{ color: '#3b82f6', fontSize: 11, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>Explication</div>
-              <div style={{ color: '#94a3b8', fontSize: 13, lineHeight: 1.5 }}>{question.explanation}</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.5 }}>{question.explanation}</div>
             </div>
           )}
         </div>

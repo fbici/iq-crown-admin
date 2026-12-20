@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight, Clock3, Download, Eye, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { logger } from '../../utils/logger';
@@ -247,7 +248,7 @@ const navigate = useNavigate();
   };
 
   return (
-    <div>
+    <div className="template-questions">
       {/* Header */}
       <div className="page-header">
         <div>
@@ -271,27 +272,16 @@ const navigate = useNavigate();
       </div>
 
       {/* Row 1: Search + Mode + Difficulty + Actions */}
-      <div className="toolbar studio-filterbar">
-        <div style={{ position: 'relative', width: 250 }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#475569" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', zIndex: 1 }}>
-            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-          <input
-            className="form-input"
-            placeholder="Rechercher une question..."
-            value={search}
-            onChange={e => { setSearch(e.target.value); setPage(0); }}
-            style={{ paddingLeft: 36, width: 250 }}
-          />
-        </div>
+      <div className="toolbar studio-filterbar template-question-filters">
+        <label className="template-search-field"><Search size={17} /><input className="form-input" placeholder="Rechercher une question…" aria-label="Rechercher une question" value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} /></label>
 
-        <select className="form-select" style={{ width: 170 }} value={modeFilter} onChange={e => handleModeChange(e.target.value)}>
+        <select className="form-select" aria-label="Mode de jeu" value={modeFilter} onChange={e => handleModeChange(e.target.value)}>
           <option value="all">Tous les modes</option>
           <option value="standard">Quiz / Millionnaire / Défi</option>
           <option value="continental">Continental</option>
         </select>
 
-        <select className="form-select" style={{ width: 140 }} value={difficultyFilter} onChange={e => { setDifficultyFilter(e.target.value); setPage(0); }}>
+        <select className="form-select" aria-label="Difficulté" value={difficultyFilter} onChange={e => { setDifficultyFilter(e.target.value); setPage(0); }}>
           <option value="all">Difficulté</option>
           <option value="1">Facile</option>
           <option value="2">Moyen</option>
@@ -303,7 +293,7 @@ const navigate = useNavigate();
             {/* Continent */}
             <select className="form-select" style={{ width: 180 }} value={continentFilter} onChange={e => handleContinentChange(e.target.value)}>
               <option value="">Tous les continents</option>
-              {CONTINENTS.map(c => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
+              {CONTINENTS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
 
             {/* Country (only if continent selected) */}
@@ -324,7 +314,7 @@ const navigate = useNavigate();
           </>
         ) : (
           /* Standard category filter */
-          <select className="form-select" style={{ width: 200 }} value={categoryFilter} onChange={e => { setCategoryFilter(e.target.value); setPage(0); }}>
+          <select className="form-select" aria-label="Catégorie" value={categoryFilter} onChange={e => { setCategoryFilter(e.target.value); setPage(0); }}>
             <option value="">Toutes les catégories</option>
             {STANDARD_CATS.map(c => <option key={c} value={c}>{c.replace(/_/g, ' ')}</option>)}
           </select>
@@ -381,19 +371,19 @@ const navigate = useNavigate();
                   {q.countryId && <span className="tag tag-cyan" style={{ marginLeft: 4 }}>{q.countryId.replace(/_/g, ' ')}</span>}
                 </td>
                 <td><span className={`tag tag-${diffColor(q.difficulty)}`}>{diffLabel(q.difficulty)}</span></td>
-                <td>{q.timeLimitSeconds || 30}s</td>
+                <td><span className="template-player-meta"><Clock3 size={14} /> {q.timeLimitSeconds || 30}s</span></td>
                 <td>{q.continentId ? <span className="tag tag-violet">Continental</span> : <span className="tag tag-cyan">Quiz</span>}</td>
                 <td>
                   <div className="row-actions" style={{ display: 'flex', gap: 2 }}>
                     <button className="btn btn-ghost btn-sm" style={{ color: '#3b82f6' }} title="Voir" onClick={() => setViewQuestion(q)}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                      <Eye size={16} />
                     </button>
                     <button className="btn btn-ghost btn-sm" title="Modifier" onClick={() => { setEditQuestion(q); setShowForm(true); }}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                      <Pencil size={16} />
                     </button>
                     {canDelete && (
                       <button className="btn btn-ghost btn-sm" style={{ color: '#ef4444' }} title="Supprimer" onClick={() => handleDelete(q.id)}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        <Trash2 size={16} />
                       </button>
                     )}
                   </div>
@@ -406,18 +396,18 @@ const navigate = useNavigate();
 
       {chosen.length > 0 && <div className="studio-selection" role="group" aria-label="Sélection de questions">
         <span>{chosen.length} sélectionnée{chosen.length > 1 ? 's' : ''}</span>
-        <button className="btn btn-secondary btn-sm" onClick={exportSelected}>Exporter la sélection</button>
-        <button className="btn btn-ghost btn-sm" onClick={() => setSelected([])}>Désélectionner</button>
+        <button className="btn btn-secondary btn-sm" onClick={exportSelected}><Download size={15} /> Exporter la sélection</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setSelected([])}><X size={15} /> Désélectionner</button>
       </div>}
       {/* Pagination */}
       <div className="studio-table-footer">
         <span className="toolbar-count">{resultCount} résultats</span>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-          <button className="btn btn-secondary btn-sm" aria-label="Page précédente" disabled={page === 0 || loading} onClick={() => fetchPage(page - 1)}>
+          <button className="btn btn-secondary btn-sm" aria-label="Page précédente" disabled={page === 0 || loading} onClick={() => isSearchMode ? setPage(page - 1) : fetchPage(page - 1)}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
           </button>
           <span className="toolbar-count" style={{ padding: '0 8px' }}>Page {page + 1} / {totalPages}</span>
-          <button className="btn btn-secondary btn-sm" aria-label="Page suivante" disabled={page >= totalPages - 1 || loading || paged.length === 0} onClick={() => fetchPage(page + 1)}>
+          <button className="btn btn-secondary btn-sm" aria-label="Page suivante" disabled={page >= totalPages - 1 || loading || paged.length === 0} onClick={() => isSearchMode ? setPage(page + 1) : fetchPage(page + 1)}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
           </button>
         </div>

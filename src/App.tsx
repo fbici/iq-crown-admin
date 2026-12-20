@@ -1,3 +1,4 @@
+import { Bell as BellIcon, CalendarDays, CircleDollarSign, Crown, Gamepad2, Globe2, LayoutDashboard, Megaphone, Search, Settings, Shapes, Shield, HelpCircle, Trophy, Users } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
@@ -58,19 +59,19 @@ const Sidebar: React.FC<{
   const location = useLocation();
 
   const items = [
-    { path: '/dashboard', icon: 'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z', label: 'Tableau de bord' },
-    { path: '/users', icon: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z', label: 'Joueurs' },
-    { path: '/questions', icon: 'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z', label: 'Questions' },
-    { path: '/categories', icon: 'M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z', label: 'Catégories' },
-    { path: '/monetization', icon: 'M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z', label: 'Monétisation' },
-    { path: '/continental', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z', label: 'Continental' },
-    { path: '/tournaments', icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z', label: 'Tournois' },
-    { path: '/events', icon: 'M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z', label: 'Événements' },
-    { path: '/announcements', icon: 'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z', label: 'Annonces' },
-    { path: '/notifications', icon: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z', label: 'Notifications' },
-    { path: '/game-sessions', icon: 'M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H4v-2h7v2zm9-4H4V7h16v2z', label: 'Sessions de jeu' },
-    { path: '/game-config', icon: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z', label: 'Configuration du jeu' },
-    { path: '/admins', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z', label: 'Administrateurs' },
+    { path: '/dashboard', icon: LayoutDashboard, label: 'Tableau de bord' },
+    { path: '/users', icon: Users, label: 'Joueurs' },
+    { path: '/questions', icon: HelpCircle, label: 'Questions' },
+    { path: '/categories', icon: Shapes, label: 'Catégories' },
+    { path: '/monetization', icon: CircleDollarSign, label: 'Monétisation' },
+    { path: '/continental', icon: Globe2, label: 'Continental' },
+    { path: '/tournaments', icon: Trophy, label: 'Tournois' },
+    { path: '/events', icon: CalendarDays, label: 'Événements' },
+    { path: '/announcements', icon: Megaphone, label: 'Annonces' },
+    { path: '/notifications', icon: BellIcon, label: 'Notifications' },
+    { path: '/game-sessions', icon: Gamepad2, label: 'Sessions de jeu' },
+    { path: '/game-config', icon: Settings, label: 'Configuration du jeu' },
+    { path: '/admins', icon: Shield, label: 'Administrateurs' },
   ];
 
   const monetizationSub = [
@@ -126,7 +127,7 @@ const Sidebar: React.FC<{
       {/* Logo + Hamburger */}
       <div className="sidebar-logo">
         <div className="sidebar-logo-icon">
-          <img src="/logo.png" alt="IQ" style={{ width: 28, height: 28, borderRadius: 6, objectFit: 'cover' }} />
+          <Crown size={24} strokeWidth={1.7} aria-hidden="true" />
         </div>
         <div className="sidebar-logo-text" style={{ flex: 1 }}>
           <div className="sidebar-title">IQ Crown</div>
@@ -160,9 +161,7 @@ const Sidebar: React.FC<{
                 onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); go(item.path); } }}
                 title={collapsed ? item.label : undefined}
               >
-                <svg className="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d={item.icon} />
-                </svg>
+                <item.icon className="icon" size={17} strokeWidth={1.7} aria-hidden="true" />
                 {!collapsed && <span>{item.label}</span>}
               </a>
             ))}
@@ -231,7 +230,16 @@ const Header: React.FC<{
     monetization: 'Monétisation', 'game-config': 'Configuration du jeu', admins: 'Administrateurs',
     profile: 'Mon profil', settings: 'Paramètres',
   };
-  const section = sectionNames[pathname.split('/')[1]] ?? 'Tableau de bord';
+  const detailNames: Record<string, string> = {
+    'import-export': 'Import / Export', seasons: 'Saisons', list: 'Tous les tournois', create: 'Créer un tournoi',
+    participants: 'Participants', rankings: 'Classements', rewards: 'Récompenses', stats: 'Statistiques',
+    activity: 'Journal d’activité', history: 'Historique', tests: 'Tests', audit: 'Journal d’audit',
+    continents: 'Continents', countries: 'Pays', categories: 'Catégories', questions: 'Questions',
+    rewarded: 'Publicités récompensées', interstitial: 'Interstitiels', banner: 'Bannières',
+  };
+  const [, routeGroup, routeDetail, routeItem] = pathname.split('/');
+  const section = sectionNames[routeGroup] ?? 'Tableau de bord';
+  const detail = routeItem && routeDetail === 'countries' ? 'Détail du pays' : detailNames[routeDetail];
 
 
   const handleSearch = (e: React.FormEvent) => {
@@ -282,9 +290,10 @@ const Header: React.FC<{
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
       </button>
       <nav className="studio-breadcrumb" aria-label="Fil d’Ariane">
-        <span>Back-office</span><span aria-hidden="true">/</span><strong aria-current="page">{section}</strong>
+        <span>Back-office</span><span aria-hidden="true">/</span><strong aria-current={detail ? undefined : "page"}>{section}</strong>{detail && <><span aria-hidden="true">/</span><strong aria-current="page">{detail}</strong></>}
       </nav>
       <form onSubmit={handleSearch} className="studio-header-search" role="search">
+        <Search size={16} aria-hidden="true" />
         <input
           className="header-search"
           placeholder="Rechercher une question…"
@@ -388,6 +397,7 @@ const Header: React.FC<{
 // ─── Layout ───────────────────────────────────────
 
 const Layout: React.FC = () => {
+  const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
@@ -404,7 +414,7 @@ const Layout: React.FC = () => {
   }, []);
 
   return (
-    <div className="main-layout">
+    <div className={`main-layout ${pathname === "/dashboard" ? "template-dashboard-layout" : ""} ${collapsed ? "template-nav-collapsed" : ""}`}>
       <a className="studio-skip" href="#main-content">Aller au contenu</a>
       {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />}
       <Sidebar
@@ -413,13 +423,13 @@ const Layout: React.FC = () => {
         onToggleCollapse={() => setCollapsed(!collapsed)}
         onNavigate={() => setMobileOpen(false)}
       />
-      <div className="main-content" style={{ marginLeft: collapsed ? 64 : 240, transition: 'margin-left 0.3s' }}>
+      <div className="main-content">
         <Header
           theme={theme}
           onToggleTheme={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
           onToggleMobile={() => setMobileOpen(o => !o)}
         />
-        <main className="main-body" id="main-content">
+        <main className={`main-body ${pathname.split('/').filter(Boolean).length > 1 ? 'studio-secondary-route' : ''}`} id="main-content">
           <Routes>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/questions" element={<QuestionList />} />

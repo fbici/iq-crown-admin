@@ -112,10 +112,10 @@ export const CountriesPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>🗺️</span> Pays
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>{filtered.length} pays • {countries.length} total</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>{filtered.length} pays • {countries.length} total</p>
         </div>
       </div>
 
@@ -146,8 +146,8 @@ export const CountriesPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
-        <table className="data-table">
+      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, overflow: 'hidden', ...glass.slideIn(0.1) }}>
+        <table className="data-table studio-secondary-table">
           <thead>
             <tr>
               <th onClick={() => handleSort('name')} style={{ cursor: 'pointer' }}>Pays <SortIcon field="name" /></th>
@@ -161,23 +161,23 @@ export const CountriesPage: React.FC = () => {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
             ) : paged.length === 0 ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucun pays</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucun pays</td></tr>
             ) : paged.map(c => (
               <tr key={c.id} style={{ cursor: 'pointer' }} onClick={() => navigate(`/continental/countries/${c.id}`)}>
                 <td className="row-primary">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <span style={{ fontSize: 22 }}>{c.flagEmoji}</span>
                     <div>
-                      <div style={{ color: '#f1f5f9', fontWeight: 600 }}>{c.name}</div>
-                      <div style={{ color: '#64748b', fontSize: 11 }}>{c.id}</div>
+                      <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{c.name}</div>
+                      <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{c.id}</div>
                     </div>
                   </div>
                 </td>
                 <td><span className="tag tag-blue">{c.continentName}</span></td>
                 <td>{c.categoryCount}</td>
-                <td style={{ fontWeight: 600, color: '#f1f5f9' }}>{c.questionCount}</td>
+                <td style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{c.questionCount}</td>
                 <td>
                   <span style={{ color: diffColor(c.avgDifficulty), fontSize: 12, fontWeight: 600 }}>
                     {diffLabel(c.avgDifficulty)} ({c.avgDifficulty.toFixed(1)})
@@ -197,7 +197,7 @@ export const CountriesPage: React.FC = () => {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, color: '#64748b', fontSize: 13 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, color: 'var(--text-muted)', fontSize: 13 }}>
           <span>{filtered.length} résultats</span>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)} style={{ padding: '6px 10px' }}>←</button>

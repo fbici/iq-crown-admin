@@ -69,18 +69,18 @@ export const ContinentsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>🌍</span> Continents
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Gérez les continents du Mode Continental</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Gérez les continents du Mode Continental</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditItem(null); setShowForm(true); }}>+ Nouveau continent</button>
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</div>
+        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 16 }}>
           {docs.sort((a, b) => a.order - b.order).map((c, i) => (
             <div key={c.id} style={{ ...glass.card, ...glass.slideIn(i * 0.05), opacity: c.enabled ? 1 : 0.6 }}>
               <div style={glass.glow(`#${c.color?.toString(16).padStart(6, '0') || '8b5cf6'}`)} />
@@ -88,8 +88,8 @@ export const ContinentsPage: React.FC = () => {
                 <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                   <span style={{ fontSize: 36 }}>{c.emoji}</span>
                   <div>
-                    <div style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{c.name}</div>
-                    <div style={{ color: '#64748b', fontSize: 12 }}>{c.id}</div>
+                    <div style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>{c.name}</div>
+                    <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>{c.id}</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 4 }}>
@@ -101,7 +101,7 @@ export const ContinentsPage: React.FC = () => {
                   </button>
                 </div>
               </div>
-              <div style={{ color: '#94a3b8', fontSize: 13, lineHeight: 1.5, marginBottom: 16 }}>{c.description}</div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.5, marginBottom: 16 }}>{c.description}</div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <span className="tag tag-blue">{questionCounts[c.id] || 0} questions</span>
                 <span className="tag tag-green">{CONTINENTS.find(ct => ct.id === c.id)?.countries.length || 0} pays</span>
@@ -137,7 +137,7 @@ const ContinentForm: React.FC<{ item: ContinentDoc | null; onSave: (d: Partial<C
     <div className="dialog-overlay" onClick={onClose}>
       <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 500 }}>
         <div className="dialog-header">
-          <h3 style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{item ? 'Modifier' : 'Nouveau'} continent</h3>
+          <h3 style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>{item ? 'Modifier' : 'Nouveau'} continent</h3>
           <button className="btn btn-ghost" onClick={onClose}>✕</button>
         </div>
         <div className="dialog-body">

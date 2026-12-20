@@ -144,20 +144,20 @@ export const ImportExportPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 28 }}>📦</span> Import / Export
         </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Importez et exportez les questions continentales</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Importez et exportez les questions continentales</p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         {/* Import */}
         <div style={{ ...glass.card, ...glass.slideIn(0.1) }}>
           <div style={glass.glow('#4169e1')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Importer</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Importer</h3>
           <div style={{ border: '2px dashed #1e293b', borderRadius: 12, padding: 32, textAlign: 'center', cursor: 'pointer', marginBottom: 16 }} onClick={() => fileInputRef.current?.click()}>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="#475569" style={{ marginBottom: 8 }}><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
-            <div style={{ color: '#64748b', fontSize: 13 }}>Glissez un fichier JSON ou CSV</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>Glissez un fichier JSON ou CSV</div>
             <div style={{ color: '#475569', fontSize: 11, marginTop: 4 }}>ou cliquez pour sélectionner</div>
           </div>
           <input ref={fileInputRef} type="file" accept=".json,.csv" style={{ display: 'none' }} onChange={handleFileSelect} />
@@ -169,7 +169,7 @@ export const ImportExportPage: React.FC = () => {
                 <span className="tag tag-red">{preview.invalid} invalides</span>
               </div>
               {preview.errors.length > 0 && (
-                <div style={{ maxHeight: 150, overflowY: 'auto', background: '#14142a', borderRadius: 8, padding: 12, marginBottom: 12 }}>
+                <div style={{ maxHeight: 150, overflowY: 'auto', background: 'var(--bg-input)', borderRadius: 8, padding: 12, marginBottom: 12 }}>
                   {preview.errors.map((e, i) => <div key={i} style={{ color: '#ef4444', fontSize: 11, marginBottom: 4 }}>{e}</div>)}
                 </div>
               )}
@@ -191,8 +191,8 @@ export const ImportExportPage: React.FC = () => {
         {/* Export */}
         <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
           <div style={glass.glow('#10b981')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Exporter</h3>
-          <p style={{ color: '#94a3b8', fontSize: 13, marginBottom: 20 }}>Exportez toutes les questions continentales depuis Firestore</p>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Exporter</h3>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 20 }}>Exportez toutes les questions continentales depuis Firestore</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <button className="btn btn-primary" onClick={() => handleExport('json')} disabled={exporting} style={{ justifyContent: 'center' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>

@@ -72,18 +72,18 @@ export const ContinentalCategoriesPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>📂</span> Catégories Continental
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>{docs.length} catégories • Associez des catégories à des pays</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>{docs.length} catégories • Associez des catégories à des pays</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditItem(null); setShowForm(true); }}>+ Nouvelle catégorie</button>
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</div>
+        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
           {docs.sort((a, b) => a.order - b.order).map((c, i) => (
             <div key={c.id} style={{ ...glass.card, ...glass.slideIn(i * 0.05), opacity: c.enabled ? 1 : 0.6 }}>
               <div style={glass.glow(`#${c.color?.toString(16).padStart(6, '0') || '8b5cf6'}`)} />
@@ -93,8 +93,8 @@ export const ContinentalCategoriesPage: React.FC = () => {
                     {c.icon || '📚'}
                   </div>
                   <div>
-                    <div style={{ color: '#f1f5f9', fontSize: 16, fontWeight: 700, textTransform: 'capitalize' }}>{c.name}</div>
-                    <div style={{ color: '#64748b', fontSize: 11 }}>{c.id}</div>
+                    <div style={{ color: 'var(--text-primary)', fontSize: 16, fontWeight: 700, textTransform: 'capitalize' }}>{c.name}</div>
+                    <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{c.id}</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 4 }}>
@@ -150,7 +150,7 @@ const CategoryForm: React.FC<{ item: CatDoc | null; onSave: (d: Partial<CatDoc>)
     <div className="dialog-overlay" onClick={onClose}>
       <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 600 }}>
         <div className="dialog-header">
-          <h3 style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{item ? 'Modifier' : 'Nouvelle'} catégorie</h3>
+          <h3 style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>{item ? 'Modifier' : 'Nouvelle'} catégorie</h3>
           <button className="btn btn-ghost" onClick={onClose}>✕</button>
         </div>
         <div className="dialog-body" style={{ maxHeight: 600 }}>
@@ -183,17 +183,17 @@ const CategoryForm: React.FC<{ item: CatDoc | null; onSave: (d: Partial<CatDoc>)
           </div>
           <div className="form-group">
             <label className="form-label">Pays associés</label>
-            <div style={{ maxHeight: 200, overflowY: 'auto', background: '#14142a', borderRadius: 10, padding: 12, border: '1px solid #1e293b' }}>
+            <div style={{ maxHeight: 200, overflowY: 'auto', background: 'var(--bg-input)', borderRadius: 10, padding: 12, border: '1px solid var(--border)' }}>
               {CONTINENTS.map(c => (
                 <div key={c.id} style={{ marginBottom: 12 }}>
-                  <div style={{ color: '#94a3b8', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', marginBottom: 6 }}>{c.emoji} {c.name}</div>
+                  <div style={{ color: 'var(--text-secondary)', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', marginBottom: 6 }}>{c.emoji} {c.name}</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {c.countries.map(country => (
                       <button key={country} className="btn" onClick={() => toggleCountry(country)} style={{
                         padding: '4px 8px', fontSize: 11,
-                        background: countryIds.includes(country) ? 'rgba(65,105,225,0.15)' : '#1a1a2e',
-                        border: `1px solid ${countryIds.includes(country) ? '#4169e1' : '#1e293b'}`,
-                        color: countryIds.includes(country) ? '#4169e1' : '#64748b',
+                        background: countryIds.includes(country) ? 'rgba(65,105,225,0.15)' : 'var(--bg-card)',
+                        border: `1px solid ${countryIds.includes(country) ? '#4169e1' : 'var(--border)'}`,
+                        color: countryIds.includes(country) ? '#4169e1' : 'var(--text-muted)',
                       }}>
                         {country.replace(/_/g, ' ')}
                       </button>

@@ -1,3 +1,4 @@
+import { CalendarDays, ChevronLeft, ChevronRight, Crosshair, Gamepad2, Globe2, LayoutPanelLeft, RefreshCw, Target, Trophy, Zap } from 'lucide-react';
 import { parseFirestoreDate } from '../../utils/firestoreDates';
 import React, { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
@@ -49,13 +50,13 @@ export const GameSessionsPage: React.FC = () => {
     setLoading(false);
   };
 
-  const modeEmoji: Record<string, string> = {
-    quiz: '⚡', millionaire: '🏆', daily: '📅', continental: '🌍',
+  const modes = {
+    all: { label: 'Toutes', icon: null, color: '#959cff' },
+    quiz: { label: 'Quiz', icon: Zap, color: '#929aff' },
+    millionaire: { label: 'Millionnaire', icon: Trophy, color: '#efb859' },
+    daily: { label: 'Défi du jour', icon: CalendarDays, color: '#63cced' },
+    continental: { label: 'Continental', icon: Globe2, color: '#55dcb1' },
   };
-  const modeColor: Record<string, string> = {
-    quiz: '#3b82f6', millionaire: '#ffd700', daily: '#4169e1', continental: '#10b981',
-  };
-
   const filtered = modeFilter === 'all' ? sessions : sessions.filter(s => s.mode === modeFilter);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / 25));
@@ -68,47 +69,28 @@ export const GameSessionsPage: React.FC = () => {
   };
 
   return (
-    <div>
+    <div className="template-sessions">
       <div className="page-header">
-        <div><h1 className="page-title">Sessions de jeu</h1><p className="page-subtitle">Historique des 200 dernières parties chargées</p></div>
-        <button className="btn btn-secondary" disabled={loading} onClick={loadSessions}>↻ Actualiser</button>
+        <div><h1 className="page-title">Sessions de jeu</h1><p className="page-subtitle">Historique des parties jouées</p></div>
+        <button className="btn btn-secondary" disabled={loading} onClick={loadSessions}><RefreshCw size={16} /> Actualiser</button>
       </div>
 
-      {/* Stats */}
-      <div className="stat-grid studio-module-kpis">
+      <div className="template-session-kpis">
         {[
-          { label: 'Total sessions', value: stats.total, color: '#3b82f6' },
-          { label: 'Score moyen', value: Math.round(stats.avgScore), color: '#ffd700' },
-          { label: 'Précision moy.', value: `${stats.avgAccuracy.toFixed(1)}%`, color: '#10b981' },
-          { label: 'Modes joués', value: Object.keys(stats.byMode).length, color: '#4169e1' },
-        ].map(item => (
-          <div key={item.label} style={{
-            background: 'var(--bg-card)', border: '1px solid var(--border)',
-            borderRadius: 12, padding: '14px 16px',
-          }}>
-            <div style={{ color: 'var(--text-muted)', fontSize: 11, marginBottom: 4 }}>{item.label}</div>
-            <div style={{ color: item.color, fontSize: 22, fontWeight: 700 }}>{item.value}</div>
+          { label: 'Total sessions', value: stats.total, color: '#8a91ff', icon: Gamepad2 },
+          { label: 'Score moyen', value: Math.round(stats.avgScore), color: '#efb859', icon: Target },
+          { label: 'Précision moy.', value: `${stats.avgAccuracy.toLocaleString('fr', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, color: '#48d7a3', icon: Crosshair },
+          { label: 'Modes joués', value: Object.keys(stats.byMode).length, color: '#62cbe6', icon: LayoutPanelLeft },
+        ].map(({ label, value, color, icon: Icon }) => (
+          <div key={label} className="panel template-session-kpi">
+            <span>{label}</span><div><i style={{ color, background: `${color}29` }}><Icon size={25} /></i><strong>{loading || loadError ? '—' : value}</strong></div>
           </div>
         ))}
       </div>
-
-      {/* Filters */}
-      <div className="studio-chipbar">
-        {['all', 'quiz', 'millionaire', 'daily', 'continental'].map(f => (
-          <button
-            key={f} aria-pressed={modeFilter === f}
-            onClick={() => { setModeFilter(f); setPage(0); }}
-            style={{
-              padding: '6px 14px',
-              background: modeFilter === f ? '#4169e1' : 'var(--bg-card)',
-              border: `1px solid ${modeFilter === f ? '#4169e1' : 'var(--border)'}`,
-              borderRadius: 20, color: modeFilter === f ? '#fff' : 'var(--text-secondary)',
-              fontSize: 12, fontWeight: 500, cursor: 'pointer',
-            }}
-          >
-            {f === 'all' ? 'Toutes' : `${modeEmoji[f] || ''} ${f}`}
-          </button>
-        ))}
+      <div className="studio-chipbar template-session-filters" aria-label="Modes de jeu">
+        {Object.entries(modes).map(([key, { label, color, icon: Icon }]) => <button className="btn" key={key} aria-pressed={modeFilter === key} style={{ color, borderColor: color }} onClick={() => { setModeFilter(key); setPage(0); }}>
+          {Icon && <Icon size={17} />} {label}
+        </button>)}
       </div>
 
       {/* Table */}
@@ -131,12 +113,15 @@ export const GameSessionsPage: React.FC = () => {
             ) : loadError ? (
               <tr><td colSpan={7}><div className="studio-data-state" role="alert">Impossible de charger les sessions. <button className="btn btn-secondary btn-sm" onClick={loadSessions}>Réessayer</button></div></td></tr>
             ) : filtered.length === 0 ? (
-              <tr><td colSpan={7}><div className="empty-state"><div className="empty-state-icon" aria-hidden="true">🎮</div><div className="empty-state-title">Aucune session</div><p className="empty-state-hint">{modeFilter === 'all' ? 'Les parties jouées apparaîtront ici.' : 'Aucune partie pour ce mode.'}</p><button className="btn btn-secondary" onClick={loadSessions}>↻ Actualiser</button></div></td></tr>
-            ) : visibleSessions.map(s => (
+              <tr><td colSpan={7}><div className="empty-state"><div className="empty-state-icon" aria-hidden="true"><Gamepad2 size={68} strokeWidth={1.35} /></div><div className="empty-state-title">Aucune session</div><p className="empty-state-hint">{modeFilter === 'all' ? 'Les parties jouées apparaîtront ici.' : 'Aucune partie pour ce mode.'}</p><button className="btn btn-secondary" onClick={loadSessions}><RefreshCw size={16} /> Actualiser</button></div></td></tr>
+            ) : visibleSessions.map(s => {
+              const mode = modes[s.mode as keyof typeof modes];
+              const ModeIcon = mode?.icon ?? Gamepad2;
+              return (
               <tr key={s.id}>
                 <td>
-                  <span className="tag" style={{ background: `${modeColor[s.mode] || '#666'}18`, color: modeColor[s.mode] || '#666' }}>
-                    {modeEmoji[s.mode] || '🎮'} {s.mode}
+                  <span className="tag" style={{ background: `${mode?.color ?? '#8091ab'}18`, color: mode?.color ?? 'var(--text-secondary)' }}>
+                    <ModeIcon size={14} /> {mode?.label ?? s.mode}
                   </span>
                 </td>
                 <td style={{ color: 'var(--text-secondary)', fontSize: 12, maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -159,15 +144,15 @@ export const GameSessionsPage: React.FC = () => {
                   {formatDate(s.createdAt || s.timestamp)}
                 </td>
               </tr>
-            ))}
+            ); })}
           </tbody>
         </table>
         {!loading && !loadError && <div className="studio-table-footer studio-embedded-footer">
           <span className="toolbar-count">{filtered.length} session{filtered.length !== 1 ? 's' : ''}</span>
           <div className="page-actions">
-            <button className="btn btn-secondary btn-sm" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</button>
+            <button className="btn btn-secondary btn-sm" disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronLeft size={15} /> Précédent</button>
             <span className="toolbar-count">{page + 1} / {pageCount}</span>
-            <button className="btn btn-secondary btn-sm" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>Suivant</button>
+            <button className="btn btn-secondary btn-sm" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>Suivant <ChevronRight size={15} /></button>
           </div>
         </div>}
       </div>

@@ -121,7 +121,7 @@ export const CreateTournamentPage: React.FC = () => {
     ended: 'Terminé',
     cancelled: 'Annulé',
   };
-  const statusColors: Record<string, string> = { draft: '#64748b', published: '#3b82f6', active: '#10b981', ended: '#ffd700', cancelled: '#ef4444' };
+  const statusColors: Record<string, string> = { draft: 'var(--text-muted)', published: '#3b82f6', active: '#10b981', ended: '#ffd700', cancelled: '#ef4444' };
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
@@ -130,7 +130,7 @@ export const CreateTournamentPage: React.FC = () => {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           Retour
         </button>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9' }}>{editId ? 'Modifier' : 'Créer'} un tournoi</h2>
+        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)' }}>{editId ? 'Modifier' : 'Créer'} un tournoi</h2>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
@@ -139,7 +139,7 @@ export const CreateTournamentPage: React.FC = () => {
           {/* Basic info */}
           <div style={{ ...glass.card, ...glass.slideIn(0.1) }}>
             <div style={glass.glow(form.color)} />
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Informations générales</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Informations générales</h3>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
               <span style={{ fontSize: 40 }}>{form.icon}</span>
               <div style={{ flex: 1 }}>
@@ -157,7 +157,7 @@ export const CreateTournamentPage: React.FC = () => {
           {/* Schedule */}
           <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
             <div style={glass.glow('#3b82f6')} />
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Planning</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Planning</h3>
             <div style={{ display: 'flex', gap: 12 }}>
               <div className="form-group" style={{ flex: 1 }}><label className="form-label">Date début</label><input className="form-input" type="datetime-local" value={form.startDate} onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))} /></div>
               <div className="form-group" style={{ flex: 1 }}><label className="form-label">Date fin</label><input className="form-input" type="datetime-local" value={form.endDate} onChange={e => setForm(f => ({ ...f, endDate: e.target.value }))} /></div>
@@ -173,7 +173,7 @@ export const CreateTournamentPage: React.FC = () => {
           {/* Game config */}
           <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
             <div style={glass.glow('#10b981')} />
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Configuration</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Configuration</h3>
             <div style={{ display: 'flex', gap: 12 }}>
               <div className="form-group" style={{ flex: 1 }}><label className="form-label">Mode de jeu</label>
                 <select className="form-select" value={form.gameMode} onChange={e => setForm(f => ({ ...f, gameMode: e.target.value }))}>
@@ -188,9 +188,9 @@ export const CreateTournamentPage: React.FC = () => {
                 {STANDARD_CATS.map(cat => (
                   <button key={cat} className="btn" onClick={() => toggleCategory(cat)} style={{
                     padding: '4px 10px', fontSize: 11,
-                    background: form.categories.includes(cat) ? 'rgba(65,105,225,0.15)' : '#14142a',
-                    border: `1px solid ${form.categories.includes(cat) ? '#4169e1' : '#1e293b'}`,
-                    color: form.categories.includes(cat) ? '#4169e1' : '#64748b',
+                    background: form.categories.includes(cat) ? 'rgba(65,105,225,0.15)' : 'var(--bg-input)',
+                    border: `1px solid ${form.categories.includes(cat) ? '#4169e1' : 'var(--border)'}`,
+                    color: form.categories.includes(cat) ? '#4169e1' : 'var(--text-muted)',
                   }}>{cat.replace(/_/g, ' ')}</button>
                 ))}
               </div>
@@ -202,9 +202,9 @@ export const CreateTournamentPage: React.FC = () => {
                     ...f, leagues: f.leagues.includes(league) ? f.leagues.filter(l => l !== league) : [...f.leagues, league]
                   }))} style={{
                     padding: '4px 10px', fontSize: 11, textTransform: 'capitalize',
-                    background: form.leagues.includes(league) ? 'rgba(65,105,225,0.15)' : '#14142a',
-                    border: `1px solid ${form.leagues.includes(league) ? '#4169e1' : '#1e293b'}`,
-                    color: form.leagues.includes(league) ? '#4169e1' : '#64748b',
+                    background: form.leagues.includes(league) ? 'rgba(65,105,225,0.15)' : 'var(--bg-input)',
+                    border: `1px solid ${form.leagues.includes(league) ? '#4169e1' : 'var(--border)'}`,
+                    color: form.leagues.includes(league) ? '#4169e1' : 'var(--text-muted)',
                   }}>{league}</button>
                 ))}
               </div>
@@ -216,9 +216,9 @@ export const CreateTournamentPage: React.FC = () => {
                     ...f, languages: f.languages.includes(lang) ? f.languages.filter(l => l !== lang) : [...f.languages, lang]
                   }))} style={{
                     padding: '4px 10px', fontSize: 11, textTransform: 'uppercase',
-                    background: form.languages.includes(lang) ? 'rgba(65,105,225,0.15)' : '#14142a',
-                    border: `1px solid ${form.languages.includes(lang) ? '#4169e1' : '#1e293b'}`,
-                    color: form.languages.includes(lang) ? '#4169e1' : '#64748b',
+                    background: form.languages.includes(lang) ? 'rgba(65,105,225,0.15)' : 'var(--bg-input)',
+                    border: `1px solid ${form.languages.includes(lang) ? '#4169e1' : 'var(--border)'}`,
+                    color: form.languages.includes(lang) ? '#4169e1' : 'var(--text-muted)',
                   }}>{lang}</button>
                 ))}
               </div>
@@ -231,14 +231,14 @@ export const CreateTournamentPage: React.FC = () => {
           {/* Status */}
           <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
             <div style={glass.glow(statusColors[form.status])} />
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', marginBottom: 12 }}>Statut</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Statut</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {statusOptions.map(s => (
                 <button key={s} className="btn" onClick={() => setStatus(s)} style={{
                   justifyContent: 'flex-start', padding: '10px 14px', textAlign: 'left',
                   background: form.status === s ? `${statusColors[s]}18` : 'transparent',
                   border: `1px solid ${form.status === s ? statusColors[s] : 'transparent'}`,
-                  color: form.status === s ? statusColors[s] : '#64748b',
+                  color: form.status === s ? statusColors[s] : 'var(--text-muted)',
                 }}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: statusColors[s], flexShrink: 0 }} />
                   {statusLabels[s]}
@@ -246,7 +246,7 @@ export const CreateTournamentPage: React.FC = () => {
               ))}
             </div>
             {editId && (
-              <p style={{ color: '#64748b', fontSize: 11, marginTop: 8, lineHeight: 1.4 }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 8, lineHeight: 1.4 }}>
                 Le statut est enregistré immédiatement dès qu'il est cliqué.
               </p>
             )}
@@ -255,13 +255,13 @@ export const CreateTournamentPage: React.FC = () => {
           {/* Rewards preview */}
           <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
             <div style={glass.glow('#ffd700')} />
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', marginBottom: 12 }}>Récompenses</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Récompenses</h3>
             {[
               { label: '1er', data: rewards.first, color: '#ffd700' },
-              { label: '2ème', data: rewards.second, color: '#94a3b8' },
+              { label: '2ème', data: rewards.second, color: 'var(--text-secondary)' },
               { label: '3ème', data: rewards.third, color: '#cd7f32' },
               { label: 'Top 10', data: rewards.top10, color: '#3b82f6' },
-              { label: 'Tous', data: rewards.allParticipants, color: '#64748b' },
+              { label: 'Tous', data: rewards.allParticipants, color: 'var(--text-muted)' },
             ].map((r, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(30,41,59,0.5)' }}>
                 <span style={{ color: r.color, fontSize: 12, fontWeight: 600 }}>{r.label}</span>

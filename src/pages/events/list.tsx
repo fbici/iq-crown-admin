@@ -1,4 +1,5 @@
-import { formatFirestorePeriod, toDatetimeLocal } from '../../utils/firestoreDates';
+import { CalendarRange, CalendarX, Coins, Flag, Megaphone, Pencil, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react';
+import { formatFirestorePeriod, parseFirestoreDate, toDatetimeLocal } from '../../utils/firestoreDates';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { stripHtml } from '../../utils/validation';
@@ -10,6 +11,7 @@ import { useCanDelete } from '../../context/AdminContext';
 export const EventsList: React.FC = () => {
   const canDelete = useCanDelete();
   const [events, setEvents] = useState<IEvent[]>([]);
+  const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editEvent, setEditEvent] = useState<IEvent | null>(null);
@@ -18,10 +20,11 @@ export const EventsList: React.FC = () => {
 
   const loadEvents = async () => {
     setLoading(true);
+    setFailed(false);
     try {
       const snap = await getDocs(collection(db, 'events'));
       setEvents(snap.docs.map(d => ({ id: d.id, ...d.data() } as IEvent)));
-    } catch (e) { logger.error(e); }
+    } catch (e) { logger.error(e); setFailed(true); }
     setLoading(false);
   };
 
@@ -43,15 +46,18 @@ export const EventsList: React.FC = () => {
     loadEvents();
   };
 
+  const archived = events.filter(item => (parseFirestoreDate(item.endDate)?.getTime() ?? Infinity) < Date.now());
+  const current = events.filter(item => !archived.includes(item));
+
   return (
-    <div>
+    <div className="template-editorial">
       <div className="page-header">
         <div>
           <h2 className="page-title">Événements</h2>
           <p className="page-subtitle">{events.length} événements</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditEvent(null); setShowForm(true); }}>
-          + Nouvel événement
+          <Plus size={17} /> Nouvel événement
         </button>
       </div>
 
@@ -71,23 +77,24 @@ export const EventsList: React.FC = () => {
           <tbody>
             {loading ? (
               <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
-            ) : events.length === 0 ? (
+            ) : failed ? (
+              <tr><td colSpan={7} className="studio-data-state"><span role="alert">Impossible de charger les événements.</span> <button className="btn btn-secondary" onClick={loadEvents}><RefreshCw size={15} /> Réessayer</button></td></tr>
+            ) : current.length === 0 ? (
               <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucun événement</td></tr>
-            ) : events.map(e => (
+            ) : current.map(e => (
               <tr key={e.id}>
                 <td className="row-primary">{e.title}</td>
                 <td style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.description || '—'}</td>
                 <td style={{ fontSize: 12, color: '#94a3b8' }}>
-                  {formatFirestorePeriod(e.startDate, e.endDate)}
-                  {!e.startDate && !e.endDate && 'Permanent'}
+                  <span className="template-period-cell"><CalendarRange size={15} /> {e.startDate || e.endDate ? formatFirestorePeriod(e.startDate, e.endDate) : 'Permanent'}</span>
                 </td>
-                <td style={{ color: '#ffd700' }}>+{e.bonusXp || 0} XP</td>
-                <td style={{ color: '#f97316' }}>+{e.bonusCoins || 0}</td>
+                <td><span className="tag tag-gold">+{e.bonusXp || 0} XP</span></td>
+                <td><span className="tag tag-gold"><Coins size={13} /> +{e.bonusCoins || 0}</span></td>
                 <td><span className={`tag ${e.enabled ? 'tag-green' : 'tag-red'}`}>{e.enabled ? 'Actif' : 'Inactif'}</span></td>
                 <td>
-                  <button className="btn btn-ghost" onClick={() => { setEditEvent(e); setShowForm(true); }}>Modifier</button>
+                  <button className="btn template-edit-btn btn-sm" onClick={() => { setEditEvent(e); setShowForm(true); }}><Pencil size={14} /> Modifier</button>
                   {canDelete && (
-                    <button className="btn btn-ghost" style={{ color: '#ef4444' }} onClick={() => handleDelete(e.id)}>Supprimer</button>
+                    <button className="btn btn-danger-outline btn-sm" onClick={() => handleDelete(e.id)}><Trash2 size={14} /> Supprimer</button>
                   )}
                 </td>
               </tr>
@@ -96,6 +103,10 @@ export const EventsList: React.FC = () => {
         </table>
       </div>
 
+      {!loading && !failed && <section className="template-archives" aria-labelledby="event-archives-title">
+        <h3 id="event-archives-title">Historique et archives ({archived.length})</h3>
+        <div className="panel">{archived.length ? <ul className="template-archive-list">{archived.map(item => <li key={item.id}><strong>{item.title}</strong><span>{formatFirestorePeriod(item.startDate, item.endDate)}</span><button className="btn btn-secondary btn-sm" onClick={() => { setEditEvent(item); setShowForm(true); }}><Pencil size={14} /> Modifier</button></li>)}</ul> : <div className="template-editorial-empty"><CalendarX size={36} /><strong>Aucun événement</strong><span>Aucun événement historique pour le moment.</span><button className="btn btn-secondary" onClick={() => { setEditEvent(null); setShowForm(true); }}><Plus size={16} /> Créer un événement</button></div>}</div>
+      </section>}
       {showForm && <EventFormDialog event={editEvent} onClose={() => { setShowForm(false); setEditEvent(null); }} onSaved={() => { setShowForm(false); setEditEvent(null); loadEvents(); }} />}
     </div>
   );

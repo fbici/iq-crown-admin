@@ -47,17 +47,17 @@ export const StatisticsPage: React.FC = () => {
 
   if (loading) return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh' }}>
-      <div style={{ color: '#64748b', fontSize: 14 }}>Chargement...</div>
+      <div style={{ color: 'var(--text-muted)', fontSize: 14 }}>Chargement...</div>
     </div>
   );
 
   return (
     <div style={anim.fadeIn}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 28 }}>📊</span> Statistiques
         </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Analyse des publicités et récompenses</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Analyse des publicités et récompenses</p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
@@ -80,7 +80,7 @@ export const StatisticsPage: React.FC = () => {
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis dataKey="name" stroke="#475569" fontSize={11} />
               <YAxis stroke="#475569" fontSize={11} />
-              <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
+              <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
               <Area type="monotone" dataKey="rewarded" stroke={colors.green} fill="url(#gR)" strokeWidth={2} name="Rewarded" />
               <Area type="monotone" dataKey="interstitial" stroke={colors.blue} fill="url(#gI)" strokeWidth={2} name="Interstitial" />
             </AreaChart>
@@ -96,7 +96,7 @@ export const StatisticsPage: React.FC = () => {
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
               <XAxis dataKey="name" stroke="#475569" fontSize={11} />
               <YAxis stroke="#475569" fontSize={11} />
-              <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
+              <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
               <Bar dataKey="banner" fill={colors.cyan} radius={[6, 6, 0, 0]} name="Banners" />
             </BarChart>
           </ResponsiveContainer>
@@ -114,12 +114,12 @@ export const StatisticsPage: React.FC = () => {
                 <Pie data={typeBreakdown} cx="50%" cy="50%" outerRadius={90} innerRadius={50} dataKey="value" paddingAngle={4}>
                   {typeBreakdown.map((_, i) => <Cell key={i} fill={pieColors[i % pieColors.length]} />)}
                 </Pie>
-                <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
-                <Legend formatter={(value) => <span style={{ color: '#94a3b8', fontSize: 12 }}>{value}</span>} />
+                <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
+                <Legend formatter={(value) => <span style={{ color: 'var(--text-secondary)', fontSize: 12 }}>{value}</span>} />
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucune donnée</div>
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune donnée</div>
           )}
         </div>
 
@@ -133,12 +133,12 @@ export const StatisticsPage: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                 <XAxis type="number" stroke="#475569" fontSize={11} />
                 <YAxis type="category" dataKey="name" stroke="#475569" fontSize={11} width={80} />
-                <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid #1e293b', borderRadius: 10, color: '#f1f5f9' }} />
+                <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text-primary)' }} />
                 <Bar dataKey="value" fill={colors.green} radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucune donnée</div>
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune donnée</div>
           )}
         </div>
       </div>

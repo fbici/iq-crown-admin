@@ -1,3 +1,4 @@
+import { Crown, Plus, Shield, ShieldCheck, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
@@ -95,17 +96,17 @@ export const AdminsPage: React.FC = () => {
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
-      <div className="page-header">
+      <div className="page-header template-admin-heading">
         <div>
           <h2 className="page-title">
-            <span style={{ fontSize: 28 }}>🛡️</span> Administrateurs
+            <ShieldCheck className="template-section-icon" size={26} /> Administrateurs
           </h2>
           <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>
             {admins.length} compte(s) avec accès au back-office — <code style={{ background: '#1a1a2e', padding: '1px 5px', borderRadius: 4 }}>admins/&#123;uid&#125;</code>
           </p>
         </div>
         <button className="btn btn-primary" onClick={() => setShowAdd(true)}>
-          + Ajouter un admin
+          <Plus size={17} /> Ajouter un administrateur
         </button>
       </div>
 
@@ -171,10 +172,10 @@ export const AdminsPage: React.FC = () => {
       {/* ── Dialog ajout ── */}
       {showAdd && (
         <div className="dialog-overlay" onClick={() => setShowAdd(false)}>
-          <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 460 }}>
+          <div className="dialog template-admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-add-heading" onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === 'Escape') setShowAdd(false); }}>
             <div className="dialog-header">
-              <h3 style={{ color: '#f1f5f9', fontSize: 16, fontWeight: 700, margin: 0 }}>Ajouter un administrateur</h3>
-              <button className="btn btn-ghost" onClick={() => setShowAdd(false)}>✕</button>
+              <h3 id="admin-add-heading">Ajouter un administrateur</h3>
+              <button className="btn btn-ghost" aria-label="Fermer" onClick={() => setShowAdd(false)}><X size={19} /></button>
             </div>
             <div className="dialog-body">
               <p style={{ color: '#64748b', fontSize: 12, marginBottom: 14 }}>
@@ -183,7 +184,7 @@ export const AdminsPage: React.FC = () => {
               </p>
               <label style={{ display: 'block', marginBottom: 10 }}>
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>UID Firebase *</div>
-                <input className="form-input" value={newUid} onChange={e => setNewUid(e.target.value)} placeholder="ex: 7Xk9..." />
+                <input autoFocus className="form-input" value={newUid} onChange={e => setNewUid(e.target.value)} placeholder="ex: 7Xk9..." />
               </label>
               <label style={{ display: 'block', marginBottom: 10 }}>
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>Email *</div>
@@ -193,18 +194,14 @@ export const AdminsPage: React.FC = () => {
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>Nom affiché</div>
                 <input className="form-input" value={newName} onChange={e => setNewName(e.target.value)} />
               </label>
-              <label style={{ display: 'block' }}>
-                <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>Rôle</div>
-                <select className="form-select" value={newRole} onChange={e => setNewRole(e.target.value)}>
-                  <option value="admin">Admin</option>
-                  <option value="super_admin">Super Admin</option>
-                </select>
-              </label>
+              <fieldset className="template-role-picker"><legend className="form-label">Rôle</legend>
+                {[{ value: 'admin', label: 'Administrateur', Icon: Shield }, { value: 'super_admin', label: 'Super administrateur', Icon: Crown }].map(({ value, label, Icon }) => <label key={value} className="template-role-option"><input type="radio" name="admin-role" value={value} checked={newRole === value} onChange={() => setNewRole(value)} /><Icon size={17} /> {label}</label>)}
+              </fieldset>
             </div>
             <div className="dialog-footer" style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
               <button className="btn btn-secondary" onClick={() => setShowAdd(false)}>Annuler</button>
-              <button className="btn" style={{ background: '#ffd700', color: '#0a0a12', fontWeight: 700 }} onClick={handleAdd}>
-                Ajouter
+              <button className="btn btn-primary" onClick={handleAdd}>
+                <Plus size={16} /> Ajouter l’accès
               </button>
             </div>
           </div>

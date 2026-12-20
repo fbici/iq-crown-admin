@@ -109,7 +109,7 @@ export const CountryDetailPage: React.FC = () => {
     navigate(`/continental/countries/${newId}`);
   };
 
-  if (loading) return <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</div>;
+  if (loading) return <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</div>;
   if (!data) return <div style={{ textAlign: 'center', padding: 40, color: '#ef4444' }}>Pays non trouvé</div>;
 
   return (
@@ -122,8 +122,8 @@ export const CountryDetailPage: React.FC = () => {
         </button>
         <span style={{ fontSize: 48 }}>{data.flagEmoji}</span>
         <div style={{ flex: 1 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9' }}>{data.name}</h2>
-          <p style={{ color: '#64748b', fontSize: 13 }}>{data.continentName} • {data.id}</p>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)' }}>{data.name}</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>{data.continentName} • {data.id}</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <button className="btn btn-secondary" onClick={() => setEditing(!editing)}>
@@ -143,7 +143,7 @@ export const CountryDetailPage: React.FC = () => {
           <div style={glass.glow('#4169e1')} />
           {editing ? (
             <div>
-              <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Modifier</h3>
+              <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Modifier</h3>
               <div style={{ display: 'flex', gap: 12 }}>
                 <div className="form-group" style={{ flex: 1 }}>
                   <label className="form-label">Nom</label>
@@ -174,16 +174,16 @@ export const CountryDetailPage: React.FC = () => {
             </div>
           ) : (
             <div>
-              <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Informations</h3>
-              {data.description && <p style={{ color: '#94a3b8', fontSize: 13, lineHeight: 1.6, marginBottom: 16 }}>{data.description}</p>}
+              <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Informations</h3>
+              {data.description && <p style={{ color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.6, marginBottom: 16 }}>{data.description}</p>}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                 <div>
-                  <div style={{ color: '#64748b', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5 }}>Capitale</div>
-                  <div style={{ color: '#f1f5f9', fontSize: 14, fontWeight: 600, marginTop: 4 }}>{data.capital || '—'}</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5 }}>Capitale</div>
+                  <div style={{ color: 'var(--text-primary)', fontSize: 14, fontWeight: 600, marginTop: 4 }}>{data.capital || '—'}</div>
                 </div>
                 <div>
-                  <div style={{ color: '#64748b', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5 }}>Population</div>
-                  <div style={{ color: '#f1f5f9', fontSize: 14, fontWeight: 600, marginTop: 4 }}>{data.population || '—'}</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5 }}>Population</div>
+                  <div style={{ color: 'var(--text-primary)', fontSize: 14, fontWeight: 600, marginTop: 4 }}>{data.population || '—'}</div>
                 </div>
               </div>
             </div>
@@ -194,7 +194,7 @@ export const CountryDetailPage: React.FC = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
             <div style={glass.glow('#ffd700')} />
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', marginBottom: 12 }}>Statistiques</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Statistiques</h3>
             {[
               { label: 'Catégories', value: stats.categories, color: '#3b82f6' },
               { label: 'Questions', value: stats.questions, color: '#4169e1' },
@@ -205,7 +205,7 @@ export const CountryDetailPage: React.FC = () => {
               { label: 'Coins distribués', value: stats.coins.toLocaleString(), color: '#f97316' },
             ].map((s, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(30,41,59,0.5)' }}>
-                <span style={{ color: '#94a3b8', fontSize: 12 }}>{s.label}</span>
+                <span style={{ color: 'var(--text-secondary)', fontSize: 12 }}>{s.label}</span>
                 <span style={{ color: s.color, fontSize: 13, fontWeight: 700 }}>{s.value}</span>
               </div>
             ))}
@@ -214,7 +214,7 @@ export const CountryDetailPage: React.FC = () => {
           {/* Categories */}
           <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
             <div style={glass.glow('#10b981')} />
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', marginBottom: 12 }}>Catégories</h3>
+            <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Catégories</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {CONTINENTAL_CATS.map(cat => (
                 <span key={cat} className="tag tag-cyan" style={{ textTransform: 'capitalize' }}>{cat}</span>

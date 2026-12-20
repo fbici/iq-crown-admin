@@ -33,20 +33,20 @@ export const TournamentRewardsPage: React.FC = () => {
 
   const tiers = [
     { key: 'first', label: '1er', icon: '🥇', color: '#ffd700', gradient: 'rgba(255,215,0,0.08)' },
-    { key: 'second', label: '2ème', icon: '🥈', color: '#94a3b8', gradient: 'rgba(148,163,184,0.08)' },
+    { key: 'second', label: '2ème', icon: '🥈', color: 'var(--text-secondary)', gradient: 'rgba(148,163,184,0.08)' },
     { key: 'third', label: '3ème', icon: '🥉', color: '#cd7f32', gradient: 'rgba(205,127,50,0.08)' },
     { key: 'top10', label: 'Top 10', icon: '⭐', color: '#3b82f6', gradient: 'rgba(59,130,246,0.08)' },
-    { key: 'allParticipants', label: 'Tous', icon: '🎯', color: '#64748b', gradient: 'rgba(100,116,139,0.08)' },
+    { key: 'allParticipants', label: 'Tous', icon: '🎯', color: 'var(--text-muted)', gradient: 'rgba(100,116,139,0.08)' },
   ];
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>🎁</span> Récompenses Tournois
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Configurez les récompenses pour chaque palier</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Configurez les récompenses pour chaque palier</p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           {saving && <span className="tag tag-blue">Sauvegarde...</span>}
@@ -64,12 +64,12 @@ export const TournamentRewardsPage: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
                 <span style={{ fontSize: 32 }}>{tier.icon}</span>
                 <div>
-                  <div style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 700 }}>{tier.label}</div>
-                  <div style={{ color: '#64748b', fontSize: 12 }}>{tier.key === 'first' ? 'Champion du tournoi' : tier.key === 'second' ? 'Finaliste' : tier.key === 'third' ? 'Troisième' : tier.key === 'top10' ? 'Top 10 du classement' : 'Chaque participant'}</div>
+                  <div style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>{tier.label}</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>{tier.key === 'first' ? 'Champion du tournoi' : tier.key === 'second' ? 'Finaliste' : tier.key === 'third' ? 'Troisième' : tier.key === 'top10' ? 'Top 10 du classement' : 'Chaque participant'}</div>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 180px), 1fr))', gap: 12 }}>
                 <div>
                   <label className="form-label">Coins</label>
                   <input className="form-input" type="number" value={data.coins} onChange={e => updateReward(tier.key, 'coins', parseInt(e.target.value) || 0)} />

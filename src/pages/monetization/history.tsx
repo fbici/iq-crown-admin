@@ -60,10 +60,10 @@ export const HistoryPage: React.FC = () => {
     <div style={anim.fadeIn}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontSize: 28 }}>📜</span> Historique
           </h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Toutes les récompenses distribuées</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Toutes les récompenses distribuées</p>
         </div>
       </div>
 
@@ -83,14 +83,14 @@ export const HistoryPage: React.FC = () => {
             {f.label}
           </button>
         ))}
-        <div style={{ marginLeft: 'auto', color: '#64748b', fontSize: 12, display: 'flex', alignItems: 'center' }}>
+        <div style={{ marginLeft: 'auto', color: 'var(--text-muted)', fontSize: 12, display: 'flex', alignItems: 'center' }}>
           {filtered.length} entrées
         </div>
       </div>
 
       {/* Table */}
       <div style={{ ...glass.card, padding: 0, overflow: 'hidden', ...anim.slideIn(0.1) }}>
-        <table className="data-table">
+        <table className="data-table studio-secondary-table">
           <thead>
             <tr>
               <th>UID</th>
@@ -103,17 +103,17 @@ export const HistoryPage: React.FC = () => {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
             ) : paged.length === 0 ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Aucune entrée</td></tr>
+              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune entrée</td></tr>
             ) : paged.map(log => (
               <tr key={log.id}>
-                <td style={{ fontFamily: 'monospace', fontSize: 11, color: '#64748b' }}>{log.uid?.substring(0, 12)}...</td>
+                <td style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--text-muted)' }}>{log.uid?.substring(0, 12)}...</td>
                 <td className="row-primary">{log.username || '—'}</td>
                 <td style={{ fontSize: 12 }}>{formatTime(log.timestamp)}</td>
                 <td>{adTypeTag(log.adType)}</td>
                 <td>{rewardTypeTag(log.rewardType)}</td>
-                <td style={{ fontWeight: 600, color: '#f1f5f9' }}>{log.rewardAmount}</td>
+                <td style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{log.rewardAmount}</td>
               </tr>
             ))}
           </tbody>
@@ -126,7 +126,7 @@ export const HistoryPage: React.FC = () => {
           <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)} style={{ padding: '6px 10px' }}>
             ←
           </button>
-          <span style={{ color: '#64748b', fontSize: 12, padding: '0 12px' }}>{page + 1} / {totalPages}</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: 12, padding: '0 12px' }}>{page + 1} / {totalPages}</span>
           <button className="btn btn-secondary" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)} style={{ padding: '6px 10px' }}>
             →
           </button>

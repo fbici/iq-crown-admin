@@ -26,19 +26,10 @@ export const LoginPage: React.FC = () => {
 
   return (
     <main className="studio-login">
-      <section className="studio-login-art" aria-label="IQ Crown Studio">
-        <div className="studio-brand"><img src="/logo.png" alt="" /> IQ CROWN <span>STUDIO</span></div>
-        <div className="studio-login-caption">
-          <span className="studio-eyebrow">CONSOLE D’EXPLOITATION</span>
-          <p>Tout le jeu.<br />Un seul espace.</p>
-          <small>Contenu, communauté et événements.</small>
-        </div>
-      </section>
       <section className="studio-login-access" aria-labelledby="login-heading">
         <div className="studio-login-form">
-          <span className="studio-eyebrow">ESPACE ADMINISTRATEUR</span>
-          <h1 id="login-heading">Connexion</h1>
-          <p>Connectez-vous avec votre compte administrateur IQ Crown.</p>
+          <div className="studio-login-brand"><img src="/logo.png" alt="" /> IQ Crown</div>
+          <h1 id="login-heading">Connexion administrateur</h1>
           {error && <div className="studio-alert" role="alert">{error}</div>}
           <form onSubmit={handleLogin}>
             <div className="form-group">

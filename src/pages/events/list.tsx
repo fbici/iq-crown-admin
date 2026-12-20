@@ -1,3 +1,4 @@
+import { formatFirestorePeriod, toDatetimeLocal } from '../../utils/firestoreDates';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { stripHtml } from '../../utils/validation';
@@ -44,17 +45,17 @@ export const EventsList: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+      <div className="page-header">
         <div>
-          <h2 style={{ color: '#f1f5f9', fontSize: 22, fontWeight: 700 }}>Événements</h2>
-          <p style={{ color: '#64748b', fontSize: 13 }}>{events.length} événements</p>
+          <h2 className="page-title">Événements</h2>
+          <p className="page-subtitle">{events.length} événements</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditEvent(null); setShowForm(true); }}>
           + Nouvel événement
         </button>
       </div>
 
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden' }}>
+      <div className="panel studio-table" tabIndex={0} aria-label="Liste">
         <table className="data-table">
           <thead>
             <tr>
@@ -77,9 +78,7 @@ export const EventsList: React.FC = () => {
                 <td className="row-primary">{e.title}</td>
                 <td style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.description || '—'}</td>
                 <td style={{ fontSize: 12, color: '#94a3b8' }}>
-                  {e.startDate ? new Date(e.startDate).toLocaleDateString('fr') : '—'}
-                  {e.startDate && e.endDate ? ' → ' : ''}
-                  {e.endDate ? new Date(e.endDate).toLocaleDateString('fr') : ''}
+                  {formatFirestorePeriod(e.startDate, e.endDate)}
                   {!e.startDate && !e.endDate && 'Permanent'}
                 </td>
                 <td style={{ color: '#ffd700' }}>+{e.bonusXp || 0} XP</td>
@@ -102,11 +101,7 @@ export const EventsList: React.FC = () => {
   );
 };
 
-const toDatetimeLocal = (iso?: string) => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return d.toISOString().slice(0, 16);
-};
+
 
 const EventFormDialog: React.FC<{ event: IEvent | null; onClose: () => void; onSaved: () => void }> = ({ event, onClose, onSaved }) => {
   const [title, setTitle] = useState(event?.title || '');

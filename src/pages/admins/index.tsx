@@ -95,17 +95,16 @@ export const AdminsPage: React.FC = () => {
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+      <div className="page-header">
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 className="page-title">
             <span style={{ fontSize: 28 }}>🛡️</span> Administrateurs
           </h2>
           <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>
             {admins.length} compte(s) avec accès au back-office — <code style={{ background: '#1a1a2e', padding: '1px 5px', borderRadius: 4 }}>admins/&#123;uid&#125;</code>
           </p>
         </div>
-        <button className="btn" onClick={() => setShowAdd(true)}
-          style={{ background: '#ffd700', color: '#0a0a12', fontWeight: 700 }}>
+        <button className="btn btn-primary" onClick={() => setShowAdd(true)}>
           + Ajouter un admin
         </button>
       </div>
@@ -119,7 +118,7 @@ export const AdminsPage: React.FC = () => {
         }}>{msg}</div>
       )}
 
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden' }}>
+      <div className="panel studio-table" tabIndex={0} aria-label="Tableau des administrateurs">
         <table className="data-table">
           <thead>
             <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>UID</th><th>Actions</th></tr>
@@ -165,6 +164,10 @@ export const AdminsPage: React.FC = () => {
         </table>
       </div>
 
+      <aside className="panel studio-roles" aria-label="Rôles disponibles">
+        <h3 className="studio-config-title">Rôles</h3>
+        <div className="page-actions"><span className="tag tag-red">Super administrateur</span><span className="tag tag-blue">Administrateur</span></div>
+      </aside>
       {/* ── Dialog ajout ── */}
       {showAdd && (
         <div className="dialog-overlay" onClick={() => setShowAdd(false)}>
@@ -176,7 +179,7 @@ export const AdminsPage: React.FC = () => {
             <div className="dialog-body">
               <p style={{ color: '#64748b', fontSize: 12, marginBottom: 14 }}>
                 Le compte doit <b>déjà exister</b> dans Firebase Auth (le joueur s'est inscrit dans l'app).
-                Tu colles son UID.
+                Saisissez son identifiant Firebase pour lui donner un accès.
               </p>
               <label style={{ display: 'block', marginBottom: 10 }}>
                 <div style={{ fontSize: 11, color: '#64748b', marginBottom: 4 }}>UID Firebase *</div>

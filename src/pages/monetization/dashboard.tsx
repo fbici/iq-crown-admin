@@ -143,14 +143,14 @@ export const MonetizationDashboard: React.FC = () => {
     <div style={anim.fadeIn}>
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>💰</span> Centre de Contrôle Monétisation
+        <h2 className="page-title">
+          <span style={{ fontSize: 28 }}>💰</span> Centre de contrôle monétisation
         </h2>
         <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Gérez AdMob et les récompenses en temps réel</p>
       </div>
 
       {/* Status Bar */}
-      <div style={{ ...glass.card, marginBottom: 20, display: 'flex', gap: 24, alignItems: 'center', padding: '16px 24px' }}>
+      <div style={{ ...glass.card, marginBottom: 20, display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', padding: '16px 24px' }}>
         {[
           { label: 'Annonces', on: adsConfig.adsEnabled },
           { label: 'Rewarded', on: adsConfig.rewardedEnabled },
@@ -163,20 +163,20 @@ export const MonetizationDashboard: React.FC = () => {
           </div>
         ))}
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ color: '#64748b', fontSize: 12 }}>Multiplier</span>
+          <span style={{ color: '#64748b', fontSize: 12 }}>Multiplicateur</span>
           <span className="tag tag-violet">{adsConfig.rewardMultiplier}x</span>
         </div>
       </div>
 
       {/* KPI Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div className="stat-grid studio-module-kpis">
         {kpis.map((kpi, i) => (
           <KpiCard key={i} {...kpi} delay={i * 0.05} />
         ))}
       </div>
 
       {/* Charts */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div className="studio-grid">
         <div style={{ ...glass.card, ...anim.slideIn(0.4) }}>
           <div style={glass.glow(colors.violet)} />
           <h3 style={glass.sectionTitle}>

@@ -12,6 +12,7 @@ export const UserList: React.FC = () => {
   const canDeletePlayer = canManageUsers && adminDeletionEnabled;
   const [deletingPlayer, setDeletingPlayer] = useState(false);
   const [users, setUsers] = useState<IUser[]>([]);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [leagueFilter, setLeagueFilter] = useState('all');
@@ -22,11 +23,12 @@ export const UserList: React.FC = () => {
 
   const loadUsers = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const snap = await getDocs(collection(db, 'users'));
       const data = snap.docs.map(d => ({ id: d.id, ...d.data() } as IUser));
       setUsers(data);
-    } catch (e) { logger.error(e); }
+    } catch (e) { logger.error(e); setLoadError(true); }
     setLoading(false);
   };
 
@@ -189,7 +191,7 @@ export const UserList: React.FC = () => {
       <div className="page-header">
         <div>
           <h2 className="page-title">Joueurs</h2>
-          <p className="page-subtitle">Comptes, progression et actions modération</p>
+          <p className="page-subtitle">Comptes, progression et actions de modération</p>
         </div>
         <div className="page-actions">
           <button className="btn btn-secondary btn-sm" onClick={loadUsers}>↻ Actualiser</button>
@@ -211,8 +213,8 @@ export const UserList: React.FC = () => {
         <span className="toolbar-count">{filtered.length} / {users.length} joueurs</span>
       </div>
 
-      <div className="panel">
-        <table className="data-table">
+      <div className="panel studio-table" tabIndex={0} aria-label="Tableau des joueurs">
+        <table className="data-table studio-player-table">
           <thead>
             <tr>
               <th>Pseudo</th>
@@ -230,6 +232,8 @@ export const UserList: React.FC = () => {
           <tbody>
             {loading ? (
               <tr><td colSpan={10} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+            ) : loadError ? (
+              <tr><td colSpan={10}><div className="studio-data-state" role="alert">Impossible de charger les joueurs. <button className="btn btn-secondary btn-sm" onClick={loadUsers}>Réessayer</button></div></td></tr>
             ) : filtered.length === 0 ? (
               <tr><td colSpan={10}>
                 <div className="empty-state">
@@ -242,7 +246,7 @@ export const UserList: React.FC = () => {
               </td></tr>
             ) : filtered.map(u => (
               <tr key={u.id}>
-                <td className="row-primary">{u.username}</td>
+                <td className="row-primary"><span className="studio-player"><span className="studio-player-avatar" aria-hidden="true">{u.username?.trim().charAt(0).toUpperCase() || '?'}</span>{u.username || 'Joueur'}</span></td>
                 <td style={{ color: '#94a3b8' }}>{u.email || '—'}</td>
                 <td style={{ color: '#94a3b8' }}>{u.country || '—'}</td>
                 <td>{u.level || 1}</td>
@@ -251,8 +255,8 @@ export const UserList: React.FC = () => {
                     {leagueLabel(u.league)}
                   </span>
                 </td>
-                <td style={{ color: '#ffd700', fontWeight: 500 }}>{(u.totalXp || 0).toLocaleString()}</td>
-                <td style={{ color: '#f97316', fontWeight: 500 }}>{(u.coins || 0).toLocaleString()}</td>
+                <td className="studio-value">{(u.totalXp || 0).toLocaleString('fr')} XP</td>
+                <td className="studio-coins">{(u.coins || 0).toLocaleString('fr')}</td>
                 <td>{u.gamesPlayed || 0}</td>
                 <td><span className={`tag tag-${statusColor(u.status || 'active')}`}>{u.status || 'active'}</span></td>
                 <td>

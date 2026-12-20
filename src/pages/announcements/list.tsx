@@ -1,3 +1,4 @@
+import { formatFirestorePeriod, toDatetimeLocal } from '../../utils/firestoreDates';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { stripHtml } from '../../utils/validation';
@@ -44,17 +45,17 @@ export const AnnouncementsList: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+      <div className="page-header">
         <div>
-          <h2 style={{ color: '#f1f5f9', fontSize: 22, fontWeight: 700 }}>Annonces</h2>
-          <p style={{ color: '#64748b', fontSize: 13 }}>{announcements.length} annonces</p>
+          <h2 className="page-title">Annonces</h2>
+          <p className="page-subtitle">{announcements.length} annonces</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditAnnouncement(null); setShowForm(true); }}>
           + Nouvelle annonce
         </button>
       </div>
 
-      <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, overflow: 'hidden' }}>
+      <div className="panel studio-table" tabIndex={0} aria-label="Liste">
         <table className="data-table">
           <thead>
             <tr>
@@ -76,9 +77,7 @@ export const AnnouncementsList: React.FC = () => {
                 <td className="row-primary">{a.title}</td>
                 <td style={{ maxWidth: 250, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.message || '—'}</td>
                 <td style={{ fontSize: 12, color: '#94a3b8' }}>
-                  {a.startDate ? new Date(a.startDate).toLocaleDateString('fr') : '—'}
-                  {a.startDate && a.endDate ? ' → ' : ''}
-                  {a.endDate ? new Date(a.endDate).toLocaleDateString('fr') : ''}
+                  {formatFirestorePeriod(a.startDate, a.endDate)}
                   {!a.startDate && !a.endDate && 'Permanent'}
                 </td>
                 <td><span className={`tag ${a.priority === 1 ? 'tag-red' : a.priority === 2 ? 'tag-gold' : 'tag-blue'}`}>
@@ -102,11 +101,7 @@ export const AnnouncementsList: React.FC = () => {
   );
 };
 
-const toDatetimeLocal = (iso?: string) => {
-  if (!iso) return '';
-  const d = new Date(iso);
-  return d.toISOString().slice(0, 16);
-};
+
 
 const AnnouncementFormDialog: React.FC<{ announcement: IAnnouncement | null; onClose: () => void; onSaved: () => void }> = ({ announcement, onClose, onSaved }) => {
   const [title, setTitle] = useState(announcement?.title || '');

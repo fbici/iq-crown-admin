@@ -75,14 +75,14 @@ export const ContinentalDashboard: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>🌍</span> Continental Dashboard
+        <h2 className="page-title">
+          <span style={{ fontSize: 28 }}>🌍</span> Mode Continental
         </h2>
         <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Vue d'ensemble du Mode Continental</p>
       </div>
 
       {/* KPIs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div className="stat-grid studio-module-kpis">
         <KpiCard title="Continents" value={stats.continents} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>} color="#1E88E5" delay={0} />
         <KpiCard title="Pays" value={stats.countries} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>} color="#4CAF50" delay={0.05} />
         <KpiCard title="Catégories" value={stats.categories} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l-5.5 9h11L12 2z"/></svg>} color="#FF8F00" delay={0.1} />
@@ -92,7 +92,7 @@ export const ContinentalDashboard: React.FC = () => {
       </div>
 
       {/* Charts */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div className="studio-grid">
         {/* Questions par continent */}
         <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
           <div style={glass.glow('#4169e1')} />
@@ -113,7 +113,7 @@ export const ContinentalDashboard: React.FC = () => {
         {/* Top pays */}
         <div style={{ ...glass.card, ...glass.slideIn(0.4) }}>
           <div style={glass.glow('#ffd700')} />
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Top pays les plus joués</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Pays avec le plus de questions</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={topCountries} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
@@ -127,7 +127,7 @@ export const ContinentalDashboard: React.FC = () => {
       </div>
 
       {/* Continent cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16, marginTop: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 16, marginTop: 16 }}>
         {CONTINENTS.map((c, i) => (
           <div key={c.id} style={{ ...glass.card, ...glass.slideIn(0.5 + i * 0.05), cursor: 'default' }}>
             <div style={glass.glow(c.color)} />

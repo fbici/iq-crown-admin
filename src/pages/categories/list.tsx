@@ -54,9 +54,9 @@ export const CategoryList: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+      <div className="page-header">
         <div>
-          <h2 style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 22, fontWeight: 700 }}>Catégories</h2>
+          <h2 className="page-title">Catégories</h2>
           <p style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 13 }}>Gérez les catégories par mode de jeu</p>
         </div>
         <button className="btn btn-primary" onClick={() => { setEditCategory(null); setShowForm(true); }}>
@@ -71,7 +71,7 @@ export const CategoryList: React.FC = () => {
           { id: 'standard', label: 'Standard (Quiz / Millionnaire / Défi)' },
           { id: 'continental', label: 'Continental (Par continent)' },
         ].map(t => (
-          <button key={t.id} className="btn" onClick={() => setTab(t.id as any)} style={{
+          <button key={t.id} className="btn" aria-pressed={tab === t.id} onClick={() => setTab(t.id as any)} style={{
             flex: 1, background: 'transparent', borderRadius: 8,
             color: tab === t.id ? '#4169e1' : (isLight ? '#94a3b8' : '#64748b'),
             borderBottom: tab === t.id ? '2px solid #4169e1' : '2px solid transparent',
@@ -82,16 +82,13 @@ export const CategoryList: React.FC = () => {
       </div>
 
       {tab === 'standard' ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
+        <div className="studio-category-grid">
           {loading ? (
             <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: 40, color: isLight ? '#94a3b8' : '#64748b' }}>Chargement...</div>
           ) : categories.length === 0 ? (
             <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: 40, color: isLight ? '#94a3b8' : '#64748b' }}>Aucune catégorie</div>
           ) : categories.map(cat => (
-            <div key={cat.id} style={{
-              background: isLight ? '#ffffff' : '#16162a', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 14, padding: 16,
-              transition: 'all 0.2s',
-            }}>
+            <div key={cat.id} className="panel studio-category-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
                 <div style={{
                   width: 40, height: 40, borderRadius: 10,
@@ -117,6 +114,7 @@ export const CategoryList: React.FC = () => {
               </div>
               <div style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontWeight: 600, fontSize: 14, marginBottom: 4 }}>{cat.name}</div>
               <div style={{ color: isLight ? '#94a3b8' : '#64748b', fontSize: 12 }}>{cat.questionCount || 0} questions</div>
+              <meter className="studio-category-meter" aria-label={`Nombre de questions : ${cat.name}`} value={cat.questionCount || 0} max={Math.max(1, ...categories.map(category => category.questionCount || 0))} />
             </div>
           ))}
         </div>

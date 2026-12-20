@@ -1,3 +1,5 @@
+import { parseFirestoreDate } from '../../utils/firestoreDates';
+import { Link } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs } from 'firebase/firestore';
@@ -18,19 +20,28 @@ export const TournamentDashboard: React.FC = () => {
   const [stats, setStats] = useState({ seasons: 0, activeTournaments: 0, endedTournaments: 0, participants: 0, gamesPlayed: 0, xpDistributed: 0, coinsDistributed: 0, adRevenue: 0 });
   const [chartData, setChartData] = useState<any[]>([]);
   const [topTournaments, setTopTournaments] = useState<any[]>([]);
+  const [recent, setRecent] = useState<{ id: string; name: string; status: string; participants: number; start: Date | null }[]>([]);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => { loadData(); }, []);
 
   const loadData = async () => {
+    setLoading(true);
+    setLoadError(false);
     try {
       const [seasonsSnap, tournamentsSnap, participantsSnap] = await Promise.all([
-        getDocs(collection(db, 'seasons')).catch(() => ({ docs: [] })),
-        getDocs(collection(db, 'tournaments')).catch(() => ({ docs: [] })),
-        getDocs(collection(db, 'tournament_participants')).catch(() => ({ docs: [] })),
+        getDocs(collection(db, 'seasons')),
+        getDocs(collection(db, 'tournaments')),
+        getDocs(collection(db, 'tournament_participants')),
       ]);
 
       const tournaments = tournamentsSnap.docs.map(d => d.data());
+      setRecent(tournamentsSnap.docs.map(d => {
+        const entry = d.data();
+        return { id: d.id, name: entry.name ?? 'Tournoi', status: entry.status ?? 'draft', participants: entry.currentParticipants ?? 0,
+          start: parseFirestoreDate(entry.startDate), created: parseFirestoreDate(entry.createdAt) };
+      }).sort((a, b) => (b.created?.getTime() ?? b.start?.getTime() ?? 0) - (a.created?.getTime() ?? a.start?.getTime() ?? 0)).slice(0, 6));
       const active = tournaments.filter(t => t.status === 'active').length;
       const ended = tournaments.filter(t => t.status === 'ended').length;
       const totalXp = tournaments.reduce((s, t) => s + (t.xpDistributed || 0), 0);
@@ -66,23 +77,23 @@ export const TournamentDashboard: React.FC = () => {
         .slice(0, 8)
         .map(t => ({ name: t.name?.substring(0, 20) || '—', participants: t.currentParticipants || 0, color: t.color || '#4169e1' }));
       setTopTournaments(sorted);
-    } catch (e) { logger.error(e); }
+    } catch (e) { logger.error(e); setLoadError(true); }
     setLoading(false);
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</div>;
 
+  if (loadError) return <div className="panel studio-data-state" role="alert">Impossible de charger les tournois. <button className="btn btn-secondary btn-sm" onClick={loadData}>Réessayer</button></div>;
+
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
-      <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>🏆</span> Tournois Dashboard
-        </h2>
-        <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>Vue d'ensemble du système de tournois</p>
+      <div className="page-header">
+        <div><h2 className="page-title">Tableau de bord des tournois</h2><p className="page-subtitle">Vue d’ensemble du système de tournois</p></div>
+        <div className="page-actions"><Link className="btn btn-primary" to="/tournaments/create">+ Créer un tournoi</Link><button className="btn btn-secondary" onClick={loadData}>↻ Rafraîchir</button></div>
       </div>
 
       {/* KPIs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16, marginBottom: 24 }}>
+      <div className="stat-grid studio-module-kpis">
         <KpiCard title="Saisons" value={stats.seasons} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>} color="#4169e1" delay={0} />
         <KpiCard title="Tournois actifs" value={stats.activeTournaments} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>} color="#10b981" delay={0.05} />
         <KpiCard title="Terminés" value={stats.endedTournaments} icon={<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>} color="#ffd700" delay={0.1} />
@@ -94,7 +105,7 @@ export const TournamentDashboard: React.FC = () => {
       </div>
 
       {/* Charts */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div className="studio-grid">
         <div style={{ ...glass.card, ...glass.slideIn(0.4) }}>
           <div style={glass.glow('#4169e1')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', marginBottom: 16 }}>Tournois par statut</h3>
@@ -123,6 +134,16 @@ export const TournamentDashboard: React.FC = () => {
           </ResponsiveContainer>
         </div>
       </div>
+      <section className="panel studio-table studio-recent-tournaments" tabIndex={0} aria-label="Tournois récents">
+        <div className="studio-panel-heading"><h3>Tournois récents</h3><Link className="btn btn-secondary btn-sm" to="/tournaments/list">Voir les tournois</Link></div>
+        <table className="data-table">
+          <thead><tr><th>Nom</th><th>Statut</th><th>Participants</th><th>Début</th></tr></thead>
+          <tbody>{recent.length ? recent.map(item => <tr key={item.id}>
+            <td className="row-primary">{item.name}</td><td><span className={`tag tag-${item.status === 'active' ? 'green' : item.status === 'cancelled' ? 'red' : 'blue'}`}>{({ active: 'Actif', ended: 'Terminé', published: 'Publié', draft: 'Brouillon', cancelled: 'Annulé' } as Record<string, string>)[item.status] ?? item.status}</span></td>
+            <td>{item.participants}</td><td>{item.start?.toLocaleDateString('fr') ?? '—'}</td>
+          </tr>) : <tr><td colSpan={4} className="studio-data-state">Aucun tournoi</td></tr>}</tbody>
+        </table>
+      </section>
     </div>
   );
 };

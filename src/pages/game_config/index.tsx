@@ -144,7 +144,7 @@ export const GameConfigPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 24 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <h2 className="page-title">
           <span style={{ fontSize: 28 }}>⚙️</span> Configuration du jeu
         </h2>
         <p style={{ color: '#64748b', fontSize: 13, marginTop: 4 }}>
@@ -162,10 +162,10 @@ export const GameConfigPage: React.FC = () => {
         }}>{msg}</div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, alignItems: 'start' }}>
+      <div className="studio-config-grid">
         {/* ── État / urgences ── */}
-        <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, padding: 18 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#f1f5f9', marginBottom: 14 }}>🚨 État général</div>
+        <div className="panel studio-config-card">
+          <div className="studio-config-title">🚨 État général</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <Toggle
               checked={config.maintenance} danger
@@ -189,8 +189,8 @@ export const GameConfigPage: React.FC = () => {
         </div>
 
         {/* ── Modes de jeu ── */}
-        <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, padding: 18 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#f1f5f9', marginBottom: 14 }}>🎮 Modes de jeu</div>
+        <div className="panel studio-config-card">
+          <div className="studio-config-title">🎮 Modes de jeu</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <Toggle checked={config.quizEnabled} onChange={v => set('quizEnabled', v)} label="Quick Quiz" />
             <Toggle checked={config.millionaireEnabled} onChange={v => set('millionaireEnabled', v)} label="Millionnaire" />
@@ -199,8 +199,8 @@ export const GameConfigPage: React.FC = () => {
         </div>
 
         {/* ── Récompenses ── */}
-        <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, padding: 18 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#f1f5f9', marginBottom: 14 }}>🎁 Récompenses quotidiennes</div>
+        <div className="panel studio-config-card">
+          <div className="studio-config-title">🎁 Récompenses quotidiennes</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <NumberField label="XP journalier" value={config.dailyRewardXp} onChange={v => set('dailyRewardXp', v)} />
             <NumberField label="Coins journaliers" value={config.dailyRewardCoins} onChange={v => set('dailyRewardCoins', v)} />
@@ -208,11 +208,11 @@ export const GameConfigPage: React.FC = () => {
         </div>
 
         {/* ── Versions ── */}
-        <div style={{ background: '#16162a', border: '1px solid #1e293b', borderRadius: 16, padding: 18 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#f1f5f9', marginBottom: 14 }}>📦 Versions</div>
+        <div className="panel studio-config-card">
+          <div className="studio-config-title">📦 Versions</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <TextField label="Version minimum" value={config.minimumVersion} onChange={v => set('minimumVersion', v)} />
-            <TextField label="Version latest" value={config.latestVersion} onChange={v => set('latestVersion', v)} />
+            <TextField label="Dernière version" value={config.latestVersion} onChange={v => set('latestVersion', v)} />
           </div>
           <div style={{ fontSize: 11, color: '#64748b', marginTop: 10 }}>
             Si <b>forceUpdate</b> est actif, les joueurs sous <b>minimumVersion</b> sont bloqués au lancement.
@@ -220,9 +220,8 @@ export const GameConfigPage: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 10, marginTop: 20, alignItems: 'center' }}>
-        <button className="btn" disabled={saving} onClick={handleSave}
-          style={{ background: '#ffd700', color: '#0a0a12', fontWeight: 700, padding: '10px 24px' }}>
+      <div className="studio-config-actions">
+        <button className="btn btn-primary" disabled={saving} onClick={handleSave}>
           {saving ? 'Enregistrement...' : '💾 Enregistrer'}
         </button>
         <button className="btn btn-secondary" onClick={load}>↺ Recharger</button>

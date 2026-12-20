@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { parseFirestoreDate } from '../utils/firestoreDates';
 import { logger } from '../utils/logger';
-import { collection, getDocs, onSnapshot } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { Link } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 
 // ─── SVG Icons ────────────────────────────────────────
@@ -43,18 +43,6 @@ export const Icons = {
   schedule: <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>,
 };
 
-// ─── Helpers ─────────────────────────────────────
-
-function getDateFromFirestore(value: any): Date | null {
-  if (!value) return null;
-  if (value?.toDate) return value.toDate();
-  if (typeof value === 'string') {
-    const d = new Date(value);
-    return isNaN(d.getTime()) ? null : d;
-  }
-  return null;
-}
-
 // ─── Dashboard Page ────────────────────────────────────
 
 export const DashboardPage: React.FC = () => {
@@ -65,109 +53,52 @@ export const DashboardPage: React.FC = () => {
     activeEvents: 0, activeAnnouncements: 0,
   });
   const [loading, setLoading] = useState(true);
-  const [chartData, setChartData] = useState<{ registrations: any[]; questions: any[] }>({ registrations: [], questions: [] });
+  const [error, setError] = useState(false);
+  const [revision, refresh] = useState(0);
+  const [days, setDays] = useState(7);
+  const [dates, setDates] = useState<{ registrations: Date[]; questions: Date[] }>({ registrations: [], questions: [] });
+  const chartData = useMemo(() => ({
+    registrations: buildSeries(dates.registrations, days),
+    questions: buildSeries(dates.questions, days),
+  }), [dates, days]);
 
   useEffect(() => {
-    (async () => {
-      try {
-        const [u, q, c, e, a] = await Promise.all([
-          getDocs(collection(db, 'users')).catch(() => ({ size: 0, docs: [] })),
-          getDocs(collection(db, 'questions')).catch(() => ({ size: 0, docs: [] })),
-          getDocs(collection(db, 'categories')).catch(() => ({ size: 0, docs: [] })),
-          getDocs(collection(db, 'events')).catch(() => ({ size: 0, docs: [] })),
-          getDocs(collection(db, 'announcements')).catch(() => ({ size: 0, docs: [] })),
-        ]);
-
-        let activeEvents = 0;
-        let activeAnnouncements = 0;
+    let cancelled = false;
+    setLoading(true);
+    setError(false);
+    Promise.all(['users', 'questions', 'categories', 'events', 'announcements'].map(name => getDocs(collection(db, name))))
+      .then(([users, questions, categories, events, announcements]) => {
+        if (cancelled) return;
+        const readDates = (snapshot: typeof users) => snapshot.docs.flatMap(item => {
+          const date = parseFirestoreDate(item.data().createdAt);
+          return date ? [date] : [];
+        });
         const now = new Date();
-        e.docs.forEach(doc => {
-          const d = doc.data();
-          if (d.enabled && d.startDate && d.endDate) {
-            const start = new Date(d.startDate);
-            const end = new Date(d.endDate);
-            if (now >= start && now <= end) activeEvents++;
-          }
-        });
-        a.docs.forEach(doc => {
-          const d = doc.data();
-          if (d.enabled && d.startDate && d.endDate) {
-            const start = new Date(d.startDate);
-            const end = new Date(d.endDate);
-            if (now >= start && now <= end) activeAnnouncements++;
-          }
-        });
+        const countActive = (snapshot: typeof events) => snapshot.docs.filter(item => {
+          const data = item.data();
+          const start = parseFirestoreDate(data.startDate);
+          const end = parseFirestoreDate(data.endDate);
+          return data.enabled && start && end && start <= now && end >= now;
+        }).length;
+        setStats({ users: users.size, questions: questions.size, categories: categories.size,
+          events: events.size, announcements: announcements.size, activeEvents: countActive(events),
+          activeAnnouncements: countActive(announcements) });
+        setDates({ registrations: readDates(users), questions: readDates(questions) });
+      })
+      .catch(err => { if (!cancelled) { logger.error('[Dashboard]', err); setError(true); } })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [revision]);
 
-        setStats({
-          users: u.size, questions: q.size, categories: c.size,
-          events: e.size, announcements: a.size,
-          activeEvents, activeAnnouncements,
-        });
-      } catch (e) { logger.error('[Dashboard]', e); }
-      setLoading(false);
-    })();
-
-    const regUnsub = onSnapshot(collection(db, 'users'), (snap) => {
-      const now = new Date();
-      const dayStart = new Date(now);
-      dayStart.setDate(dayStart.getDate() - 6);
-      dayStart.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart);
-      dayEnd.setDate(dayEnd.getDate() + 7);
-
-      const data: { name: string; value: number }[] = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(dayStart);
-        d.setDate(d.getDate() + i);
-        const nextD = new Date(d);
-        nextD.setDate(nextD.getDate() + 1);
-
-        let count = 0;
-        snap.docs.forEach(doc => {
-          const ts = getDateFromFirestore(doc.data().createdAt);
-          if (ts && ts >= d && ts < nextD) count++;
-        });
-        data.push({ name: d.toLocaleDateString('fr', { weekday: 'short' }), value: count });
-      }
-      setChartData(prev => ({ ...prev, registrations: data }));
-    }, (err) => logger.error('[Dashboard users]', err));
-
-    const qUnsub = onSnapshot(collection(db, 'questions'), (snap) => {
-      const now = new Date();
-      const dayStart = new Date(now);
-      dayStart.setDate(dayStart.getDate() - 6);
-      dayStart.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart);
-      dayEnd.setDate(dayEnd.getDate() + 7);
-
-      const data: { name: string; value: number }[] = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(dayStart);
-        d.setDate(d.getDate() + i);
-        const nextD = new Date(d);
-        nextD.setDate(nextD.getDate() + 1);
-
-        let count = 0;
-        snap.docs.forEach(doc => {
-          const ts = getDateFromFirestore(doc.data().createdAt);
-          if (ts && ts >= d && ts < nextD) count++;
-        });
-        data.push({ name: d.toLocaleDateString('fr', { weekday: 'short' }), value: count });
-      }
-      setChartData(prev => ({ ...prev, questions: data }));
-    }, (err) => logger.error('[Dashboard questions]', err));
-
-    return () => {
-      regUnsub();
-      qUnsub();
-    };
-  }, []);
-
-  if (loading) return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh' }}>
-      <div style={{ textAlign: 'center', color: isLight ? '#94a3b8' : '#64748b' }}>Chargement...</div>
-    </div>
-  );
+  const exportSeries = () => {
+    const rows = chartData.registrations.map((day, index) => `${day.date};${day.value};${chartData.questions[index].value}`);
+    const url = URL.createObjectURL(new Blob([`\uFEFFDate;Inscriptions;Questions\n${rows.join('\n')}`], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `iq-crown-indicateurs-${days}j.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const kpiCards = [
     { title: 'Joueurs', value: stats.users, icon: Icons.people, color: '#4169e1', gradient: 'rgba(65,105,225,0.12)' },
@@ -179,21 +110,21 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div>
-      <section className="studio-hero" aria-labelledby="studio-title">
-        <div className="studio-hero-content">
-          <span className="studio-eyebrow">IQ CROWN STUDIO / PILOTAGE</span>
-          <h1 id="studio-title">Vue d’ensemble</h1>
-          <p>Suivez l’activité du jeu et retrouvez vos outils de gestion.</p>
-          <div className="page-actions">
-            <Link className="btn btn-primary" to="/questions">Banque de questions <span aria-hidden="true">↗</span></Link>
-            <Link className="btn studio-hero-secondary" to="/users">Joueurs</Link>
-          </div>
+      <div className="page-header studio-dashboard-header">
+        <div><h1 className="page-title">Indicateurs clés</h1><p className="page-subtitle">Vue d’ensemble · {days} derniers jours</p></div>
+        <div className="page-actions">
+          <select className="form-select" aria-label="Période des graphiques" value={days} onChange={e => setDays(Number(e.target.value))}>
+            {[7, 30, 90].map(range => <option key={range} value={range}>{range} derniers jours</option>)}
+          </select>
+          <button className="btn btn-secondary" disabled={loading || error} onClick={exportSeries}>↓ Exporter les données</button>
+          <button className="btn btn-secondary" disabled={loading} onClick={() => refresh(value => value + 1)}>↻ Actualiser</button>
         </div>
-      </section>
-      <div className="studio-section-label"><h2>Indicateurs clés</h2><span>IQ Crown</span></div>
-
+      </div>
+      {loading ? <div className="panel studio-data-state" role="status">Chargement des indicateurs…</div>
+        : error ? <div className="panel studio-data-state" role="alert">Impossible de charger les indicateurs. Utilisez « Actualiser » pour réessayer.</div>
+        : <>
       {/* KPI Cards */}
-      <div className="stat-grid">
+      <div className="stat-grid studio-kpis">
         {kpiCards.map((c, i) => (
           <div key={i} className="stat-card" style={{ animation: `slideUp 0.3s ease ${i * 0.05}s both` }}>
             <div className="stat-card-header">
@@ -208,8 +139,8 @@ export const DashboardPage: React.FC = () => {
       {/* Charts */}
       <div className="studio-grid">
         <div className="panel" style={{ padding: 20 }}>
-          <h3 className="panel-title">Évolution des Inscriptions</h3>
-          <p className="panel-subtitle" style={{ marginBottom: 16 }}>7 derniers jours</p>
+          <h3 className="panel-title">Évolution des inscriptions</h3>
+          <p className="panel-subtitle" style={{ marginBottom: 16 }}>{days} derniers jours</p>
           <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={chartData.registrations}>
               <defs>
@@ -219,30 +150,30 @@ export const DashboardPage: React.FC = () => {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={isLight ? '#e2e8f0' : '#1e293b'} />
-              <XAxis dataKey="name" stroke={isLight ? '#94a3b8' : '#475569'} fontSize={11} />
-              <YAxis stroke={isLight ? '#94a3b8' : '#475569'} fontSize={11} />
+              <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={11} />
+              <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
               <Tooltip contentStyle={{ background: isLight ? '#ffffff' : '#1a1a2e', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 8, color: isLight ? '#0f172a' : '#f1f5f9' }} />
-              <Area type="monotone" dataKey="value" stroke="#4169e1" fillOpacity={1} fill="url(#colorReg)" strokeWidth={2} />
+              <Area type="monotone" dataKey="value" name="Inscriptions" stroke="#818cf8" fillOpacity={1} fill="url(#colorReg)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
         <div className="panel" style={{ padding: 20 }}>
-          <h3 className="panel-title">Évolution des Questions</h3>
-          <p className="panel-subtitle" style={{ marginBottom: 16 }}>7 derniers jours</p>
+          <h3 className="panel-title">Évolution des questions</h3>
+          <p className="panel-subtitle" style={{ marginBottom: 16 }}>{days} derniers jours</p>
           <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={chartData.questions}>
               <defs>
                 <linearGradient id="colorGame" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#22b8d6" stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor="#22b8d6" stopOpacity={0}/>
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={isLight ? '#e2e8f0' : '#1e293b'} />
-              <XAxis dataKey="name" stroke={isLight ? '#94a3b8' : '#475569'} fontSize={11} />
-              <YAxis stroke={isLight ? '#94a3b8' : '#475569'} fontSize={11} />
+              <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={11} />
+              <YAxis allowDecimals={false} stroke="var(--text-muted)" fontSize={11} />
               <Tooltip contentStyle={{ background: isLight ? '#ffffff' : '#1a1a2e', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 8, color: isLight ? '#0f172a' : '#f1f5f9' }} />
-              <Area type="monotone" dataKey="value" stroke="#10b981" fillOpacity={1} fill="url(#colorGame)" strokeWidth={2} />
+              <Area type="monotone" dataKey="value" name="Questions" stroke="#22b8d6" fillOpacity={1} fill="url(#colorGame)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -288,8 +219,19 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
       </div>
+      </>}
     </div>
   );
 };
 
-// Helper: generate chart data
+function buildSeries(dates: Date[], days: number) {
+  const key = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const counts = new Map<string, number>();
+  dates.forEach(date => { const day = key(date); counts.set(day, (counts.get(day) ?? 0) + 1); });
+  const today = new Date();
+  return Array.from({ length: days }, (_, index) => {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - days + 1 + index);
+    const day = key(date);
+    return { date: day, name: date.toLocaleDateString('fr', days === 7 ? { weekday: 'short' } : { day: 'numeric', month: 'short' }), value: counts.get(day) ?? 0 };
+  });
+}

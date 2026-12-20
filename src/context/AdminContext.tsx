@@ -16,11 +16,14 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [admin, setAdmin] = useState<AdminData | null>(null);
 
   useEffect(() => {
+    let generation = 0;
     const unsub = onAuthStateChanged(auth, async (u) => {
-      if (!u) { setAdmin(null); return; }
+      const current = ++generation;
+      setAdmin(null);
+      if (!u) return;
       try {
         const snap = await getDoc(doc(db, 'admins', u.uid));
-        if (snap.exists()) {
+        if (current === generation && snap.exists()) {
           const data = snap.data();
           setAdmin({
             uid: u.uid,
@@ -29,9 +32,9 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             permissions: data.permissions || {},
           });
         }
-      } catch { setAdmin(null); }
+      } catch { /* No profile means no admin permissions. */ }
     });
-    return () => unsub();
+    return () => { generation++; unsub(); };
   }, []);
 
   return <AdminContext.Provider value={admin}>{children}</AdminContext.Provider>;

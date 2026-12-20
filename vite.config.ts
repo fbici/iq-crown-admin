@@ -11,6 +11,7 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+    allowedHosts: process.env.ARENA_PREVIEW_HOST ? [process.env.ARENA_PREVIEW_HOST] : [],
   },
   build: {
     // Le gzip réel des gros chunks est < 160 kB (firebase = 148 kB):

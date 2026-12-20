@@ -1,0 +1,43 @@
+# IQ Crown — audit des dépôts avant refonte
+
+**Périmètre :** back-office React/Vite (`469180ed05328dd76dc23fb5cf16269f52023388`) et jeu Flutter (`800a977dad1b172c8a0abf4026be72d497ac5a1e`), Firebase Auth, Firestore, Storage et Cloud Functions. Audit statique et vérifications locales, sans accès à la console Firebase ni données de production. Aucun déploiement ni changement de règle. Les priorités ci-dessous portent sur les sources ; l'état réellement déployé reste à confirmer.
+
+## Architecture et connectivité
+
+Le dépôt admin contient l'interface de gestion et des copies de règles, **pas le code des Cloud Functions**. Le dépôt Flutter contient le jeu et le backend Node.js dans `functions/`, ainsi que les index et la configuration de déploiement Firestore/Storage. Les deux `.firebaserc` ciblent `iq-arena-b7804`, comme `lib/firebase_options.dart`. L'admin utilise les paramètres `VITE_FIREBASE_*` : l'exemple pointe vers le même projet, mais le build ne vérifie pas le projet effectivement configuré. Le mobile appelle des endpoints JSON HTTP en `us-central1`. Son flag `kServerProgressEnabled` est à `false` dans le commit audité : la progression reste gérée côté client ; cela ne prouve pas que les Functions sont absentes de production. Les codes de vérification email dépendent toutefois des Functions même dans ce mode.
+
+| Flux | Constat sur les sources | Vérification avant refonte |
+|---|---|---|
+| Connexion admin et jeu | Projet commun prévu ; l'admin lit aussi son document `admins/{uid}` | Connecter deux comptes de test et vérifier les droits effectifs en préproduction |
+| Questions et catégories | Collections partagées ; le modèle Flutter lit notamment `correctIndex` et le back-office renseigne ce champ | Créer une question de test et vérifier sa lecture et ses filtres par mode dans Flutter |
+| Suppression admin d'un joueur | Région cohérente, mais `src/pages/users/list.tsx` appelle `httpsCallable` ; `adminDeleteUser` est `onRequest`, lit `req.body.uid` et renvoie `{ok: true}`. Le protocole et le contrat de réponse divergent | Retenir un seul protocole, tester refus, succès et reprise après échec partiel |
+| Modération et notifications | Les règles du mobile couvrent les mises à jour admin des joueurs et `users/{uid}/notifications`; la copie admin ne propose pas les mêmes droits | Tester bannissement, exclusion tournoi, notifications et lecture avec la politique canonique |
+| Médias | `src/pages/profile.tsx` écrit vers `admin-avatars/{uid}` ; la politique Storage référencée par le mobile ne couvre que les médias de questions et refuse le reste | Tester avatars et médias avec une politique unifiée, par rôle et par format |
+| Email, push et événements | Fonctions et déclencheurs présents dans `functions/index.js` ; configuration des fournisseurs, livraison et réception non vérifiées | Valider en préproduction email, FCM, événements et comportement en cas d'indisponibilité |
+
+## Constats et décisions pour la refonte
+
+| Priorité | Domaine | Constat et correction recommandée |
+|---|---|---|
+| P0 | Déploiement et données | Trois variantes Firestore (`firestore.rules` admin, `firestore.rules` et `firestore.rules.strictes` mobile) et deux politiques Storage divergent. L'admin ne déclare que Hosting dans `firebase.json`. Désigner une source canonique et comparer son contenu et ses index à l'état déployé avant toute bascule. Déployer d'abord en préproduction. |
+| P0 | Intégrité du jeu | Progression, wallet et des données de classement sont modifiables par le client avec les règles intérimaires. Passer le flag à `true` ne suffit pas : `validateGameResult` borne les agrégats fournis par le client, mais ne recalcule pas le score à partir d'une session de jeu vérifiée. Les documents des questions communiquent aussi les réponses au client. Pour le jeu classé, générer et corriger les sessions côté serveur ; séparer les réponses des documents lisibles par le client et créditer une seule fois par session. Garder le jeu hors ligne séparé des enjeux compétitifs. |
+| P0 | Autorisations admin | Le back-office distingue `manage_content`, `manage_users` et `super_admin`, mais plusieurs règles et `adminDeleteUser` vérifient seulement l'existence d'une fiche admin. Uniformiser les permissions côté serveur et dans les règles. La suppression définitive doit vérifier explicitement le droit et journaliser le résultat côté serveur. |
+| P1 | Tournois | Les participants et leurs résultats restent en partie écrits côté joueur, même dans la variante stricte. Autoriser une inscription liée à l'identité et à un tournoi valide ; calculer les résultats et classements côté serveur à partir des sessions validées. Valider aussi clôture, exclusions et distribution des récompenses. |
+| P1 | Wallet, pubs et invités | Les transactions, délais et plafonds sont utiles mais ne prouvent pas qu'une pub a été visionnée ni que les agrégats de l'invité sont exacts. Vérifier les récompenses publicitaires côté serveur, rendre les crédits idempotents, et définir ce qui est importable d'un invité (sans créditer automatiquement le classement compétitif). Valider également la notion de jour UTC côté produit. |
+| P1 | Confidentialité et audit | Des clients admin peuvent écrire dans `audit_logs` avec plusieurs variantes ; ne pas considérer ce journal comme une preuve immuable. Écrire le journal côté serveur, limiter les données personnelles enregistrées, fixer une rétention et tester la purge des sous-collections, des artefacts Storage et du compte Auth. Une suppression interservices doit pouvoir être reprise et vérifiée. |
+| P1 | Dépendances et livraison | `npm audit --omit=dev` signale 2 alertes côté admin (1 critique, 1 modérée) et 3 côté Functions (1 critique, 2 modérées), sur la base npm disponible au moment du contrôle ; la présence d'une alerte ne démontre pas une exposition en production. Mettre à jour sur une branche avec tests de régression. Le mobile versionne 5 548 fichiers sous `functions/node_modules` : conserver le lockfile et reconstruire via `npm ci`. |
+| P2 | Maintenabilité, coûts et disponibilité | Séparer les domaines dans `functions/index.js` (jeu, wallet, tournois, comptes, notifications). Les contrats doivent expliciter schémas, erreurs et retries. Mesurer lectures/écritures par parcours, latence, taux d'erreur, index manquants et coût avant d'optimiser ; aucun chiffre de production n'a été relevé. Définir les alertes et budgets avant une migration. |
+
+## Ordre recommandé
+
+1. **Établir l'état réel :** inventaire en lecture seule du projet Firebase (règles, index, Functions et régions, configuration Auth/FCM, facturation, App Check, sauvegardes et alertes). Préparer un projet de préproduction avec comptes et données synthétiques. Désigner le dépôt responsable du backend et une politique canonique.
+2. **Réparer les contrats et poser les garde-fous :** authentification et matrice de droits, suppression, avatars, notifications, tests de règles à l'émulateur et tests d'intégration admin/mobile. Vérifier les parcours du joueur et de chaque rôle admin, y compris les refus attendus. Ajouter les checks CI sur l'admin, Flutter et Functions.
+3. **Migrer par domaine :** sessions et scores vérifiés, puis wallet, puis tournois. Versionner les contrats, séparer progression locale et classée, décider du traitement de l'historique et de la prise en charge des anciens clients. Ne pas déployer les règles strictes seules : les anciennes versions mobiles peuvent dépendre d'écritures qu'elles bloquent. Prévoir des critères de bascule, une procédure de retour et une réconciliation des écritures.
+4. **Valider le lancement :** deux clients réels de test, migration des anciennes versions, perte réseau, requêtes dupliquées, suspension de compte, purge et restauration. Suivre les refus Firestore, les erreurs Functions, les doubles crédits et les écarts de classement. Confirmer la stabilité opérationnelle, les coûts et la conformité des parcours avant d'élargir le déploiement.
+
+## Vérifications exécutées et limites
+
+- Admin : `npm ci` et `npm run build` réussis (TypeScript et Vite). Le build ne prouve ni l'authentification ni l'accès au projet Firebase.
+- Functions : `node --check functions/index.js` réussi ; aucune exécution contre Firebase. Audit npm des deux lockfiles effectué.
+- Flutter : SDK absent du sandbox ; pas d'analyse Flutter, de build APK ni de test sur appareil. Le dépôt ne contient qu'un test widget sous `test/`, pas une couverture des parcours Firebase.
+- Pas de test de charge, de trafic de production, d'inspection des secrets ou des données réelles. La connectivité de configuration est cohérente ; la connectivité de bout en bout reste à démontrer sur un environnement de test.

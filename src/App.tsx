@@ -45,7 +45,6 @@ import { GameConfigPage } from './pages/game_config';
 import { AdminsPage } from './pages/admins';
 import { PrivacyPolicyPage } from './pages/privacy';
 import { AdminProvider } from './context/AdminContext';
-import './styles.css';
 
 // ─── Sidebar ──────────────────────────────────────
 
@@ -131,7 +130,7 @@ const Sidebar: React.FC<{
         </div>
         <div className="sidebar-logo-text" style={{ flex: 1 }}>
           <div className="sidebar-title">IQ Crown</div>
-          <div className="sidebar-subtitle">Admin Panel</div>
+          <div className="sidebar-subtitle">STUDIO CONSOLE</div>
         </div>
         {!collapsed && (
           <button className="sidebar-hamburger-btn" onClick={onToggleCollapse} title="Réduire">
@@ -149,7 +148,7 @@ const Sidebar: React.FC<{
         </div>
       )}
 
-      <div className="sidebar-nav" style={{ flex: 1, overflowY: 'auto' }}>
+      <nav className="sidebar-nav" aria-label="Navigation principale">
         {navGroups.map(group => (
           <React.Fragment key={group.label}>
             <div className="nav-group-label">{group.label}</div>
@@ -157,7 +156,8 @@ const Sidebar: React.FC<{
               <a
                 key={item.path}
                 className={`nav-item ${location.pathname === item.path || (item.path === '/monetization' && isMonetization) || (item.path === '/continental' && isContinental) || (item.path === '/tournaments' && isTournaments) ? 'active' : ''}`}
-                onClick={() => go(item.path)}
+                href={item.path}
+                onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); go(item.path); } }}
                 title={collapsed ? item.label : undefined}
               >
                 <svg className="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -199,12 +199,12 @@ const Sidebar: React.FC<{
             ))}
           </div>
         )}
-      </div>
+      </nav>
 
       <div className="sidebar-footer">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '4px 8px' }}>
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981' }} />
-          {!collapsed && <span style={{ color: '#64748b', fontSize: 11 }}>v1.0.0</span>}
+          {!collapsed && <span style={{ color: '#64748b', fontSize: 11 }}>Console d’administration</span>}
         </div>
       </div>
     </div>
@@ -385,6 +385,7 @@ const Layout: React.FC = () => {
 
   return (
     <div className="main-layout">
+      <a className="studio-skip" href="#main-content">Aller au contenu</a>
       {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />}
       <Sidebar
         collapsed={collapsed}
@@ -398,7 +399,7 @@ const Layout: React.FC = () => {
           onToggleTheme={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
           onToggleMobile={() => setMobileOpen(o => !o)}
         />
-        <div className="main-body">
+        <main className="main-body" id="main-content">
           <Routes>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/questions" element={<QuestionList />} />
@@ -442,7 +443,7 @@ const Layout: React.FC = () => {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/dashboard" />} />
           </Routes>
-        </div>
+        </main>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import { logger } from '../utils/logger';
 import { collection, getDocs, onSnapshot } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Link } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 
 // ─── SVG Icons ────────────────────────────────────────
@@ -178,17 +179,18 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div>
-      <div className="page-header">
-        <div>
-          <h2 className="page-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            {Icons.dashboard} Dashboard
-          </h2>
-          <p className="page-subtitle">Vue d'ensemble de IQ Crown</p>
+      <section className="studio-hero" aria-labelledby="studio-title">
+        <div className="studio-hero-content">
+          <span className="studio-eyebrow">IQ CROWN STUDIO / PILOTAGE</span>
+          <h1 id="studio-title">Vue d’ensemble</h1>
+          <p>Suivez l’activité du jeu et retrouvez vos outils de gestion.</p>
+          <div className="page-actions">
+            <Link className="btn btn-primary" to="/questions">Banque de questions <span aria-hidden="true">↗</span></Link>
+            <Link className="btn studio-hero-secondary" to="/users">Joueurs</Link>
+          </div>
         </div>
-        <div className="page-actions">
-          <span className="tag tag-green">● En direct</span>
-        </div>
-      </div>
+      </section>
+      <div className="studio-section-label"><h2>Indicateurs clés</h2><span>IQ Crown</span></div>
 
       {/* KPI Cards */}
       <div className="stat-grid">
@@ -198,13 +200,13 @@ export const DashboardPage: React.FC = () => {
               <div className="stat-card-icon" style={{ background: c.gradient, color: c.color }}>{c.icon}</div>
               <span style={{ color: 'var(--text-muted)', fontSize: 12 }}>{c.title}</span>
             </div>
-            <div className="stat-card-value">{c.value.toLocaleString()}</div>
+            <div className="stat-card-value">{c.value.toLocaleString('fr')}</div>
           </div>
         ))}
       </div>
 
       {/* Charts */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16, marginTop: 8 }}>
+      <div className="studio-grid">
         <div className="panel" style={{ padding: 20 }}>
           <h3 className="panel-title">Évolution des Inscriptions</h3>
           <p className="panel-subtitle" style={{ marginBottom: 16 }}>7 derniers jours</p>
@@ -247,7 +249,7 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Bottom Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16, marginTop: 16 }}>
+      <div className="studio-grid">
         {/* Stats Summary */}
         <div className="panel" style={{ padding: 24 }}>
           <h3 className="panel-title" style={{ marginBottom: 16 }}>Aperçu rapide</h3>
@@ -271,11 +273,10 @@ export const DashboardPage: React.FC = () => {
 
         {/* System Status */}
         <div className="panel" style={{ padding: 24 }}>
-          <h3 className="panel-title" style={{ marginBottom: 16 }}>État du système</h3>
+          <h3 className="panel-title" style={{ marginBottom: 16 }}>Services de la console</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {[
-              { label: 'Serveur', status: 'En ligne', color: '#10b981' },
-              { label: 'Firebase', status: 'Connecté', color: '#10b981' },
+              { label: 'Interface', status: 'Back-office Web', color: '#687bff' },
               { label: 'Base de données', status: 'Firestore', color: '#3b82f6' },
               { label: 'Auth', status: 'Firebase Auth', color: '#4169e1' },
             ].map((s, i) => (

@@ -1,3 +1,4 @@
+import { Play, Square, Trash2 } from 'lucide-react';
 import { Trophy } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
@@ -140,19 +141,19 @@ export const TournamentsListPage: React.FC = () => {
                     <button className="btn btn-ghost btn-sm" style={{ color: '#10b981' }}
                       title="Activer (rendre jouable immédiatement)"
                       onClick={e => { e.stopPropagation(); handleSetStatus(t.id, 'active', 'Actif'); }}>
-                      ▶ Activer
+                      <Play size={14} aria-hidden="true" /> Activer
                     </button>
                   )}
                   {t.status === 'active' && (
                     <button className="btn btn-ghost btn-sm" style={{ color: '#ffd700' }}
                       title="Marquer comme terminé"
                       onClick={e => { e.stopPropagation(); handleSetStatus(t.id, 'ended', 'Terminé'); }}>
-                      ■ Terminer
+                      <Square size={14} aria-hidden="true" /> Terminer
                     </button>
                   )}
-                  <button className="btn btn-ghost btn-sm" style={{ color: '#ef4444' }} title="Supprimer"
+                  <button type="button" aria-label="Supprimer" className="btn btn-ghost studio-icon-action studio-icon-action-danger btn-sm" style={{ color: '#ef4444' }} title="Supprimer"
                     onClick={e => { e.stopPropagation(); handleDelete(t.id); }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <Trash2 size={15} aria-hidden="true" />
                   </button>
                   </div>
                 </td>

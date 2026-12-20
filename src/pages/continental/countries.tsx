@@ -1,16 +1,17 @@
-import { Map } from 'lucide-react';
+import { Eye, Map } from 'lucide-react';
 import React, { useEffect, useState, useMemo } from 'react';
 import { logger } from '../../utils/logger';
-import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../config/firebase';
-import { CONTINENTS, getFlagEmoji, getCountryName } from '../../config/continentalData';
+import { CONTINENTS, getCountryName } from '../../config/continentalData';
 import { useNavigate } from 'react-router-dom';
+import { CountryFlag } from '../../components/CountryFlag';
 import { glass } from '../../styles/glass';
 
 interface CountryRow {
   id: string;
   name: string;
-  flagEmoji: string;
+  countryCode?: string;
   continentId: string;
   continentName: string;
   categoryCount: number;
@@ -24,6 +25,7 @@ export const CountriesPage: React.FC = () => {
   const navigate = useNavigate();
   const [countries, setCountries] = useState<CountryRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState('');
   const [continentFilter, setContinentFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -36,8 +38,9 @@ export const CountriesPage: React.FC = () => {
 
   const loadData = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
-      const qSnap = await getDocs(collection(db, 'questions')).catch(() => ({ docs: [] }));
+      const qSnap = await getDocs(collection(db, 'questions'));
       const questions = qSnap.docs.map(d => d.data());
 
       const countryMap: Record<string, { questions: number; difficulties: number[]; continentId: string }> = {};
@@ -50,19 +53,21 @@ export const CountriesPage: React.FC = () => {
       });
 
       // Get Firestore country docs if they exist
-      const countryDocsSnap = await getDocs(collection(db, 'countries')).catch(() => ({ docs: [] }));
+      const countryDocsSnap = await getDocs(collection(db, 'countries'));
       const countryDocs: Record<string, any> = {};
       countryDocsSnap.docs.forEach(d => { countryDocs[d.id] = d.data(); });
 
-      const rows: CountryRow[] = Object.entries(countryMap).map(([id, data]) => {
-        const continent = CONTINENTS.find(c => c.id === data.continentId);
+      const rows: CountryRow[] = [...new Set([...Object.keys(countryMap), ...Object.keys(countryDocs)])].map(id => {
+        const data = countryMap[id] || { questions: 0, difficulties: [], continentId: 'unknown' };
         const doc = countryDocs[id];
+        const continentId = doc?.continentId || data.continentId;
+        const continent = CONTINENTS.find(c => c.id === continentId);
         return {
           id,
-          name: getCountryName(id),
-          flagEmoji: getFlagEmoji(id),
-          continentId: data.continentId,
-          continentName: continent?.name || data.continentId,
+          name: doc?.name || getCountryName(id),
+          countryCode: doc?.countryCode || doc?.iso2,
+          continentId,
+          continentName: continent?.name || continentId,
           categoryCount: doc?.categoryIds?.length || 0,
           questionCount: data.questions,
           avgDifficulty: data.difficulties.length > 0 ? data.difficulties.reduce((a: number, b: number) => a + b, 0) / data.difficulties.length : 0,
@@ -72,7 +77,7 @@ export const CountriesPage: React.FC = () => {
       });
 
       setCountries(rows);
-    } catch (e) { logger.error(e); }
+    } catch (e) { setLoadError(true); logger.error(e); }
     setLoading(false);
   };
 
@@ -111,6 +116,7 @@ export const CountriesPage: React.FC = () => {
 
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
+      {loadError && <p role="alert" className="studio-editor-errors">Impossible de charger les pays. <button type="button" className="btn btn-secondary btn-sm" onClick={loadData}>Réessayer</button></p>}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
           <h2 className="page-title studio-subpage-title"><Map className="template-section-icon" size={24} aria-hidden="true" /> Pays
@@ -168,7 +174,7 @@ export const CountriesPage: React.FC = () => {
               <tr key={c.id} style={{ cursor: 'pointer' }} onClick={() => navigate(`/continental/countries/${c.id}`)}>
                 <td className="row-primary">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ fontSize: 22 }}>{c.flagEmoji}</span>
+                    <CountryFlag countryId={c.id} code={c.countryCode} />
                     <div>
                       <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{c.name}</div>
                       <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{c.id}</div>
@@ -185,8 +191,8 @@ export const CountriesPage: React.FC = () => {
                 </td>
                 <td><span className={`tag ${c.enabled ? 'tag-green' : 'tag-red'}`}>{c.enabled ? 'Actif' : 'Inactif'}</span></td>
                 <td>
-                  <button className="btn btn-ghost" style={{ padding: '6px', color: '#3b82f6' }} onClick={e => { e.stopPropagation(); navigate(`/continental/countries/${c.id}`); }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                  <button type="button" aria-label={`Voir le pays : ${c.name}`} className="btn btn-ghost" style={{ padding: '6px', color: '#3b82f6' }} onClick={e => { e.stopPropagation(); navigate(`/continental/countries/${c.id}`); }}>
+                    <Eye size={15} aria-hidden="true" />
                   </button>
                 </td>
               </tr>

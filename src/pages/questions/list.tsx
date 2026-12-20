@@ -23,6 +23,7 @@ const navigate = useNavigate();
   const [editQuestion, setEditQuestion] = useState<IQuestion | null>(null);
   const [viewQuestion, setViewQuestion] = useState<IQuestion | null>(null);
   const [page, setPage] = useState(0);
+  const [selected, setSelected] = useState<string[]>([]);
 
   // ── Pagination serveur (le défaut: 50 docs/page au lieu des ~11 700) ──
   const PAGE_SIZE = 50;
@@ -38,6 +39,7 @@ const navigate = useNavigate();
   // Les filtres serveur sont une query par combinaison: on identifie la
   // combinaison par une clé pour invalider les caches de pages.
   const filtersKey = `${modeFilter}|${difficultyFilter}|${continentFilter}|${countryFilter}|${categoryFilter}`;
+  useEffect(() => setSelected([]), [filtersKey, search, page]);
   const cacheRef = useRef<{ key: string; pages: Record<number, IQuestion[]> }>({ key: '', pages: {} });
   const startsRef = useRef<{ key: string; starts: Record<number, QueryDocumentSnapshot<DocumentData> | undefined> }>({ key: '', starts: { 0: undefined } });
 
@@ -233,6 +235,17 @@ const navigate = useNavigate();
     ? (CONTINENTS.find(c => c.id === continentFilter)?.countries || [])
     : [];
 
+  const chosen = paged.filter(question => selected.includes(question.id));
+  const allSelected = paged.length > 0 && chosen.length === paged.length;
+  const exportSelected = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(chosen, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'iq-crown-questions.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   return (
     <div>
       {/* Header */}
@@ -258,7 +271,7 @@ const navigate = useNavigate();
       </div>
 
       {/* Row 1: Search + Mode + Difficulty + Actions */}
-      <div className="toolbar" style={{ marginBottom: 10 }}>
+      <div className="toolbar studio-filterbar">
         <div style={{ position: 'relative', width: 250 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#475569" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', zIndex: 1 }}>
             <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
@@ -285,16 +298,6 @@ const navigate = useNavigate();
           <option value="3">Difficile</option>
         </select>
 
-        <div className="toolbar-spacer" />
-
-        <button className="btn btn-secondary" onClick={() => { setSearch(''); setModeFilter('all'); setDifficultyFilter('all'); setContinentFilter(''); setCountryFilter(''); setCategoryFilter(''); setPage(0); }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-          Effacer
-        </button>
-      </div>
-
-      {/* Row 2: Continental sub-filters OR Standard category filter */}
-      <div className="toolbar" style={{ marginBottom: 16 }}>
         {isContinental ? (
           <>
             {/* Continent */}
@@ -332,14 +335,19 @@ const navigate = useNavigate();
             {resultCount} résultats avec filtres actifs
           </span>
         )}
+                  <button className="btn btn-secondary" onClick={() => { setSearch(''); setModeFilter('all'); setDifficultyFilter('all'); setContinentFilter(''); setCountryFilter(''); setCategoryFilter(''); setPage(0); }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          Effacer
+        </button>
       </div>
 
       {/* Table */}
-      <div className="panel">
+      <div className="panel studio-table" tabIndex={0} aria-label="Tableau des questions">
         <table className="data-table">
           <thead>
             <tr>
-              <th style={{ minWidth: 250 }}>Question</th>
+              <th className="studio-select-cell"><input type="checkbox" aria-label="Sélectionner toutes les questions de cette page" checked={allSelected} disabled={loading || !paged.length} onChange={() => setSelected(allSelected ? [] : paged.map(question => question.id))} /></th>
+              <th className="studio-question-text">Question</th>
               <th>Catégorie</th>
               <th>Difficulté</th>
               <th>Temps</th>
@@ -349,11 +357,11 @@ const navigate = useNavigate();
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Chargement...</td></tr>
             ) : isSearchMode && searchLoading ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Recherche en cours — indexation de {''}la base...</td></tr>
+              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: '#64748b' }}>Recherche en cours — indexation de {''}la base...</td></tr>
             ) : paged.length === 0 ? (
-              <tr><td colSpan={6}>
+              <tr><td colSpan={7}>
                 <div className="empty-state">
                   <div className="empty-state-icon">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
@@ -363,8 +371,9 @@ const navigate = useNavigate();
                 </div>
               </td></tr>
             ) : paged.map(q => (
-              <tr key={q.id}>
-                <td className="row-primary" style={{ maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <tr key={q.id} className={selected.includes(q.id) ? 'studio-row-selected' : undefined}>
+                <td className="studio-select-cell"><input type="checkbox" aria-label={`Sélectionner : ${q.text}`} checked={selected.includes(q.id)} onChange={event => setSelected(ids => event.target.checked ? [...ids, q.id] : ids.filter(id => id !== q.id))} /></td>
+                <td className="row-primary studio-question-text">
                   {q.text}
                 </td>
                 <td>
@@ -379,7 +388,7 @@ const navigate = useNavigate();
                     <button className="btn btn-ghost btn-sm" style={{ color: '#3b82f6' }} title="Voir" onClick={() => setViewQuestion(q)}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
                     </button>
-                    <button className="btn btn-ghost btn-sm" style={{ color: '#ffd700' }} title="Modifier" onClick={() => { setEditQuestion(q); setShowForm(true); }}>
+                    <button className="btn btn-ghost btn-sm" title="Modifier" onClick={() => { setEditQuestion(q); setShowForm(true); }}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
                     </button>
                     {canDelete && (
@@ -395,15 +404,20 @@ const navigate = useNavigate();
         </table>
       </div>
 
+      {chosen.length > 0 && <div className="studio-selection" role="group" aria-label="Sélection de questions">
+        <span>{chosen.length} sélectionnée{chosen.length > 1 ? 's' : ''}</span>
+        <button className="btn btn-secondary btn-sm" onClick={exportSelected}>Exporter la sélection</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => setSelected([])}>Désélectionner</button>
+      </div>}
       {/* Pagination */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, alignItems: 'center' }}>
+      <div className="studio-table-footer">
         <span className="toolbar-count">{resultCount} résultats</span>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-          <button className="btn btn-secondary btn-sm" disabled={page === 0 || loading} onClick={() => fetchPage(page - 1)}>
+          <button className="btn btn-secondary btn-sm" aria-label="Page précédente" disabled={page === 0 || loading} onClick={() => fetchPage(page - 1)}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
           </button>
           <span className="toolbar-count" style={{ padding: '0 8px' }}>Page {page + 1} / {totalPages}</span>
-          <button className="btn btn-secondary btn-sm" disabled={page >= totalPages - 1 || loading || paged.length === 0} onClick={() => fetchPage(page + 1)}>
+          <button className="btn btn-secondary btn-sm" aria-label="Page suivante" disabled={page >= totalPages - 1 || loading || paged.length === 0} onClick={() => fetchPage(page + 1)}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
           </button>
         </div>

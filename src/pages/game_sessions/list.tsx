@@ -1,6 +1,7 @@
+import { parseFirestoreDate } from '../../utils/firestoreDates';
 import React, { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
-import { collection, getDocs, query, orderBy, limit, startAfter, Timestamp } from 'firebase/firestore';
+import { collection, getDocs, query, orderBy, limit, Timestamp } from 'firebase/firestore';
 
 interface GameSession {
   id: string;
@@ -16,7 +17,9 @@ interface GameSession {
 
 export const GameSessionsPage: React.FC = () => {
   const [sessions, setSessions] = useState<GameSession[]>([]);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(0);
   const [modeFilter, setModeFilter] = useState('all');
   const [stats, setStats] = useState({ total: 0, avgScore: 0, avgAccuracy: 0, byMode: {} as Record<string, number> });
 
@@ -24,11 +27,13 @@ export const GameSessionsPage: React.FC = () => {
 
   const loadSessions = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const q = query(collection(db, 'game_sessions'), orderBy('createdAt', 'desc'), limit(200));
       const snap = await getDocs(q);
       const data = snap.docs.map(d => ({ id: d.id, ...d.data() } as GameSession));
       setSessions(data);
+      setPage(0);
 
       // Compute stats
       const total = data.length;
@@ -39,6 +44,7 @@ export const GameSessionsPage: React.FC = () => {
       setStats({ total, avgScore, avgAccuracy, byMode });
     } catch (e) {
       console.error('Error loading sessions:', e);
+      setLoadError(true);
     }
     setLoading(false);
   };
@@ -52,23 +58,24 @@ export const GameSessionsPage: React.FC = () => {
 
   const filtered = modeFilter === 'all' ? sessions : sessions.filter(s => s.mode === modeFilter);
 
+  const pageCount = Math.max(1, Math.ceil(filtered.length / 25));
+  const visibleSessions = filtered.slice(page * 25, (page + 1) * 25);
+
   const formatDate = (ts?: Timestamp) => {
-    if (!ts) return '—';
-    const d = ts.toDate();
+    const d = parseFirestoreDate(ts);
+    if (!d) return '—';
     return d.toLocaleDateString('fr') + ' ' + d.toLocaleTimeString('fr', { hour: '2-digit', minute: '2-digit' });
   };
 
   return (
     <div>
-      <div style={{ marginBottom: 20 }}>
-        <h1 style={{ color: 'var(--text-primary)', fontSize: 24, fontWeight: 700, margin: 0 }}>Sessions de jeu</h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '4px 0 0' }}>
-          Historique des parties jouées
-        </p>
+      <div className="page-header">
+        <div><h1 className="page-title">Sessions de jeu</h1><p className="page-subtitle">Historique des 200 dernières parties chargées</p></div>
+        <button className="btn btn-secondary" disabled={loading} onClick={loadSessions}>↻ Actualiser</button>
       </div>
 
       {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 20 }}>
+      <div className="stat-grid studio-module-kpis">
         {[
           { label: 'Total sessions', value: stats.total, color: '#3b82f6' },
           { label: 'Score moyen', value: Math.round(stats.avgScore), color: '#ffd700' },
@@ -85,25 +92,12 @@ export const GameSessionsPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Mode breakdown */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
-        {Object.entries(stats.byMode).map(([mode, count]) => (
-          <div key={mode} style={{
-            background: `${modeColor[mode] || '#666'}15`,
-            border: `1px solid ${modeColor[mode] || '#666'}30`,
-            borderRadius: 8, padding: '6px 12px', fontSize: 12, color: modeColor[mode] || '#666',
-          }}>
-            {modeEmoji[mode] || '🎮'} {mode}: {count}
-          </div>
-        ))}
-      </div>
-
       {/* Filters */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+      <div className="studio-chipbar">
         {['all', 'quiz', 'millionaire', 'daily', 'continental'].map(f => (
           <button
-            key={f}
-            onClick={() => setModeFilter(f)}
+            key={f} aria-pressed={modeFilter === f}
+            onClick={() => { setModeFilter(f); setPage(0); }}
             style={{
               padding: '6px 14px',
               background: modeFilter === f ? '#4169e1' : 'var(--bg-card)',
@@ -118,7 +112,7 @@ export const GameSessionsPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}>
+      <div className="panel studio-table" tabIndex={0} aria-label="Historique des sessions">
         <table className="data-table">
           <thead>
             <tr>
@@ -134,9 +128,11 @@ export const GameSessionsPage: React.FC = () => {
           <tbody>
             {loading ? (
               <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</td></tr>
+            ) : loadError ? (
+              <tr><td colSpan={7}><div className="studio-data-state" role="alert">Impossible de charger les sessions. <button className="btn btn-secondary btn-sm" onClick={loadSessions}>Réessayer</button></div></td></tr>
             ) : filtered.length === 0 ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune session</td></tr>
-            ) : filtered.map(s => (
+              <tr><td colSpan={7}><div className="empty-state"><div className="empty-state-icon" aria-hidden="true">🎮</div><div className="empty-state-title">Aucune session</div><p className="empty-state-hint">{modeFilter === 'all' ? 'Les parties jouées apparaîtront ici.' : 'Aucune partie pour ce mode.'}</p><button className="btn btn-secondary" onClick={loadSessions}>↻ Actualiser</button></div></td></tr>
+            ) : visibleSessions.map(s => (
               <tr key={s.id}>
                 <td>
                   <span className="tag" style={{ background: `${modeColor[s.mode] || '#666'}18`, color: modeColor[s.mode] || '#666' }}>
@@ -166,6 +162,14 @@ export const GameSessionsPage: React.FC = () => {
             ))}
           </tbody>
         </table>
+        {!loading && !loadError && <div className="studio-table-footer studio-embedded-footer">
+          <span className="toolbar-count">{filtered.length} session{filtered.length !== 1 ? 's' : ''}</span>
+          <div className="page-actions">
+            <button className="btn btn-secondary btn-sm" disabled={page === 0} onClick={() => setPage(page - 1)}>Précédent</button>
+            <span className="toolbar-count">{page + 1} / {pageCount}</span>
+            <button className="btn btn-secondary btn-sm" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>Suivant</button>
+          </div>
+        </div>}
       </div>
     </div>
   );

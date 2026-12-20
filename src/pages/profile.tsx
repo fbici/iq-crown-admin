@@ -81,28 +81,28 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+      <div className="page-header studio-back-heading">
         <button className="btn btn-secondary" onClick={() => navigate(-1)}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           Retour
         </button>
-        <h2 style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 22, fontWeight: 700 }}>Mon Profil</h2>
+        <h2 className="page-title">Mon profil</h2>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 24 }}>
+      <div className="studio-profile-grid">
         {/* Avatar Card */}
         <div style={{ background: isLight ? '#ffffff' : '#16162a', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 16, padding: 32, textAlign: 'center' }}>
           {/* Avatar */}
           <div style={{
-            width: 96, height: 96, borderRadius: 24, margin: '0 auto 16px',
+            width: 146, height: 146, borderRadius: '50%', margin: '0 auto 16px',
             background: 'linear-gradient(135deg, #4169e1, #2b4bc9)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 8px 32px rgba(65,105,225,0.3)',
           }}>
             {avatarUrl ? (
-              <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', borderRadius: 24, objectFit: 'cover' }} />
+              <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
             ) : (
-              <span style={{ fontSize: 36, fontWeight: 800, color: 'white' }}>{adminData.name?.[0]?.toUpperCase() || '?'}</span>
+              <span style={{ fontSize: 58, fontWeight: 800, color: 'white' }}>{adminData.name?.[0]?.toUpperCase() || '?'}</span>
             )}
           </div>
 
@@ -117,7 +117,7 @@ export const ProfilePage: React.FC = () => {
 
           {/* Upload button */}
           <button
-            className="btn btn-primary"
+            className="btn btn-secondary"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
             style={{ marginBottom: 12 }}
@@ -146,7 +146,7 @@ export const ProfilePage: React.FC = () => {
         </div>
 
         {/* Info Card */}
-        <div style={{ background: isLight ? '#ffffff' : '#16162a', border: `1px solid ${isLight ? '#e2e8f0' : '#1e293b'}`, borderRadius: 16, padding: 24 }}>
+        <div className="panel studio-config-card">
           <h3 style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 16, fontWeight: 600, marginBottom: 20 }}>Informations</h3>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -163,7 +163,7 @@ export const ProfilePage: React.FC = () => {
               <div style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 14, padding: '10px 0' }}>{adminData.email}</div>
             </div>
             <div>
-              <label className="form-label">Role</label>
+              <label className="form-label">Rôle</label>
               <div style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 14, padding: '10px 0' }}>{adminData.role}</div>
             </div>
           </div>
@@ -173,7 +173,7 @@ export const ProfilePage: React.FC = () => {
               <h4 style={{ color: isLight ? '#94a3b8' : '#94a3b8', fontSize: 13, marginTop: 20, marginBottom: 12 }}>Permissions</h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {Object.entries(adminData.permissions).filter(([, val]) => val).map(([key]) => (
-                  <span key={key} className="tag tag-green">
+                  <span key={key} className={`tag tag-${key.includes('delete') || key.includes('admin') ? 'red' : key.includes('user') ? 'green' : 'blue'}`}>
                     {key.replace(/_/g, ' ')}
                   </span>
                 ))}
@@ -198,6 +198,10 @@ export const ProfilePage: React.FC = () => {
           </div>
         </div>
       </div>
+      <section className="panel studio-config-card studio-profile-security">
+        <h3 className="studio-config-title">Sécurité du compte</h3>
+        <p className="page-subtitle">Dernière connexion : {auth.currentUser?.metadata.lastSignInTime ? new Date(auth.currentUser.metadata.lastSignInTime).toLocaleString('fr') : 'Non disponible'}</p>
+      </section>
     </div>
   );
 };

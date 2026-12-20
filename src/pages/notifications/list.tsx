@@ -1,3 +1,4 @@
+import { parseFirestoreDate } from '../../utils/firestoreDates';
 import React, { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
 import { collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from 'firebase/firestore';
@@ -13,6 +14,7 @@ interface AppNotification {
 
 export const NotificationsPage: React.FC = () => {
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: '', message: '', type: 'info', targetUserId: '' });
@@ -25,6 +27,7 @@ export const NotificationsPage: React.FC = () => {
 
   const loadNotifications = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       // Load all users and their notifications
       const usersSnap = await getDocs(collection(db, 'users'));
@@ -50,6 +53,7 @@ export const NotificationsPage: React.FC = () => {
       }));
     } catch (e) {
       console.error('Error loading notifications:', e);
+      setLoadError(true);
     }
     setLoading(false);
   };
@@ -121,31 +125,24 @@ export const NotificationsPage: React.FC = () => {
   return (
     <div>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+      <div className="page-header">
         <div>
-          <h1 style={{ color: 'var(--text-primary)', fontSize: 24, fontWeight: 700, margin: 0 }}>Notifications</h1>
+          <h1 className="page-title">Notifications</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '4px 0 0' }}>
             Envoyez des notifications aux joueurs
           </p>
         </div>
-        <button
-          onClick={() => setShowForm(!showForm)}
-          style={{
-            padding: '10px 20px',
-            background: 'linear-gradient(135deg, #4169e1, #2b4bc9)',
-            border: 'none',
-            borderRadius: 10,
-            color: '#fff',
-            fontWeight: 600,
-            fontSize: 13,
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(65,105,225,0.3)',
-          }}
+        <button className="btn btn-primary" aria-expanded={showForm} onClick={() => setShowForm(!showForm)}
         >
           {showForm ? '✕ Annuler' : '＋ Nouvelle notification'}
         </button>
       </div>
 
+      {!loading && !loadError && <div className="stat-grid studio-module-kpis studio-notification-kpis">
+        <div className="stat-card"><div className="stat-card-label">Notifications enregistrées</div><div className="stat-card-value">{notifications.length.toLocaleString('fr')}</div></div>
+        <div className="stat-card"><div className="stat-card-label">Destinataires distincts</div><div className="stat-card-value">{new Set(notifications.flatMap(item => item.targetUserId ? [item.targetUserId] : [])).size.toLocaleString('fr')}</div></div>
+        <div className="stat-card"><div className="stat-card-label">Dernière notification</div><p className="studio-last-notification">{parseFirestoreDate(notifications[0]?.createdAt)?.toLocaleString('fr') ?? '—'}</p><p className="page-subtitle">{notifications[0]?.title ?? 'Aucun envoi'}</p></div>
+      </div>}
       {/* Form */}
       {showForm && (
         <div style={{
@@ -248,10 +245,10 @@ export const NotificationsPage: React.FC = () => {
       )}
 
       {/* Filters */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+      <div className="studio-chipbar">
         {['all', 'info', 'update', 'event', 'warning'].map(f => (
           <button
-            key={f}
+            key={f} aria-pressed={filter === f}
             onClick={() => setFilter(f)}
             style={{
               padding: '6px 14px',
@@ -272,13 +269,15 @@ export const NotificationsPage: React.FC = () => {
       {/* List */}
       {loading ? (
         <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Chargement...</div>
+      ) : loadError ? (
+        <div className="panel studio-data-state" role="alert">Impossible de charger les notifications. <button className="btn btn-secondary btn-sm" onClick={loadNotifications}>Réessayer</button></div>
       ) : filtered.length === 0 ? (
         <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Aucune notification</div>
       ) : (
         <div style={{ display: 'grid', gap: 8 }}>
           {filtered.map((notif, i) => (
             <div
-              key={notif.id || i}
+              key={`${notif.targetUserId ?? 'all'}:${notif.id ?? i}`}
               style={{
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border)',
@@ -302,10 +301,11 @@ export const NotificationsPage: React.FC = () => {
                 <div style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 2 }}>{notif.message}</div>
                 <div style={{ color: 'var(--text-muted)', fontSize: 11, marginTop: 4 }}>
                   {notif.targetUserId ? `→ ${notif.targetUserId}` : '→ Tous les utilisateurs'}
-                  {notif.createdAt && ` • ${notif.createdAt.toDate?.()?.toLocaleDateString?.('fr') || ''}`}
+                  {parseFirestoreDate(notif.createdAt) && ` · ${parseFirestoreDate(notif.createdAt)?.toLocaleDateString('fr')}`}
                 </div>
               </div>
-              <button
+              <span className="tag tag-green">Enregistrée</span>
+              <button aria-label="Supprimer la notification"
                 onClick={() => notif.id && notif.targetUserId && handleDelete(notif.id, notif.targetUserId)}
                 style={{
                   background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer',

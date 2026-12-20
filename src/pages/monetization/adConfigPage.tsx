@@ -1,3 +1,4 @@
+import { MonitorPlay } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { doc, onSnapshot, updateDoc } from 'firebase/firestore';
@@ -50,9 +51,8 @@ const ConfigField: React.FC<{
 export const AdConfigPage: React.FC<{
   type: 'rewarded' | 'interstitial' | 'banner';
   title: string;
-  icon: string;
   color: string;
-}> = ({ type, title, icon, color }) => {
+}> = ({ type, title, color }) => {
   const [config, setConfig] = useState<IAdsConfig>(defaultAds);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -100,8 +100,7 @@ export const AdConfigPage: React.FC<{
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>{icon}</span> {title}
+          <h2 className="page-title studio-subpage-title"><MonitorPlay className="template-section-icon" size={24} aria-hidden="true" /> {title}
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Configuration des publicités {type}</p>
         </div>
@@ -110,8 +109,8 @@ export const AdConfigPage: React.FC<{
       </div>
 
       {/* Main Toggle */}
-      <div style={{ ...glass.card, marginBottom: 20, ...anim.slideIn(0.1) }}>
-        <div style={glass.glow(color)} />
+      <div className="studio-subpage-panel" style={{ ...glass.card, marginBottom: 20, ...anim.slideIn(0.1) }}>
+        <div className="studio-subpage-glow" style={glass.glow(color)} />
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <div style={{ color: 'var(--text-primary)', fontSize: 16, fontWeight: 700 }}>Publicités {type}</div>
@@ -124,8 +123,8 @@ export const AdConfigPage: React.FC<{
       </div>
 
       {/* Config Fields */}
-      <div style={{ ...glass.card, ...anim.slideIn(0.2) }}>
-        <div style={glass.glow(color)} />
+      <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.2) }}>
+        <div className="studio-subpage-glow" style={glass.glow(color)} />
         <h3 style={glass.sectionTitle}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill={color}><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
           Paramètres
@@ -146,7 +145,7 @@ export const AdConfigPage: React.FC<{
       </div>
 
       {/* Info Box */}
-      <div style={{ ...glass.card, marginTop: 16, border: `1px solid ${color}30`, ...anim.slideIn(0.3) }}>
+      <div className="studio-subpage-panel" style={{ ...glass.card, marginTop: 16, border: `1px solid ${color}30`, ...anim.slideIn(0.3) }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
           <div style={{ padding: 8, borderRadius: 10, background: `${color}15`, color, flexShrink: 0 }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
@@ -164,6 +163,6 @@ export const AdConfigPage: React.FC<{
   );
 };
 
-export const RewardedPage = () => <AdConfigPage type="rewarded" title="Rewarded Ads" icon="🎬" color={colors.green} />;
-export const InterstitialPage = () => <AdConfigPage type="interstitial" title="Interstitial Ads" icon="📺" color={colors.blue} />;
-export const BannerPage = () => <AdConfigPage type="banner" title="Banner Ads" icon="🖼️" color={colors.cyan} />;
+export const RewardedPage = () => <AdConfigPage type="rewarded" title="Rewarded Ads" color={colors.green} />;
+export const InterstitialPage = () => <AdConfigPage type="interstitial" title="Interstitial Ads" color={colors.blue} />;
+export const BannerPage = () => <AdConfigPage type="banner" title="Banner Ads" color={colors.cyan} />;

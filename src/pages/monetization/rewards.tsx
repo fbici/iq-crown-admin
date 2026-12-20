@@ -1,3 +1,4 @@
+import { Gift } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { doc, onSnapshot, updateDoc, setDoc } from 'firebase/firestore';
@@ -80,8 +81,7 @@ export const RewardsPage: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>🎁</span> Récompenses Publicités
+          <h2 className="page-title studio-subpage-title"><Gift className="template-section-icon" size={24} aria-hidden="true" /> Récompenses Publicités
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Configurez les récompenses distribuées pour chaque pub regardée</p>
         </div>
@@ -92,8 +92,8 @@ export const RewardsPage: React.FC = () => {
       </div>
 
       {/* Main Rewards */}
-      <div style={{ ...glass.card, marginBottom: 20, ...anim.slideIn(0.1) }}>
-        <div style={glass.glow(colors.gold)} />
+      <div className="studio-subpage-panel" style={{ ...glass.card, marginBottom: 20, ...anim.slideIn(0.1) }}>
+        <div className="studio-subpage-glow" style={glass.glow(colors.gold)} />
         <h3 style={glass.sectionTitle}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill={colors.gold}><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2z"/></svg>
           Récompenses de base
@@ -114,8 +114,8 @@ export const RewardsPage: React.FC = () => {
       </div>
 
       {/* Special Rewards */}
-      <div style={{ ...glass.card, ...anim.slideIn(0.2) }}>
-        <div style={glass.glow(colors.pink)} />
+      <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.2) }}>
+        <div className="studio-subpage-glow" style={glass.glow(colors.pink)} />
         <h3 style={glass.sectionTitle}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill={colors.pink}><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
           Récompenses spéciales
@@ -163,7 +163,7 @@ export const RewardsPage: React.FC = () => {
       </div>
 
       {/* Preview */}
-      <div style={{ ...glass.card, marginTop: 16, ...anim.slideIn(0.3) }}>
+      <div className="studio-subpage-panel" style={{ ...glass.card, marginTop: 16, ...anim.slideIn(0.3) }}>
         <h3 style={glass.sectionTitle}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill={colors.green}><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
           Aperçu joueur

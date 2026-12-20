@@ -1,3 +1,4 @@
+import { FlaskConical } from 'lucide-react';
 import React, { useState } from 'react';
 import { collection, addDoc, Timestamp } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -14,8 +15,8 @@ const TestCard: React.FC<{
   title: string; icon: string; color: string; description: string;
   onTest: () => Promise<any>; results: TestResult[]; testing: boolean;
 }> = ({ title, icon, color, description, onTest, results, testing }) => (
-  <div style={{ ...glass.card, ...anim.slideIn(0.1) }}>
-    <div style={glass.glow(color)} />
+  <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.1) }}>
+    <div className="studio-subpage-glow" style={glass.glow(color)} />
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
       <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
         <div style={{ padding: 12, borderRadius: 14, background: `${color}15`, color, fontSize: 22 }}>{icon}</div>
@@ -178,8 +179,7 @@ export const TestsPage: React.FC = () => {
   return (
     <div style={anim.fadeIn}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>🧪</span> Tests
+        <h2 className="page-title studio-subpage-title"><FlaskConical className="template-section-icon" size={24} aria-hidden="true" /> Tests
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Vérifiez le bon fonctionnement des publicités et services</p>
       </div>

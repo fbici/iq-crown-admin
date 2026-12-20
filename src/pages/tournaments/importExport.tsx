@@ -1,3 +1,4 @@
+import { ArrowDownUp } from 'lucide-react';
 import React, { useState, useRef } from 'react';
 import { collection, getDocs, addDoc } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -76,15 +77,14 @@ export const TournamentImportExportPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>📦</span> Import / Export
+        <h2 className="page-title studio-subpage-title"><ArrowDownUp className="template-section-icon" size={24} aria-hidden="true" /> Import / Export
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Importez et exportez les tournois</p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-        <div style={{ ...glass.card, ...glass.slideIn(0.1) }}>
-          <div style={glass.glow('#4169e1')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.1) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#4169e1')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Importer</h3>
           <div style={{ border: '2px dashed #1e293b', borderRadius: 12, padding: 32, textAlign: 'center', cursor: 'pointer', marginBottom: 16 }} onClick={() => fileInputRef.current?.click()}>
             <svg width="40" height="40" viewBox="0 0 24 24" fill="#475569" style={{ marginBottom: 8 }}><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
@@ -100,8 +100,8 @@ export const TournamentImportExportPage: React.FC = () => {
           )}
         </div>
 
-        <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
-          <div style={glass.glow('#10b981')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.2) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#10b981')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Exporter</h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 20 }}>Exportez tous les tournois</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

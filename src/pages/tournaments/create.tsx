@@ -1,3 +1,4 @@
+import { Trophy } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs, addDoc, updateDoc, doc, getDoc } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -130,15 +131,15 @@ export const CreateTournamentPage: React.FC = () => {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
           Retour
         </button>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)' }}>{editId ? 'Modifier' : 'Créer'} un tournoi</h2>
+        <h2 className="page-title studio-subpage-title"><Trophy className="template-section-icon" size={24} aria-hidden="true" /> {editId ? 'Modifier' : 'Créer'} un tournoi</h2>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
+      <div className="studio-subpage-split">
         {/* Main form */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Basic info */}
-          <div style={{ ...glass.card, ...glass.slideIn(0.1) }}>
-            <div style={glass.glow(form.color)} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.1) }}>
+            <div className="studio-subpage-glow" style={glass.glow(form.color)} />
             <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Informations générales</h3>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
               <span style={{ fontSize: 40 }}>{form.icon}</span>
@@ -155,8 +156,8 @@ export const CreateTournamentPage: React.FC = () => {
           </div>
 
           {/* Schedule */}
-          <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
-            <div style={glass.glow('#3b82f6')} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.2) }}>
+            <div className="studio-subpage-glow" style={glass.glow('#3b82f6')} />
             <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Planning</h3>
             <div style={{ display: 'flex', gap: 12 }}>
               <div className="form-group" style={{ flex: 1 }}><label className="form-label">Date début</label><input className="form-input" type="datetime-local" value={form.startDate} onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))} /></div>
@@ -171,8 +172,8 @@ export const CreateTournamentPage: React.FC = () => {
           </div>
 
           {/* Game config */}
-          <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
-            <div style={glass.glow('#10b981')} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.3) }}>
+            <div className="studio-subpage-glow" style={glass.glow('#10b981')} />
             <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Configuration</h3>
             <div style={{ display: 'flex', gap: 12 }}>
               <div className="form-group" style={{ flex: 1 }}><label className="form-label">Mode de jeu</label>
@@ -229,8 +230,8 @@ export const CreateTournamentPage: React.FC = () => {
         {/* Sidebar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Status */}
-          <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
-            <div style={glass.glow(statusColors[form.status])} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.2) }}>
+            <div className="studio-subpage-glow" style={glass.glow(statusColors[form.status])} />
             <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Statut</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {statusOptions.map(s => (
@@ -253,8 +254,8 @@ export const CreateTournamentPage: React.FC = () => {
           </div>
 
           {/* Rewards preview */}
-          <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
-            <div style={glass.glow('#ffd700')} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.3) }}>
+            <div className="studio-subpage-glow" style={glass.glow('#ffd700')} />
             <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Récompenses</h3>
             {[
               { label: '1er', data: rewards.first, color: '#ffd700' },
@@ -278,7 +279,7 @@ export const CreateTournamentPage: React.FC = () => {
 
           {/* Save */}
           {error && (
-            <div style={{ ...glass.card, border: '1px solid #ef4444', padding: '12px 14px' }}>
+            <div className="studio-subpage-panel" style={{ ...glass.card, border: '1px solid #ef4444', padding: '12px 14px' }}>
               <p style={{ color: '#fca5a5', fontSize: 12, fontWeight: 600, margin: 0 }}>{error}</p>
             </div>
           )}

@@ -1,4 +1,5 @@
-import { BookOpen, BriefcaseBusiness, ChevronLeft, ChevronRight, Clapperboard, Cpu, Eye, Gamepad2, Globe2, Landmark, Map, Palette, PawPrint, Pencil, Plus, Rocket, Shapes, Trash2, Trophy } from 'lucide-react';
+import { useEditorDialog } from '../../hooks/useEditorDialog';
+import { BookOpen, BriefcaseBusiness, ChevronLeft, ChevronRight, Clapperboard, Cpu, Eye, Gamepad2, Globe2, Landmark, Map, Palette, PawPrint, Pencil, Plus, Rocket, Shapes, Trash2, Trophy, X } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { stripHtml, validateForm, validateRequired, validateLength } from '../../utils/validation';
@@ -221,6 +222,7 @@ interface CatProps {
 }
 
 const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) => {
+  const dialogRef = useEditorDialog(onClose);
   const isEditing = !!category?.id;
   const theme = useTheme();
   const isLight = theme === 'light';
@@ -267,20 +269,17 @@ const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) 
 
   return (
     <div className="dialog-overlay" onClick={onClose}>
-      <div className="dialog" onClick={e => e.stopPropagation()} style={{ maxWidth: 520 }}>
+      <div className="dialog studio-editor studio-editor-category" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="category-editor-title" onClick={e => e.stopPropagation()}>
         <div className="dialog-header">
-          <h3 style={{ color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 18, fontWeight: 700 }}>
-            {isEditing ? 'Modifier la catégorie' : 'Nouvelle catégorie'}
-          </h3>
-          <button className="btn btn-ghost" onClick={onClose}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#64748b"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-          </button>
+          <span className="studio-editor-icon"><Shapes size={21} aria-hidden="true" /></span>
+          <div className="studio-editor-heading"><h3 id="category-editor-title">{isEditing ? 'Modifier la catégorie' : 'Nouvelle catégorie'}</h3><p>Choisissez le mode puis renseignez les informations de la catégorie.</p></div>
+          <button type="button" className="btn btn-ghost" aria-label="Fermer" onClick={onClose}><X size={18} /></button>
         </div>
         <div className="dialog-body">
           {errors.length > 0 && (
-            <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 10, padding: 12, marginBottom: 16 }}>
+            <div className="studio-editor-errors" role="alert">
               {errors.map((err, i) => (
-                <div key={i} style={{ color: '#ef4444', fontSize: 13, marginBottom: i < errors.length - 1 ? 4 : 0 }}>
+                <div key={i}>
                   {err}
                 </div>
               ))}
@@ -288,9 +287,9 @@ const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) 
           )}
           {/* Mode selection */}
           <div className="form-group">
-            <label className="form-label">Mode</label>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button className="btn" onClick={() => setMode('standard')} style={{
+            <p className="form-label">Mode</p>
+            <div className="studio-editor-choices">
+              <button className="btn" aria-pressed={mode === 'standard'} onClick={() => setMode('standard')} style={{
                 flex: 1, background: mode === 'standard' ? 'rgba(65,105,225,0.15)' : (isLight ? '#f1f5f9' : '#14142a'),
                 border: `1px solid ${mode === 'standard' ? '#4169e1' : (isLight ? '#e2e8f0' : '#1e293b')}`,
                 color: mode === 'standard' ? '#4169e1' : '#94a3b8',
@@ -298,7 +297,7 @@ const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) 
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
                 Standard
               </button>
-              <button className="btn" onClick={() => setMode('continental')} style={{
+              <button className="btn" aria-pressed={mode === 'continental'} onClick={() => setMode('continental')} style={{
                 flex: 1, background: mode === 'continental' ? 'rgba(6,182,212,0.15)' : (isLight ? '#f1f5f9' : '#14142a'),
                 border: `1px solid ${mode === 'continental' ? '#06b6d4' : (isLight ? '#e2e8f0' : '#1e293b')}`,
                 color: mode === 'continental' ? '#06b6d4' : '#94a3b8',
@@ -312,17 +311,17 @@ const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) 
           {/* Continental sub-selections */}
           {mode === 'continental' && (
             <div style={{ background: isLight ? 'rgba(6,182,212,0.08)' : 'rgba(6,182,212,0.05)', padding: 16, borderRadius: 12, border: '1px solid rgba(6,182,212,0.2)', marginBottom: 16 }}>
-              <div style={{ display: 'flex', gap: 10 }}>
+              <div className="studio-editor-field-row">
                 <div style={{ flex: 1 }}>
-                  <label className="form-label" style={{ color: '#06b6d4' }}>Continent</label>
-                  <select className="form-select" value={continent} onChange={e => { setContinent(e.target.value); setCountry(''); }}>
+                  <label className="form-label" style={{ color: '#06b6d4' }} htmlFor="category-continent">Continent</label>
+                  <select id="category-continent" className="form-select" value={continent} onChange={e => { setContinent(e.target.value); setCountry(''); }}>
                     <option value="">Choisir</option>
                     {CONTINENTS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div style={{ flex: 1 }}>
-                  <label className="form-label" style={{ color: '#06b6d4' }}>Pays</label>
-                  <select className="form-select" value={country} onChange={e => setCountry(e.target.value)} disabled={!continent}>
+                  <label className="form-label" style={{ color: '#06b6d4' }} htmlFor="category-country">Pays</label>
+                  <select id="category-country" className="form-select" value={country} onChange={e => setCountry(e.target.value)} disabled={!continent}>
                     <option value="">Choisir</option>
                     {countries.map(c => <option key={c} value={c}>{c.replace(/_/g, ' ')}</option>)}
                   </select>
@@ -333,14 +332,14 @@ const CategoryFormDialog: React.FC<CatProps> = ({ category, onClose, onSaved }) 
 
           {/* Name */}
           <div className="form-group">
-            <label className="form-label">Nom</label>
-            <input className="form-input" value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Sciences, Histoire..." />
+            <label className="form-label" htmlFor="category-name">Nom</label>
+            <input id="category-name" className="form-input" value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Sciences, Histoire..." />
           </div>
 
           {/* Description */}
           <div className="form-group">
-            <label className="form-label">Description</label>
-            <textarea className="form-textarea" value={description} onChange={e => setDescription(e.target.value)} placeholder="Description optionnelle" rows={2} />
+            <label className="form-label" htmlFor="category-description">Description</label>
+            <textarea id="category-description" className="form-textarea" value={description} onChange={e => setDescription(e.target.value)} placeholder="Description optionnelle" rows={2} />
           </div>
         </div>
 

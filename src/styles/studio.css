@@ -396,3 +396,66 @@ body.light {
   .studio-secondary-route [style*="grid-template-columns: 1fr 1fr"], .studio-secondary-route [style*="grid-template-columns: repeat(2, 1fr)"] { grid-template-columns: minmax(0, 1fr) !important; }
   .studio-secondary-route .studio-secondary-table { display: block; overflow: auto; max-width: 100%; }
 }
+
+/* Account controls share the console palette, not the browser button defaults. */
+.sidebar-logo-icon img, .account-trigger img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.sidebar-logo-icon { background: transparent; }
+.account-trigger { border: 1px solid transparent; padding: 0; font: inherit; font-weight: 700; cursor: pointer; overflow: hidden; }
+.account-trigger img { object-fit: cover; }
+.account-panel { width: min(236px, calc(100vw - 32px)); }
+.account-panel .dropdown-header { padding: 12px 14px; }
+.account-panel .dropdown-email { overflow-wrap: anywhere; word-break: normal; }
+.account-panel .dropdown-menu :is(a, button) {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; min-height: 36px;
+  background: transparent; color: var(--text-primary); border: 0; border-radius: 7px; font: inherit;
+  font-size: 13px; text-decoration: none; text-align: left; cursor: pointer;
+}
+.account-panel .dropdown-menu :is(a, button):hover { background: var(--bg-input); }
+.account-panel .dropdown-menu .account-logout { color: #fca5a5; }
+body.light .account-panel .dropdown-menu .account-logout { color: #b91c1c; }
+.account-trigger:focus-visible, .account-panel :focus-visible, .studio-section-nav a:focus-visible {
+  outline: 2px solid #818cf8; outline-offset: 2px;
+}
+
+/* Compact, scrollable editors with persistent title and actions. */
+.studio-editor { width: min(720px, calc(100vw - 24px)); max-width: none; max-height: min(88dvh, 860px); border-radius: 14px; background: var(--bg-card); }
+.studio-editor-category { width: min(540px, calc(100vw - 24px)); }
+.studio-editor :is(.dialog-header, .dialog-footer) { padding: 14px 18px; flex-shrink: 0; }
+.studio-editor .dialog-header { justify-content: flex-start; gap: 12px; }
+.studio-editor .dialog-body { min-height: 0; padding: 16px 18px; background: var(--bg-secondary); overscroll-behavior: contain; }
+.studio-editor-heading { flex: 1; min-width: 0; }
+.studio-editor-heading h3 { color: var(--text-primary); font-size: 17px; margin: 0; }
+.studio-editor-heading p { color: var(--text-secondary); font-size: 12px; margin: 3px 0 0; }
+.studio-editor-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 9px; background: #818cf825; color: #a5b4fc; }
+body.light .studio-editor-icon { color: #4338ca; }
+.studio-editor .form-group { margin-bottom: 13px; min-width: 0; }
+.studio-editor .form-group:last-child { margin-bottom: 0; }
+.studio-editor .form-label small { font-weight: 400; color: var(--text-secondary); }
+.studio-editor :is(.form-input, .form-select, .form-textarea) { border-radius: 8px; min-width: 0; }
+.studio-editor .studio-editor-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.studio-editor button[aria-pressed] { min-height: 34px; }
+.studio-editor .btn[aria-pressed="true"] { color: #c7d2fe !important; background: #6366f126 !important; border-color: #818cf8 !important; }
+body.light .studio-editor .btn[aria-pressed="true"] { color: #3730a3 !important; }
+.studio-editor-field-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.studio-editor-field-row > :first-child { min-width: min(100%, 220px); }
+.studio-editor .studio-answer-row { align-items: center; padding: 4px 7px !important; border-radius: 8px !important; }
+.studio-answer-row button { flex: none; }
+.studio-answer-row .form-input { background: transparent; border-color: transparent; height: 34px; }
+.studio-answer-row .form-input:focus { border-color: #818cf8; }
+.studio-editor-errors { margin-bottom: 12px; padding: 9px 12px; border: 1px solid #ef444455; border-radius: 8px; background: #ef444412; color: #fca5a5; font-size: 13px; }
+body.light .studio-editor-errors { color: #991b1b; }
+
+/* Secondary screens: predictable local navigation and responsive work areas. */
+.studio-section-nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); }
+.studio-section-nav a { color: var(--text-secondary); padding: 6px 9px; border: 1px solid transparent; border-radius: 6px; text-decoration: none; font-size: 12px; }
+.studio-section-nav a:hover { background: var(--bg-input); color: var(--text-primary); }
+.studio-section-nav a[aria-current] { border-color: #818cf85c; background: #818cf824; color: var(--text-primary); font-weight: 600; }
+.studio-secondary-route .studio-subpage-title { display: flex; align-items: center; gap: 9px; font-size: clamp(19px, 3vw, 24px); }
+.studio-subpage-title svg { flex: none; }
+.studio-secondary-route .studio-subpage-panel { padding: 15px !important; border-radius: 11px !important; min-width: 0; }
+.studio-secondary-route .studio-subpage-glow { display: none; }
+.studio-subpage-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 760px) {
+  .studio-subpage-split { grid-template-columns: minmax(0, 1fr); }
+  .studio-secondary-route .studio-subpage-panel :is(.form-group, .form-input, .form-select) { min-width: 0; }
+}

@@ -1,3 +1,4 @@
+import { ClipboardList } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -52,8 +53,7 @@ export const AuditLogPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>📋</span> Journal d'audit
+          <h2 className="page-title studio-subpage-title"><ClipboardList className="template-section-icon" size={24} aria-hidden="true" /> Journal d'audit
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Historique des actions sur le Mode Continental</p>
         </div>

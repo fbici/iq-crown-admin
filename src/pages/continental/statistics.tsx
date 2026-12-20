@@ -1,3 +1,4 @@
+import { ChartColumn } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs } from 'firebase/firestore';
@@ -67,8 +68,7 @@ export const ContinentalStatsPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>📊</span> Statistiques Continental
+        <h2 className="page-title studio-subpage-title"><ChartColumn className="template-section-icon" size={24} aria-hidden="true" /> Statistiques Continental
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Analyse du mode Continental</p>
       </div>
@@ -83,8 +83,8 @@ export const ContinentalStatsPage: React.FC = () => {
           { label: 'XP distribués', value: summary.xp.toLocaleString(), color: '#ec4899' },
           { label: 'Coins distribués', value: summary.coins.toLocaleString(), color: '#f97316' },
         ].map((kpi, i) => (
-          <div key={i} style={{ ...glass.card, ...glass.slideIn(i * 0.05) }}>
-            <div style={glass.glow(kpi.color)} />
+          <div key={i} className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(i * 0.05) }}>
+            <div className="studio-subpage-glow" style={glass.glow(kpi.color)} />
             <div style={{ fontSize: 28, fontWeight: 800, color: kpi.color }}>{kpi.value}</div>
             <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginTop: 4 }}>{kpi.label}</div>
           </div>
@@ -94,8 +94,8 @@ export const ContinentalStatsPage: React.FC = () => {
       {/* Charts */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         {/* Questions par continent */}
-        <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
-          <div style={glass.glow('#4169e1')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.3) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#4169e1')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Questions par continent</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={continentData}>
@@ -111,8 +111,8 @@ export const ContinentalStatsPage: React.FC = () => {
         </div>
 
         {/* Top pays */}
-        <div style={{ ...glass.card, ...glass.slideIn(0.4) }}>
-          <div style={glass.glow('#ffd700')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.4) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#ffd700')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top pays joués</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={topCountries} layout="vertical">
@@ -126,8 +126,8 @@ export const ContinentalStatsPage: React.FC = () => {
         </div>
 
         {/* Top catégories */}
-        <div style={{ ...glass.card, ...glass.slideIn(0.5) }}>
-          <div style={glass.glow('#10b981')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.5) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#10b981')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top catégories</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={categoryData}>
@@ -141,8 +141,8 @@ export const ContinentalStatsPage: React.FC = () => {
         </div>
 
         {/* Répartition difficulté */}
-        <div style={{ ...glass.card, ...glass.slideIn(0.6) }}>
-          <div style={glass.glow('#ef4444')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.6) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#ef4444')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Répartition difficulté</h3>
           <ResponsiveContainer width="100%" height={280}>
             <PieChart>

@@ -1,3 +1,4 @@
+import { Gift } from 'lucide-react';
 import React, { useState } from 'react';
 import { logger } from '../../utils/logger';
 import { doc, setDoc } from 'firebase/firestore';
@@ -43,8 +44,7 @@ export const TournamentRewardsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>🎁</span> Récompenses Tournois
+          <h2 className="page-title studio-subpage-title"><Gift className="template-section-icon" size={24} aria-hidden="true" /> Récompenses Tournois
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Configurez les récompenses pour chaque palier</p>
         </div>
@@ -59,8 +59,8 @@ export const TournamentRewardsPage: React.FC = () => {
         {tiers.map((tier, i) => {
           const data = (rewards as any)[tier.key];
           return (
-            <div key={tier.key} style={{ ...glass.card, ...glass.slideIn(i * 0.08) }}>
-              <div style={glass.glow(tier.color)} />
+            <div key={tier.key} className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(i * 0.08) }}>
+              <div className="studio-subpage-glow" style={glass.glow(tier.color)} />
               <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
                 <span style={{ fontSize: 32 }}>{tier.icon}</span>
                 <div>

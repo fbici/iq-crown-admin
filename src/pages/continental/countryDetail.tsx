@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -122,7 +123,7 @@ export const CountryDetailPage: React.FC = () => {
         </button>
         <span style={{ fontSize: 48 }}>{data.flagEmoji}</span>
         <div style={{ flex: 1 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)' }}>{data.name}</h2>
+          <h2 className="page-title studio-subpage-title"><MapPin className="template-section-icon" size={24} aria-hidden="true" /> {data.name}</h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>{data.continentName} • {data.id}</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -137,10 +138,10 @@ export const CountryDetailPage: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
+      <div className="studio-subpage-split">
         {/* Main info */}
-        <div style={{ ...glass.card, ...glass.slideIn(0.1) }}>
-          <div style={glass.glow('#4169e1')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.1) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#4169e1')} />
           {editing ? (
             <div>
               <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Modifier</h3>
@@ -192,8 +193,8 @@ export const CountryDetailPage: React.FC = () => {
 
         {/* Stats sidebar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ ...glass.card, ...glass.slideIn(0.2) }}>
-            <div style={glass.glow('#ffd700')} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.2) }}>
+            <div className="studio-subpage-glow" style={glass.glow('#ffd700')} />
             <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Statistiques</h3>
             {[
               { label: 'Catégories', value: stats.categories, color: '#3b82f6' },
@@ -212,8 +213,8 @@ export const CountryDetailPage: React.FC = () => {
           </div>
 
           {/* Categories */}
-          <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
-            <div style={glass.glow('#10b981')} />
+          <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.3) }}>
+            <div className="studio-subpage-glow" style={glass.glow('#10b981')} />
             <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Catégories</h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {CONTINENTAL_CATS.map(cat => (

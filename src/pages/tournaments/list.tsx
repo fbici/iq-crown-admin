@@ -1,3 +1,4 @@
+import { Trophy } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs, deleteDoc, doc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -65,8 +66,7 @@ export const TournamentsListPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div className="page-header">
         <div>
-          <h2 className="page-title" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>🏆</span> Tournois
+          <h2 className="page-title studio-subpage-title"><Trophy className="template-section-icon" size={24} aria-hidden="true" /> Tournois
           </h2>
           <p className="page-subtitle">Créer, activer et suivre les tournois du jeu</p>
         </div>

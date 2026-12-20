@@ -1,3 +1,4 @@
+import { HelpCircle } from 'lucide-react';
 import React, { useEffect, useState, useMemo } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
@@ -75,8 +76,7 @@ export const ContinentalQuestionsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>📝</span> Questions Continental
+          <h2 className="page-title studio-subpage-title"><HelpCircle className="template-section-icon" size={24} aria-hidden="true" /> Questions Continental
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>{filtered.length} questions / {questions.length} total</p>
         </div>

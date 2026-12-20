@@ -1,6 +1,6 @@
-import { Bell as BellIcon, CalendarDays, CircleDollarSign, Crown, Gamepad2, Globe2, LayoutDashboard, Megaphone, Search, Settings, Shapes, Shield, HelpCircle, Trophy, Users } from 'lucide-react';
+import { Bell as BellIcon, CalendarDays, CircleDollarSign, LogOut, UserRound, Gamepad2, Globe2, LayoutDashboard, Megaphone, Search, Settings, Shapes, Shield, HelpCircle, Trophy, Users } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate, Link } from 'react-router-dom';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from './config/firebase';
@@ -47,6 +47,41 @@ import { AdminsPage } from './pages/admins';
 import { PrivacyPolicyPage } from './pages/privacy';
 import { AdminProvider } from './context/AdminContext';
 
+const monetizationSub = [
+  { path: '/monetization', label: 'Vue générale' },
+  { path: '/monetization/rewarded', label: 'Rewarded' },
+  { path: '/monetization/interstitial', label: 'Interstitial' },
+  { path: '/monetization/banner', label: 'Banner' },
+  { path: '/monetization/rewards', label: 'Récompenses' },
+  { path: '/monetization/stats', label: 'Statistiques' },
+  { path: '/monetization/history', label: 'Historique' },
+  { path: '/monetization/tests', label: 'Tests' },
+];
+
+const continentalSub = [
+  { path: '/continental', label: 'Vue générale' },
+  { path: '/continental/continents', label: 'Continents' },
+  { path: '/continental/countries', label: 'Pays' },
+  { path: '/continental/categories', label: 'Catégories' },
+  { path: '/continental/questions', label: 'Questions' },
+  { path: '/continental/stats', label: 'Statistiques' },
+  { path: '/continental/import-export', label: 'Import / Export' },
+  { path: '/continental/audit', label: 'Journal d\'audit' },
+];
+
+const tournamentsSub = [
+  { path: '/tournaments', label: 'Vue générale' },
+  { path: '/tournaments/seasons', label: 'Saisons' },
+  { path: '/tournaments/list', label: 'Tournois' },
+  { path: '/tournaments/create', label: 'Créer un tournoi' },
+  { path: '/tournaments/participants', label: 'Participants' },
+  { path: '/tournaments/rankings', label: 'Classements' },
+  { path: '/tournaments/rewards', label: 'Récompenses' },
+  { path: '/tournaments/stats', label: 'Statistiques' },
+  { path: '/tournaments/import-export', label: 'Import / Export' },
+  { path: '/tournaments/activity', label: 'Journal d\'activité' },
+];
+
 // ─── Sidebar ──────────────────────────────────────
 
 const Sidebar: React.FC<{
@@ -74,41 +109,6 @@ const Sidebar: React.FC<{
     { path: '/admins', icon: Shield, label: 'Administrateurs' },
   ];
 
-  const monetizationSub = [
-    { path: '/monetization', label: 'Vue générale' },
-    { path: '/monetization/rewarded', label: 'Rewarded' },
-    { path: '/monetization/interstitial', label: 'Interstitial' },
-    { path: '/monetization/banner', label: 'Banner' },
-    { path: '/monetization/rewards', label: 'Récompenses' },
-    { path: '/monetization/stats', label: 'Statistiques' },
-    { path: '/monetization/history', label: 'Historique' },
-    { path: '/monetization/tests', label: 'Tests' },
-  ];
-
-  const continentalSub = [
-    { path: '/continental', label: 'Vue générale' },
-    { path: '/continental/continents', label: 'Continents' },
-    { path: '/continental/countries', label: 'Pays' },
-    { path: '/continental/categories', label: 'Catégories' },
-    { path: '/continental/questions', label: 'Questions' },
-    { path: '/continental/stats', label: 'Statistiques' },
-    { path: '/continental/import-export', label: 'Import / Export' },
-    { path: '/continental/audit', label: 'Journal d\'audit' },
-  ];
-
-  const tournamentsSub = [
-    { path: '/tournaments', label: 'Vue générale' },
-    { path: '/tournaments/seasons', label: 'Saisons' },
-    { path: '/tournaments/list', label: 'Tournois' },
-    { path: '/tournaments/create', label: 'Créer un tournoi' },
-    { path: '/tournaments/participants', label: 'Participants' },
-    { path: '/tournaments/rankings', label: 'Classements' },
-    { path: '/tournaments/rewards', label: 'Récompenses' },
-    { path: '/tournaments/stats', label: 'Statistiques' },
-    { path: '/tournaments/import-export', label: 'Import / Export' },
-    { path: '/tournaments/activity', label: 'Journal d\'activité' },
-  ];
-
   const isMonetization = location.pathname.startsWith('/monetization');
   const isContinental = location.pathname.startsWith('/continental');
   const isTournaments = location.pathname.startsWith('/tournaments');
@@ -127,7 +127,7 @@ const Sidebar: React.FC<{
       {/* Logo + Hamburger */}
       <div className="sidebar-logo">
         <div className="sidebar-logo-icon">
-          <Crown size={24} strokeWidth={1.7} aria-hidden="true" />
+          <img src="/logo.png" alt="" />
         </div>
         <div className="sidebar-logo-text" style={{ flex: 1 }}>
           <div className="sidebar-title">IQ Crown</div>
@@ -281,7 +281,16 @@ const Header: React.FC<{
   useEffect(() => {
     const handleClick = () => { setShowMenu(false); setShowNotifs(false); };
     if (showMenu || showNotifs) document.addEventListener('click', handleClick);
-    return () => document.removeEventListener('click', handleClick);
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || (!showMenu && !showNotifs)) return;
+      handleClick();
+      if (showMenu) document.querySelector<HTMLButtonElement>('.account-trigger')?.focus();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('click', handleClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, [showMenu, showNotifs]);
 
   return (
@@ -336,54 +345,22 @@ const Header: React.FC<{
         {user && (
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 10 }}>
             <span className="header-username">{user.name}</span>
-            <div
-              className="header-avatar"
-              onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
-              style={{ cursor: 'pointer' }}
-            >
-              {user.photoURL ? (
-                <img src={user.photoURL} alt="" style={{ width: '100%', height: '100%', borderRadius: 10, objectFit: 'cover' }} />
-              ) : (
-                user.name?.[0]?.toUpperCase() || '?'
-              )}
-            </div>
-
-            {/* Dropdown Menu */}
+            <button type="button" className="header-avatar account-trigger" aria-label="Menu du compte"
+              aria-expanded={showMenu} aria-controls={showMenu ? 'account-panel' : undefined}
+              onClick={e => { e.stopPropagation(); setShowMenu(open => !open); }}>
+              {user.photoURL ? <img src={user.photoURL} alt="" /> : user.name?.[0]?.toUpperCase() || '?'}
+            </button>
             {showMenu && (
-              <div className="dropdown" style={{ width: 220 }}>
-                {/* User info */}
+              <div className="dropdown account-panel" id="account-panel">
                 <div className="dropdown-header">
                   <div className="dropdown-name">{user.name}</div>
                   <div className="dropdown-email">{user.email}</div>
                 </div>
-
-                {/* Menu items */}
                 <div className="dropdown-menu">
-                  <button
-                    className="nav-item"
-                    style={{ width: '100%', justifyContent: 'flex-start', marginBottom: 2 }}
-                    onClick={() => { setShowMenu(false); navigate('/profile'); }}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                    Mon profil
-                  </button>
-                  <button
-                    className="nav-item"
-                    style={{ width: '100%', justifyContent: 'flex-start', marginBottom: 2 }}
-                    onClick={() => { setShowMenu(false); navigate('/settings'); }}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-                    Paramètres
-                  </button>
+                  <Link to="/profile" onClick={() => setShowMenu(false)}><UserRound size={16} /> Mon profil</Link>
+                  <Link to="/settings" onClick={() => setShowMenu(false)}><Settings size={16} /> Paramètres</Link>
                   <div className="dropdown-sep" />
-                  <button
-                    className="nav-item"
-                    style={{ width: '100%', justifyContent: 'flex-start', color: '#ef4444' }}
-                    onClick={() => { setShowMenu(false); handleLogout(); }}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-                    Déconnexion
-                  </button>
+                  <button type="button" className="account-logout" onClick={() => { setShowMenu(false); handleLogout(); }}><LogOut size={16} /> Déconnexion</button>
                 </div>
               </div>
             )}
@@ -398,6 +375,10 @@ const Header: React.FC<{
 
 const Layout: React.FC = () => {
   const { pathname } = useLocation();
+  const section = pathname.split('/')[1];
+  const sectionLinks = section === 'continental' ? continentalSub : section === 'tournaments' ? tournamentsSub : section === 'monetization' ? monetizationSub : section === 'questions' ? [
+    { path: '/questions', label: 'Questions' }, { path: '/questions/import-export', label: 'Import / Export' },
+  ] : undefined;
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
@@ -430,6 +411,14 @@ const Layout: React.FC = () => {
           onToggleMobile={() => setMobileOpen(o => !o)}
         />
         <main className={`main-body ${pathname.split('/').filter(Boolean).length > 1 ? 'studio-secondary-route' : ''}`} id="main-content">
+          {sectionLinks && pathname.split('/').filter(Boolean).length > 1 && (
+            <nav className="studio-section-nav" aria-label="Navigation de la section">
+              {sectionLinks.map(({ path, label }) => {
+                const active = pathname === path || (path !== `/${section}` && pathname.startsWith(`${path}/`));
+                return <Link key={path} to={path} aria-current={active ? (pathname === path ? 'page' : 'location') : undefined}>{label}</Link>;
+              })}
+            </nav>
+          )}
           <Routes>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/questions" element={<QuestionList />} />

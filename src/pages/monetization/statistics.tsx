@@ -1,3 +1,4 @@
+import { ChartColumn } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -54,16 +55,15 @@ export const StatisticsPage: React.FC = () => {
   return (
     <div style={anim.fadeIn}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>📊</span> Statistiques
+        <h2 className="page-title studio-subpage-title"><ChartColumn className="template-section-icon" size={24} aria-hidden="true" /> Statistiques
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Analyse des publicités et récompenses</p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
         {/* Rewarded + Interstitial par jour */}
-        <div style={{ ...glass.card, ...anim.slideIn(0.1) }}>
-          <div style={glass.glow(colors.violet)} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.1) }}>
+          <div className="studio-subpage-glow" style={glass.glow(colors.violet)} />
           <h3 style={glass.sectionTitle}>Vues par jour</h3>
           <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={chartData}>
@@ -88,8 +88,8 @@ export const StatisticsPage: React.FC = () => {
         </div>
 
         {/* Banner impressions */}
-        <div style={{ ...glass.card, ...anim.slideIn(0.2) }}>
-          <div style={glass.glow(colors.cyan)} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.2) }}>
+          <div className="studio-subpage-glow" style={glass.glow(colors.cyan)} />
           <h3 style={glass.sectionTitle}>Banner impressions</h3>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={chartData}>
@@ -105,8 +105,8 @@ export const StatisticsPage: React.FC = () => {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         {/* Type breakdown pie */}
-        <div style={{ ...glass.card, ...anim.slideIn(0.3) }}>
-          <div style={glass.glow(colors.gold)} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.3) }}>
+          <div className="studio-subpage-glow" style={glass.glow(colors.gold)} />
           <h3 style={glass.sectionTitle}>Répartition par type</h3>
           {typeBreakdown.length > 0 ? (
             <ResponsiveContainer width="100%" height={260}>
@@ -124,8 +124,8 @@ export const StatisticsPage: React.FC = () => {
         </div>
 
         {/* Reward breakdown */}
-        <div style={{ ...glass.card, ...anim.slideIn(0.4) }}>
-          <div style={glass.glow(colors.green)} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...anim.slideIn(0.4) }}>
+          <div className="studio-subpage-glow" style={glass.glow(colors.green)} />
           <h3 style={glass.sectionTitle}>Récompenses distribuées</h3>
           {rewardBreakdown.length > 0 ? (
             <ResponsiveContainer width="100%" height={260}>

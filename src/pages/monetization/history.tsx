@@ -1,3 +1,4 @@
+import { History } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -60,8 +61,7 @@ export const HistoryPage: React.FC = () => {
     <div style={anim.fadeIn}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>📜</span> Historique
+          <h2 className="page-title studio-subpage-title"><History className="template-section-icon" size={24} aria-hidden="true" /> Historique
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Toutes les récompenses distribuées</p>
         </div>
@@ -89,7 +89,7 @@ export const HistoryPage: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div style={{ ...glass.card, padding: 0, overflow: 'hidden', ...anim.slideIn(0.1) }}>
+      <div className="studio-subpage-panel" style={{ ...glass.card, padding: 0, overflow: 'hidden', ...anim.slideIn(0.1) }}>
         <table className="data-table studio-secondary-table">
           <thead>
             <tr>

@@ -1,3 +1,4 @@
+import { ClipboardList } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '../../config/firebase';
@@ -50,8 +51,7 @@ export const TournamentActivityPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>📋</span> Journal d'activité
+        <h2 className="page-title studio-subpage-title"><ClipboardList className="template-section-icon" size={24} aria-hidden="true" /> Journal d'activité
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Historique des actions sur les tournois</p>
       </div>

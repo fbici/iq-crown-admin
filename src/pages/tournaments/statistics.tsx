@@ -1,3 +1,4 @@
+import { ChartColumn } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs } from 'firebase/firestore';
@@ -53,8 +54,7 @@ export const TournamentStatsPage: React.FC = () => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ marginBottom: 28 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontSize: 28 }}>📊</span> Statistiques Tournois
+        <h2 className="page-title studio-subpage-title"><ChartColumn className="template-section-icon" size={24} aria-hidden="true" /> Statistiques Tournois
         </h2>
       </div>
 
@@ -67,8 +67,8 @@ export const TournamentStatsPage: React.FC = () => {
           { label: 'Ligues', value: stats.leagues, color: '#06b6d4' },
           { label: 'Revenus pubs', value: `$${stats.adRevenue.toFixed(2)}`, color: '#f97316' },
         ].map((kpi, i) => (
-          <div key={i} style={{ ...glass.card, ...glass.slideIn(i * 0.05) }}>
-            <div style={glass.glow(kpi.color)} />
+          <div key={i} className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(i * 0.05) }}>
+            <div className="studio-subpage-glow" style={glass.glow(kpi.color)} />
             <div style={{ fontSize: 28, fontWeight: 800, color: kpi.color }}>{kpi.value}</div>
             <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginTop: 4 }}>{kpi.label}</div>
           </div>
@@ -76,8 +76,8 @@ export const TournamentStatsPage: React.FC = () => {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-        <div style={{ ...glass.card, ...glass.slideIn(0.3) }}>
-          <div style={glass.glow('#ffd700')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.3) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#ffd700')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Top pays</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={byCountry}>
@@ -90,8 +90,8 @@ export const TournamentStatsPage: React.FC = () => {
           </ResponsiveContainer>
         </div>
 
-        <div style={{ ...glass.card, ...glass.slideIn(0.4) }}>
-          <div style={glass.glow('#4169e1')} />
+        <div className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(0.4) }}>
+          <div className="studio-subpage-glow" style={glass.glow('#4169e1')} />
           <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 16 }}>Répartition ligues</h3>
           <ResponsiveContainer width="100%" height={280}>
             <PieChart>

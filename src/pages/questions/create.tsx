@@ -1,3 +1,5 @@
+import { useEditorDialog } from '../../hooks/useEditorDialog';
+import { HelpCircle, Gamepad2, CircleDollarSign, CalendarDays, Globe2, ImagePlus, X } from 'lucide-react';
 import React, { useState, useEffect, useRef } from 'react';
 import { logger } from '../../utils/logger';
 import { sanitizeText, stripHtml, validateForm, validateRequired, validateLength } from '../../utils/validation';
@@ -14,6 +16,7 @@ interface Props {
 }
 
 export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved }) => {
+  const dialogRef = useEditorDialog(onClose);
   const isEditing = !!question;
   const [mode, setMode] = useState<string>(question?.continentId ? 'continental' : 'quiz');
   const [continent, setContinent] = useState(question?.continentId || '');
@@ -98,19 +101,18 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
 
   return (
     <div className="dialog-overlay" onClick={onClose}>
-      <div className="dialog" onClick={e => e.stopPropagation()}>
+      <div className="dialog studio-editor studio-editor-question" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="question-editor-title" onClick={e => e.stopPropagation()}>
         <div className="dialog-header">
-          <h3 style={{ color: 'var(--text-primary)', fontSize: 18, fontWeight: 700 }}>
-            {isEditing ? 'Modifier la question' : 'Nouvelle question'}
-          </h3>
-          <button className="btn btn-ghost" onClick={onClose}>✕</button>
+          <span className="studio-editor-icon"><HelpCircle size={21} aria-hidden="true" /></span>
+          <div className="studio-editor-heading"><h3 id="question-editor-title">{isEditing ? 'Modifier la question' : 'Nouvelle question'}</h3><p>Choisissez le mode, rédigez la question et indiquez la bonne réponse.</p></div>
+          <button type="button" className="btn btn-ghost" aria-label="Fermer" onClick={onClose}><X size={18} /></button>
         </div>
 
         <div className="dialog-body">
           {errors.length > 0 && (
-            <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 10, padding: 12, marginBottom: 16 }}>
+            <div className="studio-editor-errors" role="alert">
               {errors.map((err, i) => (
-                <div key={i} style={{ color: '#ef4444', fontSize: 13, marginBottom: i < errors.length - 1 ? 4 : 0 }}>
+                <div key={i}>
                   {err}
                 </div>
               ))}
@@ -118,16 +120,17 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
           )}
           {/* Mode */}
           <div className="form-group">
-            <label className="form-label">Mode de jeu</label>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <p className="form-label">Mode de jeu</p>
+            <div className="studio-editor-choices">
               {[
-                { id: 'quiz', label: 'Quiz', icon: '📝' },
-                { id: 'millionaire', label: 'Millionnaire', icon: '💰' },
-                { id: 'daily', label: 'Défi du jour', icon: '📅' },
-                { id: 'continental', label: 'Continental', icon: '🌍' },
+                { id: 'quiz', label: 'Quiz', icon: Gamepad2 },
+                { id: 'millionaire', label: 'Millionnaire', icon: CircleDollarSign },
+                { id: 'daily', label: 'Défi du jour', icon: CalendarDays },
+                { id: 'continental', label: 'Continental', icon: Globe2 },
               ].map(m => (
                 <button
                   key={m.id}
+                  aria-pressed={mode === m.id}
                   className="btn"
                   onClick={() => { setMode(m.id); setCategory(''); setContinent(''); setCountry(''); }}
                   style={{
@@ -137,7 +140,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                     flex: 1,
                   }}
                 >
-                  {m.icon} {m.label}
+                  <m.icon size={15} aria-hidden="true" /> {m.label}
                 </button>
               ))}
             </div>
@@ -149,15 +152,15 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
               <label className="form-label" style={{ color: '#06b6d4' }}>Sélection Continental</label>
               <div style={{ display: 'flex', gap: 10 }}>
                 <div style={{ flex: 1 }}>
-                  <label className="form-label">Continent</label>
-                  <select className="form-select" value={continent} onChange={e => { setContinent(e.target.value); setCountry(''); setCategory(''); }}>
+                  <label className="form-label" htmlFor="question-continent">Continent</label>
+                  <select id="question-continent" className="form-select" value={continent} onChange={e => { setContinent(e.target.value); setCountry(''); setCategory(''); }}>
                     <option value="">Choisir</option>
                     {CONTINENTS.map(c => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
                   </select>
                 </div>
                 <div style={{ flex: 1 }}>
-                  <label className="form-label">Pays</label>
-                  <select className="form-select" value={country} onChange={e => { setCountry(e.target.value); setCategory(''); }} disabled={!continent}>
+                  <label className="form-label" htmlFor="question-country">Pays</label>
+                  <select id="question-country" className="form-select" value={country} onChange={e => { setCountry(e.target.value); setCategory(''); }} disabled={!continent}>
                     <option value="">Choisir</option>
                     {countries.map(c => <option key={c} value={c}>{c.replace(/_/g, ' ')}</option>)}
                   </select>
@@ -165,8 +168,8 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
               </div>
               {country && (
                 <div style={{ marginTop: 10 }}>
-                  <label className="form-label">Catégorie</label>
-                  <select className="form-select" value={category} onChange={e => setCategory(e.target.value)}>
+                  <label className="form-label" htmlFor="question-category">Catégorie</label>
+                  <select id="question-category" className="form-select" value={category} onChange={e => setCategory(e.target.value)}>
                     <option value="">Choisir</option>
                     {CONTINENTAL_CATS.map(c => <option key={c} value={c}>{c.replace(/_/g, ' ')}</option>)}
                   </select>
@@ -178,8 +181,8 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
           {/* Standard category */}
           {!isContinental && (
             <div className="form-group">
-              <label className="form-label">Catégorie</label>
-              <select className="form-select" value={category} onChange={e => setCategory(e.target.value)}>
+              <label className="form-label" htmlFor="question-category">Catégorie</label>
+              <select id="question-category" className="form-select" value={category} onChange={e => setCategory(e.target.value)}>
                 <option value="">Sélectionner</option>
                 {STANDARD_CATS.map(c => <option key={c} value={c}>{c.replace(/_/g, ' ')}</option>)}
               </select>
@@ -188,20 +191,21 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
 
           {/* Question */}
           <div className="form-group">
-            <label className="form-label">Question</label>
-            <textarea className="form-textarea" value={text} onChange={e => setText(e.target.value)} placeholder="Tapez votre question..." rows={3} />
+            <label className="form-label" htmlFor="question-text">Question</label>
+            <textarea id="question-text" className="form-textarea" value={text} onChange={e => setText(e.target.value)} placeholder="Tapez votre question..." rows={3} />
           </div>
 
           {/* Options */}
           <div className="form-group">
-            <label className="form-label">Réponses (cliquez sur la lettre pour la bonne réponse)</label>
+            <p className="form-label">Réponses <small>· Sélectionnez la bonne réponse</small></p>
             {options.map((opt, i) => (
-              <div key={i} style={{
+              <div className="studio-answer-row" key={i} style={{
                 display: 'flex', gap: 10, marginBottom: 8, padding: '10px 12px', borderRadius: 12,
                 background: correctIndex === i ? 'rgba(16,185,129,0.08)' : 'var(--bg-input)',
                 border: `1px solid ${correctIndex === i ? '#10b981' : 'var(--border)'}`,
               }}>
                 <button
+                  aria-pressed={correctIndex === i} aria-label={`Bonne réponse : ${String.fromCharCode(65 + i)}`}
                   onClick={() => setCorrectIndex(i)}
                   style={{
                     width: 32, height: 32, borderRadius: 8, border: `1px solid ${correctIndex === i ? '#10b981' : 'var(--border)'}`,
@@ -212,7 +216,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                   {correctIndex === i ? '✓' : String.fromCharCode(65 + i)}
                 </button>
                 <input
-                  className="form-input" value={opt} onChange={e => {
+                  className="form-input" aria-label={`Réponse ${String.fromCharCode(65 + i)}`} value={opt} onChange={e => {
                     const newOpts = [...options]; newOpts[i] = e.target.value; setOptions(newOpts);
                   }}
                   placeholder={`Réponse ${String.fromCharCode(65 + i)}`}
@@ -223,7 +227,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
           </div>
 
           {/* Difficulty + Time */}
-          <div style={{ display: 'flex', gap: 12 }}>
+          <div className="studio-editor-field-row">
             <div className="form-group" style={{ flex: 1 }}>
               <label className="form-label">Difficulté</label>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -232,7 +236,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                   { v: 2, l: 'Moyen', c: '#ffd700' },
                   { v: 3, l: 'Difficile', c: '#ef4444' },
                 ].map(d => (
-                  <button key={d.v} className="btn" onClick={() => setDifficulty(d.v)} style={{
+                  <button key={d.v} aria-pressed={difficulty === d.v} className="btn" onClick={() => setDifficulty(d.v)} style={{
                     flex: 1, background: difficulty === d.v ? `${d.c}18` : 'var(--bg-input)',
                     border: `1px solid ${difficulty === d.v ? d.c : 'var(--border)'}`,
                     color: difficulty === d.v ? d.c : 'var(--text-secondary)',
@@ -243,15 +247,15 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
               </div>
             </div>
             <div className="form-group" style={{ width: 120 }}>
-              <label className="form-label">Temps (sec)</label>
-              <input className="form-input" type="number" value={timeLimit} onChange={e => setTimeLimit(parseInt(e.target.value) || 30)} min={5} max={300} />
+              <label className="form-label" htmlFor="question-timeLimit">Temps (sec)</label>
+              <input id="question-timeLimit" className="form-input" type="number" value={timeLimit} onChange={e => setTimeLimit(parseInt(e.target.value) || 30)} min={5} max={300} />
             </div>
           </div>
 
           {/* Explanation */}
           <div className="form-group">
-            <label className="form-label">Explication (optionnel)</label>
-            <textarea className="form-textarea" value={explanation} onChange={e => setExplanation(e.target.value)} placeholder="Pourquoi cette réponse est correcte..." rows={2} />
+            <label className="form-label" htmlFor="question-explanation">Explication (optionnel)</label>
+            <textarea id="question-explanation" className="form-textarea" value={explanation} onChange={e => setExplanation(e.target.value)} placeholder="Pourquoi cette réponse est correcte..." rows={2} />
           </div>
 
           {/* Image illustrative */}
@@ -267,7 +271,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
               )}
               <div style={{ display: 'flex', gap: 6, flex: 1, flexWrap: 'wrap' }}>
                 <button type="button" className="btn btn-secondary" onClick={() => fileRef.current?.click()}>
-                  {imageFile || imageUrl ? '🔄 Changer' : '📎 Choisir une image'}
+                  <ImagePlus size={16} /> {imageFile || imageUrl ? "Changer l’image" : "Choisir une image"}
                 </button>
                 {(imageUrl || imageFile) && (
                   <button
@@ -275,7 +279,7 @@ export const QuestionFormDialog: React.FC<Props> = ({ question, onClose, onSaved
                     style={{ color: '#ef4444', fontSize: 12 }}
                     onClick={() => { setImageUrl(''); setImageFile(null); setImagePreview(''); }}
                   >
-                    ✕ Retirer
+                    <X size={15} /> Retirer
                   </button>
                 )}
               </div>

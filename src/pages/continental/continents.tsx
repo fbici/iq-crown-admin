@@ -1,3 +1,4 @@
+import { Globe2 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { logger } from '../../utils/logger';
 import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from 'firebase/firestore';
@@ -69,8 +70,7 @@ export const ContinentsPage: React.FC = () => {
     <div style={{ animation: 'fadeIn 0.3s ease' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontSize: 28 }}>🌍</span> Continents
+          <h2 className="page-title studio-subpage-title"><Globe2 className="template-section-icon" size={24} aria-hidden="true" /> Continents
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 4 }}>Gérez les continents du Mode Continental</p>
         </div>
@@ -82,8 +82,8 @@ export const ContinentsPage: React.FC = () => {
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: 16 }}>
           {docs.sort((a, b) => a.order - b.order).map((c, i) => (
-            <div key={c.id} style={{ ...glass.card, ...glass.slideIn(i * 0.05), opacity: c.enabled ? 1 : 0.6 }}>
-              <div style={glass.glow(`#${c.color?.toString(16).padStart(6, '0') || '8b5cf6'}`)} />
+            <div key={c.id} className="studio-subpage-panel" style={{ ...glass.card, ...glass.slideIn(i * 0.05), opacity: c.enabled ? 1 : 0.6 }}>
+              <div className="studio-subpage-glow" style={glass.glow(`#${c.color?.toString(16).padStart(6, '0') || '8b5cf6'}`)} />
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
                 <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                   <span style={{ fontSize: 36 }}>{c.emoji}</span>

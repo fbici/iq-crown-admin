@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 // Deliberately count distinct authored facts, not question permutations.
-export const TARGET_PER_CATEGORY = 10;
+export const TARGET_PER_CATEGORY = 30;
 export const CATEGORY_NAMES = Object.freeze({
   histoire: 'Histoire', culture: 'Culture', gastronomie: 'Gastronomie', sport: 'Sport',
   personnalites: 'Personnalités', musique: 'Musique', nature: 'Nature', geographie: 'Géographie',

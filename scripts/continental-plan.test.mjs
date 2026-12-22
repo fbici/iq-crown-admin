@@ -17,7 +17,7 @@ test('référentiel, SVG et écarts issus de la configuration', () => {
 });
 test('identifiants stables, catégories et absence de réimport', () => {
   const { entries, editorial } = plan(known, snapshot);
-  assert.equal(editorial.expectedQuestions, 5040);
+  assert.equal(editorial.expectedQuestions, 15120);
   assert.equal(editorial.incomplete.length, 504);
   assert.equal(editorial.readyToPublish, false);
   const ids = entries.flatMap(entry => entry.questions.map(q => q.id));
@@ -41,4 +41,16 @@ test('les alias présents ne déclenchent pas la création d’un doublon', () =
   assert(!report.entries.find(entry => entry.country.countryCode === 'TL'));
   assert.deepEqual(plan([{ id: 'unknown_row' }], []).unresolved, ['unknown_row']);
   assert.deepEqual(plan([{ id: 'east_timor', countryCode: 'FR' }], []).conflicts, ['east_timor']);
+});
+
+test('audit Firestore : un compteur déclaré ou des doublons ne font pas 30 questions jouables', async () => {
+  const { auditBank } = await import('./continental-bank-audit.mjs');
+  const question = { countryId: 'benin', category: 'benin_culture', text: 'Quel site ?', options: ['A', 'B', 'C', 'D'], correctIndex: 2 };
+  const result = auditBank([{ id: 'benin', categoryIds: ['benin_culture', 'benin_histoire'] }], [question,
+    { ...question, text: 'QUEL SITE !' }, { ...question, text: 'Autre ?', correctIndex: 4 },
+    ...Array.from({ length: 30 }, (_, i) => ({ ...question, category: 'benin_sport', text: `Question ${i} ?` })),
+  ]);
+  assert.equal(result.categoriesBelowTarget, 2);
+  assert.equal(result.categoriesAtTarget, 1);
+  assert.deepEqual(result.categories[0], { countryId: 'benin', category: 'benin_culture', declared: true, documents: 3, invalid: 1, duplicateTexts: 1, distinctValid: 1 });
 });

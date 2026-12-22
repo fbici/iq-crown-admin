@@ -19,3 +19,11 @@ node scripts/publish-continental.mjs bank-audit continental-audit-banque.json
 ```
 
 Cette commande en lecture seule nécessite des ADC autorisées. Elle compte les documents réels de `questions` par pays et catégorie, y compris les catégories déclarées mais vides. Elle distingue le nombre de documents du nombre de questions structurellement valides aux textes distincts après normalisation. Elle ne détecte pas toutes les reformulations ni les erreurs factuelles. Le rapport ne contient pas les textes et n’utilise aucun compteur d’interface. Côté Flutter, le commit inspecté mélange les réponses de la catégorie et prend **15** questions, pas 12 ; l’objectif produit pour la prochaine passe mobile est **12 questions tirées sans remise parmi au moins 30**.
+
+## Préparer le rapprochement sans accès Firebase
+
+```sh
+node scripts/continental-reconcile.mjs continental-audit-banque.json continental-audit-rapprochement.json
+```
+
+Utiliser le rapport complet. `matches` propose les variantes orthographiques et les alias de pays explicitement connus, seulement entre une catégorie déclarée vide et une catégorie non déclarée avec des questions valides. `review` isole les cas non résolus, sans fusionner des thèmes seulement proches. `editorial` donne les besoins des catégories déclarées et déjà alimentées, hors rapprochements. Aucun changement n’est appliqué : confirmer les identifiants attendus par le mobile et la progression avant toute migration. Le rapport d’audit reçu indique un déficit brut de 21 251 avant rapprochement.

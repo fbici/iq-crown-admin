@@ -1,0 +1,14 @@
+{
+  "status": "draft",
+  "countryId": "benin",
+  "category": "benin_histoire",
+  "existingDistinctValidAtAudit": 12,
+  "target": 30,
+  "questions": [
+    {"id":"continental_complement_benin_histoire_01","text":"En quel mois de 1990 s’est tenue la Conférence nationale du Bénin ?","options":["Janvier","Février","Juin","Décembre"],"correctIndex":1,"difficulty":2,"explanation":"La Conférence nationale s’est tenue du 19 au 28 février 1990 à Cotonou."},
+    {"id":"continental_complement_benin_histoire_02","text":"Quelle fonction Nicéphore Soglo a-t-il occupée pendant la transition de 1990, avant de devenir président ?","options":["Président de la Cour constitutionnelle","Président de l’Assemblée nationale","Premier ministre","Maire de Porto-Novo"],"correctIndex":2,"difficulty":2,"explanation":"Il a occupé la fonction de Premier ministre du gouvernement de transition après la Conférence nationale."},
+    {"id":"continental_complement_benin_histoire_03","text":"En quelle année la Constitution béninoise issue de la transition a-t-elle été promulguée ?","options":["1990","1985","1996","2001"],"correctIndex":0,"difficulty":2,"explanation":"La Constitution a été promulguée le 11 décembre 1990. La question porte sur le texte d’origine, pas sur ses révisions."},
+    {"id":"continental_complement_benin_histoire_04","text":"Quel souverain a précédé Béhanzin sur le trône du Dahomey ?","options":["Agadja","Guézo","Tégbessou","Glélé"],"correctIndex":3,"difficulty":3,"explanation":"Glélé a régné jusqu’en 1889 ; son fils Béhanzin lui a succédé."},
+    {"id":"continental_complement_benin_histoire_05","text":"En quelle année les palais royaux d’Abomey ont-ils été inscrits au patrimoine mondial de l’UNESCO ?","options":["1979","1985","1996","2006"],"correctIndex":1,"difficulty":3,"explanation":"L’inscription du bien date de 1985.","reference":"https://whc.unesco.org/en/list/323/"}
+  ]
+}

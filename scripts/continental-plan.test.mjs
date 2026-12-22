@@ -13,18 +13,22 @@ test('référentiel, SVG et écarts issus de la configuration', () => {
   assert.equal(report.covered, 132);
   assert.equal(report.entries.length, 63);
   assert.deepEqual(report.outsideReference, ['AQ', 'TW']);
-  assert.equal(report.entries.flatMap(entry => entry.questions).length, 120);
+  assert.equal(report.entries.flatMap(entry => entry.questions).length, 504);
 });
 test('identifiants stables, catégories et absence de réimport', () => {
-  const { entries } = plan(known, snapshot);
+  const { entries, editorial } = plan(known, snapshot);
+  assert.equal(editorial.expectedQuestions, 5040);
+  assert.equal(editorial.incomplete.length, 504);
+  assert.equal(editorial.readyToPublish, false);
   const ids = entries.flatMap(entry => entry.questions.map(q => q.id));
   assert.equal(new Set(ids).size, ids.length);
-  for (const { country, category, questions } of entries) {
-    assert.deepEqual(country.categoryIds, [category.id]);
-    assert.equal(category.questionCount, questions.length);
+  for (const { country, categories, questions } of entries) {
+    assert.equal(categories.length, 8);
+    assert.equal(questions.length, 8);
+    assert.deepEqual(country.categoryIds, categories.map(({ id }) => id));
     for (const q of questions) {
       assert.equal(q.countryId, country.id);
-      assert.equal(q.category, category.id);
+      assert(categories.some(category => category.id === q.category && category.questionCount === 1));
       assert.equal(new Set(q.options).size, 4);
       assert(q.options[q.correctIndex]);
     }

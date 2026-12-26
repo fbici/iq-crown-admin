@@ -59,17 +59,16 @@
     },
     {
       "id": "continental_complement_benin_histoire_05",
-      "text": "En quelle année les palais royaux d’Abomey ont-ils été inscrits au patrimoine mondial de l’UNESCO ?",
+      "text": "Quel texte introduit la devise « Fraternité, Justice, Travail » parmi les attributs de la République du Bénin ?",
       "options": [
-        "1979",
-        "1985",
-        "1996",
-        "2006"
+        "La Constitution béninoise de 1990",
+        "Le traité de Lagos",
+        "L’Acte constitutif de l’Union africaine",
+        "La Charte des Nations unies"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "difficulty": 3,
-      "explanation": "L’inscription du bien date de 1985.",
-      "reference": "https://whc.unesco.org/en/list/323/"
+      "explanation": "L’article 1 de la Constitution du 11 décembre 1990 énonce la devise de la République."
     },
     {
       "id": "continental_complement_benin_histoire_06",

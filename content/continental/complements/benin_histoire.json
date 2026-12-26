@@ -135,6 +135,110 @@
       "correctIndex": 2,
       "difficulty": 3,
       "explanation": "Béhanzin est mort en 1906 à Blida, en Algérie, après son exil."
+    },
+    {
+      "id": "continental_complement_benin_histoire_11",
+      "text": "Dans quelle ville se trouve le musée historique aménagé dans les anciens palais des rois du Dahomey ?",
+      "options": [
+        "Grand-Popo",
+        "Kandi",
+        "Djougou",
+        "Abomey"
+      ],
+      "correctIndex": 3,
+      "difficulty": 2,
+      "explanation": "Le musée historique se trouve au sein des palais royaux d’Abomey."
+    },
+    {
+      "id": "continental_complement_benin_histoire_12",
+      "text": "Quel ancien président du Dahomey était médecin et a dirigé le pays de 1968 à 1969 ?",
+      "options": [
+        "Émile Derlin Zinsou",
+        "Hubert Maga",
+        "Justin Ahomadégbé",
+        "Christophe Soglo"
+      ],
+      "correctIndex": 0,
+      "difficulty": 2,
+      "explanation": "Émile Derlin Zinsou, médecin, a exercé la présidence entre 1968 et 1969."
+    },
+    {
+      "id": "continental_complement_benin_histoire_13",
+      "text": "Combien de membres siégeaient au Conseil présidentiel instauré en 1970 au Dahomey ?",
+      "options": [
+        "Deux",
+        "Trois",
+        "Cinq",
+        "Sept"
+      ],
+      "correctIndex": 1,
+      "difficulty": 2,
+      "explanation": "Le Conseil réunissait Hubert Maga, Sourou-Migan Apithy et Justin Ahomadégbé-Tomêtin."
+    },
+    {
+      "id": "continental_complement_benin_histoire_14",
+      "text": "Quel site d’Ouidah porte le nom de « Porte du non-retour » ?",
+      "options": [
+        "Un ancien siège de l’Assemblée nationale",
+        "Une garnison de l’armée de 1972",
+        "Un mémorial de la traite atlantique",
+        "Un ancien poste de péage colonial"
+      ],
+      "correctIndex": 2,
+      "difficulty": 2,
+      "explanation": "La Porte du non-retour commémore les personnes déportées lors de la traite atlantique."
+    },
+    {
+      "id": "continental_complement_benin_histoire_15",
+      "text": "Quel roi du Dahomey a succédé à Béhanzin dans le contexte de la conquête coloniale française ?",
+      "options": [
+        "Guézo",
+        "Tégbessou",
+        "Agadja",
+        "Agoli-Agbo"
+      ],
+      "correctIndex": 3,
+      "difficulty": 2,
+      "explanation": "Agoli-Agbo a succédé à Béhanzin en 1894."
+    },
+    {
+      "id": "continental_complement_benin_histoire_16",
+      "text": "Quelle institution béninoise a pour mission de contrôler la conformité des lois à la Constitution ?",
+      "options": [
+        "La Cour constitutionnelle",
+        "La Haute Autorité de l’audiovisuel et de la communication",
+        "Le Conseil économique et social",
+        "La Commission électorale nationale autonome"
+      ],
+      "correctIndex": 0,
+      "difficulty": 2,
+      "explanation": "La Constitution béninoise confie le contrôle de constitutionnalité à la Cour constitutionnelle."
+    },
+    {
+      "id": "continental_complement_benin_histoire_17",
+      "text": "Quelle ville est parfois appelée « la cité des Kobourou » dans l’histoire et la culture du nord du Bénin ?",
+      "options": [
+        "Cotonou",
+        "Parakou",
+        "Ouidah",
+        "Comè"
+      ],
+      "correctIndex": 1,
+      "difficulty": 2,
+      "explanation": "Parakou est connue sous le surnom de cité des Kobourou."
+    },
+    {
+      "id": "continental_complement_benin_histoire_18",
+      "text": "Quel fort d’Ouidah est aujourd’hui associé au musée d’histoire local et à la présence portugaise ?",
+      "options": [
+        "Le fort de Cape Coast",
+        "Le fort d’Elmina",
+        "Le fort São João Baptista de Ajudá",
+        "Le fort de James Island"
+      ],
+      "correctIndex": 2,
+      "difficulty": 2,
+      "explanation": "Le fort portugais de São João Baptista de Ajudá abrite le musée d’histoire d’Ouidah."
     }
   ]
 }

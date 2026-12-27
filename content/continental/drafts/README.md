@@ -5,3 +5,5 @@
 `iceland_histoire.tsv` contient 29 questions de travail, en plus du brouillon de la fiche initiale sur la proclamation de la République en 1944. Les 30 énoncés doivent être relus et sourcés avant intégration. En particulier, contrôler les questions portant sur un même événement (par exemple le sommet de 1986) pour éviter de surreprésenter un sujet dans le tirage.
 
 `iceland_culture.tsv` contient 13 questions de travail, en plus du brouillon initial sur Hallgrímskirkja. La question sur le nom et l’architecte de cette église porte sur un fait distinct, mais peut être écartée si la relecture privilégie une seule question par monument. Avant validation, la catégorie totalise 14 brouillons sur 30.
+
+`asia_01.psv` ajoute 80 brouillons pour 10 pays, une question par thème et par pays. Ces brouillons sont séparés des fiches initiales et ne sont pas lus par le script de publication.

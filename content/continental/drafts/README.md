@@ -9,3 +9,5 @@
 `asia_01.psv` ajoute 80 brouillons pour 10 pays, une question par thème et par pays. Ces brouillons sont séparés des fiches initiales et ne sont pas lus par le script de publication.
 
 `verified_01.psv` contient des questions rédigées d’après des pages consultées en ligne, avec source par ligne. `source-check-asia-01.psv` consigne les premières vérifications du lot précédent et indique les confirmations partielles. Aucune déclaration de validation collective ni publication.
+
+`iceland_nature_sourced.psv` ajoute six questions documentées par des publications de l’UNESCO. Comparer les thèmes voisins de Géographie avant intégration.

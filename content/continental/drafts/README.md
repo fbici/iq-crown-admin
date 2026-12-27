@@ -1,3 +1,5 @@
 # Questions rédigées pour les nouveaux pays — brouillons
 
 `iceland_geographie.tsv` contient 29 énoncés distincts à relire et sourcer avant intégration. Ce fichier n’est pas une entrée du script de publication. Les questions sont complémentaires : une première question de géographie islandaise figure déjà dans `../fiches.tsv`. Le seuil de 30 est atteint sur le papier, sous réserve de la validation documentaire, de la relecture des thèmes proches et de l’approbation des 30 brouillons. Aucune catégorie de ce dossier n’est réputée publiée ou prête à importer.
+
+`iceland_histoire.tsv` contient 29 questions de travail, en plus du brouillon de la fiche initiale sur la proclamation de la République en 1944. Les 30 énoncés doivent être relus et sourcés avant intégration. En particulier, contrôler les questions portant sur un même événement (par exemple le sommet de 1986) pour éviter de surreprésenter un sujet dans le tirage.

@@ -7,3 +7,5 @@
 `iceland_culture.tsv` contient 13 questions de travail, en plus du brouillon initial sur Hallgrímskirkja. La question sur le nom et l’architecte de cette église porte sur un fait distinct, mais peut être écartée si la relecture privilégie une seule question par monument. Avant validation, la catégorie totalise 14 brouillons sur 30.
 
 `asia_01.psv` ajoute 80 brouillons pour 10 pays, une question par thème et par pays. Ces brouillons sont séparés des fiches initiales et ne sont pas lus par le script de publication.
+
+`verified_01.psv` contient des questions rédigées d’après des pages consultées en ligne, avec source par ligne. `source-check-asia-01.psv` consigne les premières vérifications du lot précédent et indique les confirmations partielles. Aucune déclaration de validation collective ni publication.

@@ -10,4 +10,4 @@
 
 `verified_01.psv` contient des questions rédigées d’après des pages consultées en ligne, avec source par ligne. `source-check-asia-01.psv` consigne les premières vérifications du lot précédent et indique les confirmations partielles. Aucune déclaration de validation collective ni publication.
 
-`iceland_nature_sourced.psv` ajoute six questions documentées par des publications de l’UNESCO. Comparer les thèmes voisins de Géographie avant intégration.
+`iceland_nature_sourced.psv` contient douze questions documentées, dont six par des publications de l’UNESCO. Comparer les thèmes voisins de Géographie avant intégration.

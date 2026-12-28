@@ -1,0 +1,187 @@
+{
+  "countryId": "congo_kinshasa",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année s'est achevée la conférence de Berlin qui a reconnu les droits de Léopold II sur le bassin du Congo ?",
+      "options": ["1885", "1875", "1908", "1960"],
+      "correctIndex": 0,
+      "explanation": "La conférence de Berlin (1884-1885) a reconnu les revendications de Léopold II sur le bassin du Congo ; elle s'est achevée en 1885.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13283212"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Dans quelle zone d'Afrique centrale le royaume Luba s'est-il développé ?",
+      "options": ["le Kivu", "la dépression d'Upemba", "l'Équateur", "le Bas-Congo"],
+      "correctIndex": 1,
+      "explanation": "Le royaume Luba s'est développé dans la dépression d'Upemba, région marécageuse du sud de l'actuelle République démocratique du Congo.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://thinkafrica.net/tools-of-african-history-the-lukasa-memory-board-of-the-luba-kingdom/"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Qui a été le premier président de la république du Congo à l'indépendance en 1960 ?",
+      "options": ["Patrice Lumumba", "Moïse Tshombe", "Joseph Kasa-Vubu", "Albert Kalonji"],
+      "correctIndex": 2,
+      "explanation": "Joseph Kasa-Vubu a été élu premier président de la république du Congo en 1960, tandis que Patrice Lumumba devenait Premier ministre.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.encyclopedia.com/people/history/african-history-biographies/joseph-kasavubu"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année la première guerre du Congo a-t-elle commencé ?",
+      "options": ["1994", "1998", "2003", "1996"],
+      "correctIndex": 3,
+      "explanation": "La première guerre du Congo a débuté en novembre 1996 et s'est achevée par la chute de Mobutu en mai 1997.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.accord.org.za/publications/policy-practice-briefs/peace-process-drc/"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Vers quelle année le royaume Kuba a-t-il été fondé selon les sources historiques ?",
+      "options": ["1625", "1500", "1585", "1750"],
+      "correctIndex": 0,
+      "explanation": "Le royaume Kuba a été fondé vers 1625, dans la région des fleuves Sankuru, Lulua et Kasaï, au cœur de l'actuelle RDC.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ebsco.com/research-starters/history/formation-kuba-kingdom/"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année le royaume Luba a-t-il été établi selon les chronologies historiques ?",
+      "options": ["1450", "1525", "1585", "1650"],
+      "correctIndex": 1,
+      "explanation": "Le royaume Luba a été établi en 1585 par le roi Kongolo, dans la région d'Upemba, au sud de l'actuelle RDC.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://sahistory.org.za/article/africa-timeline"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année la Belgique a-t-elle annexé l'État indépendant du Congo ?",
+      "options": ["1895", "1914", "1908", "1925"],
+      "correctIndex": 2,
+      "explanation": "En 1908, l'État indépendant du Congo de Léopold II a été annexé par l'État belge et est devenu le Congo belge.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13283212"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année Patrice Lumumba est-il né ?",
+      "options": ["1919", "1930", "1936", "1925"],
+      "correctIndex": 3,
+      "explanation": "Patrice Lumumba est né le 2 juillet 1925 à Onalua, dans la province du Kasaï, au Congo belge.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://en.wikipedia.org/wiki/Patrice_Lumumba"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Quelle date marque l'assassinat de Patrice Lumumba ?",
+      "options": ["17 janvier 1961", "30 juin 1960", "5 septembre 1960", "24 novembre 1965"],
+      "correctIndex": 0,
+      "explanation": "Patrice Lumumba a été exécuté le 17 janvier 1961 près d'Élisabethville, au Katanga, par les autorités sécessionnistes.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://en.wikipedia.org/wiki/Patrice_Lumumba"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Qui a proclamé la sécession du Katanga le 11 juillet 1960 ?",
+      "options": ["Albert Kalonji", "Moïse Tshombe", "Pierre Mulele", "Antoine Gizenga"],
+      "correctIndex": 1,
+      "explanation": "Le 11 juillet 1960, Moïse Tshombe, président du CONAKAT, a déclaré la sécession de la province minière du Katanga, soutenue par la Belgique.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://independance.africamuseum.be/en/exhibition/independance/independance-crise-congolaise.html"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année Léopoldville a-t-elle été renommée Kinshasa ?",
+      "options": ["1960", "1971", "1966", "1997"],
+      "correctIndex": 2,
+      "explanation": "Dans le cadre de la politique d'authenticité, les noms coloniaux des villes ont été abandonnés à partir de 1966 : Léopoldville est devenue Kinshasa.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://courses.lumenlearning.com/suny-worldhistory/chapter/33-2-3-mobutu-and-zaire/"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année la seconde guerre du Congo s'est-elle achevée ?",
+      "options": ["1998", "1999", "2001", "2003"],
+      "correctIndex": 3,
+      "explanation": "La seconde guerre du Congo a duré de 1998 à 2003, date de la mise en place du gouvernement de transition.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13283212"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Qui est crédité de la fondation du royaume Kuba vers 1625 ?",
+      "options": ["Shyaam a-Mbul a-Ngoong", "Kongolo Mwamba", "Kalala Ilunga", "Ne Kongo wene"],
+      "correctIndex": 0,
+      "explanation": "Shyaam a-Mbul a-Ngoong, dit « le Grand », est traditionnellement crédité de la fondation et de l'unification du royaume Kuba vers 1625.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ebsco.com/research-starters/history/formation-kuba-kingdom/"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Quel secrétaire général de l'ONU est mort dans un crash d'avion au cours d'une mission de médiation dans le Congo en 1961 ?",
+      "options": ["Trygve Lie", "Dag Hammarskjöld", "Kurt Waldheim", "U Thant"],
+      "correctIndex": 1,
+      "explanation": "Dag Hammarskjöld a péri le 18 septembre 1961 dans le crash de son avion près de Ndola, alors qu'il se rendait en Katanga pour des négociations de paix.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.un.org/en/in-memoriam/hammarskjold50"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année Mobutu a-t-il adopté le nom Mobutu Sese Seko ?",
+      "options": ["1966", "1971", "1972", "1977"],
+      "correctIndex": 2,
+      "explanation": "En 1972, dans le cadre de l'authenticité, Joseph-Désiré Mobutu a abandonné ses prénoms européens pour Mobutu Sese Seko Nkuku Ngbendu Wa Za Banga.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://courses.lumenlearning.com/suny-worldhistory/chapter/33-2-3-mobutu-and-zaire/"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "Quelle opération de l'ONU, première à grande échelle avec près de 20 000 soldats, a été déployée au Congo en 1960 ?",
+      "options": ["MONUSCO", "UNTSO", "UNEF I", "ONUC"],
+      "correctIndex": 3,
+      "explanation": "L'Opération des Nations Unies au Congo (ONUC), lancée en 1960, fut la première mission de maintien de la paix de l'ONU à grande échelle.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://peacekeeping.un.org/en/our-history"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année le président Laurent-Désiré Kabila a-t-il été assassiné ?",
+      "options": ["2001", "1997", "1999", "2003"],
+      "correctIndex": 0,
+      "explanation": "Laurent-Désiré Kabila a été assassiné en 2001 ; son fils Joseph Kabila lui a alors succédé à la tête de l'État.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13283212"
+    },
+    {
+      "category": "congo_kinshasa_histoire",
+      "text": "En quelle année Félix Tshisekedi est-il devenu président de la RDC ?",
+      "options": ["2016", "2019", "2018", "2023"],
+      "correctIndex": 1,
+      "explanation": "Félix Tshisekedi est devenu président en janvier 2019, après l'élection présidentielle de décembre 2018 remportée face à l'opposition.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13283212"
+    }
+  ]
+}

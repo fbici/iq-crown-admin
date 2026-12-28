@@ -1,0 +1,124 @@
+{
+  "countryId": "georgia",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "georgia",
+    "name": "Géorgie",
+    "countryCode": "GE",
+    "continentId": "asia",
+    "capital": "Tbilissi",
+    "enabled": true,
+    "flagEmoji": "🇬🇪",
+    "color": 4278238420,
+    "categoryIds": [
+      "georgia_histoire",
+      "georgia_culture",
+      "georgia_gastronomie",
+      "georgia_sport",
+      "georgia_personnalites",
+      "georgia_musique",
+      "georgia_nature",
+      "georgia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "georgia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Géorgie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_culture",
+      "name": "Culture",
+      "description": "Culture · Géorgie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Géorgie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_sport",
+      "name": "Sport",
+      "description": "Sport · Géorgie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Géorgie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_musique",
+      "name": "Musique",
+      "description": "Musique · Géorgie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_nature",
+      "name": "Nature",
+      "description": "Nature · Géorgie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    },
+    {
+      "id": "georgia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Géorgie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "georgia"
+      ]
+    }
+  ],
+  "questions": []
+}

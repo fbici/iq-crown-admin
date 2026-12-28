@@ -1,0 +1,124 @@
+{
+  "countryId": "barbados",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "barbados",
+    "name": "Barbade",
+    "countryCode": "BB",
+    "continentId": "north_america",
+    "capital": "Bridgetown",
+    "enabled": true,
+    "flagEmoji": "🇧🇧",
+    "color": 4280191205,
+    "categoryIds": [
+      "barbados_histoire",
+      "barbados_culture",
+      "barbados_gastronomie",
+      "barbados_sport",
+      "barbados_personnalites",
+      "barbados_musique",
+      "barbados_nature",
+      "barbados_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "barbados_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Barbade",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_culture",
+      "name": "Culture",
+      "description": "Culture · Barbade",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Barbade",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_sport",
+      "name": "Sport",
+      "description": "Sport · Barbade",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Barbade",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_musique",
+      "name": "Musique",
+      "description": "Musique · Barbade",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_nature",
+      "name": "Nature",
+      "description": "Nature · Barbade",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    },
+    {
+      "id": "barbados_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Barbade",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "barbados"
+      ]
+    }
+  ],
+  "questions": []
+}

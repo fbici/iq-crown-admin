@@ -1,0 +1,124 @@
+{
+  "countryId": "kuwait",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "kuwait",
+    "name": "Koweït",
+    "countryCode": "KW",
+    "continentId": "asia",
+    "capital": "Koweït",
+    "enabled": true,
+    "flagEmoji": "🇰🇼",
+    "color": 4288423856,
+    "categoryIds": [
+      "kuwait_histoire",
+      "kuwait_culture",
+      "kuwait_gastronomie",
+      "kuwait_sport",
+      "kuwait_personnalites",
+      "kuwait_musique",
+      "kuwait_nature",
+      "kuwait_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "kuwait_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Koweït",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_culture",
+      "name": "Culture",
+      "description": "Culture · Koweït",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Koweït",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_sport",
+      "name": "Sport",
+      "description": "Sport · Koweït",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Koweït",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_musique",
+      "name": "Musique",
+      "description": "Musique · Koweït",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_nature",
+      "name": "Nature",
+      "description": "Nature · Koweït",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    },
+    {
+      "id": "kuwait_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Koweït",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "kuwait"
+      ]
+    }
+  ],
+  "questions": []
+}

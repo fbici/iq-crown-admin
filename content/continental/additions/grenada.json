@@ -1,0 +1,124 @@
+{
+  "countryId": "grenada",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "grenada",
+    "name": "Grenade",
+    "countryCode": "GD",
+    "continentId": "north_america",
+    "capital": "Saint-Georges",
+    "enabled": true,
+    "flagEmoji": "🇬🇩",
+    "color": 4280191205,
+    "categoryIds": [
+      "grenada_histoire",
+      "grenada_culture",
+      "grenada_gastronomie",
+      "grenada_sport",
+      "grenada_personnalites",
+      "grenada_musique",
+      "grenada_nature",
+      "grenada_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "grenada_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Grenade",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_culture",
+      "name": "Culture",
+      "description": "Culture · Grenade",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Grenade",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_sport",
+      "name": "Sport",
+      "description": "Sport · Grenade",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Grenade",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_musique",
+      "name": "Musique",
+      "description": "Musique · Grenade",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_nature",
+      "name": "Nature",
+      "description": "Nature · Grenade",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    },
+    {
+      "id": "grenada_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Grenade",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "grenada"
+      ]
+    }
+  ],
+  "questions": []
+}

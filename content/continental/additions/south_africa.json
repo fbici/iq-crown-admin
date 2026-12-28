@@ -1,0 +1,207 @@
+{
+  "countryId": "south_africa",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province du Gauteng ?",
+      "options": ["Johannesburg", "Pretoria", "Soweto", "Centurion"],
+      "correctIndex": 0,
+      "explanation": "Johannesburg est la capitale de la province du Gauteng, tandis que Pretoria, également située dans cette province, est la capitale administrative du pays.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province du Limpopo ?",
+      "options": ["Musina", "Polokwane", "Thohoyandou", "Tzaneen"],
+      "correctIndex": 1,
+      "explanation": "Polokwane est la capitale de la province du Limpopo, la province la plus au nord de l'Afrique du Sud.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province du Mpumalanga ?",
+      "options": ["Emalahleni", "Secunda", "Mbombela", "White River"],
+      "correctIndex": 2,
+      "explanation": "Mbombela, ancienne Nelspruit, est la capitale du Mpumalanga et le centre administratif du Lowveld.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province du KwaZulu-Natal ?",
+      "options": ["Durban", "Richards Bay", "Newcastle", "Pietermaritzburg"],
+      "correctIndex": 3,
+      "explanation": "Pietermaritzburg est la capitale du KwaZulu-Natal, alors que Durban en est la plus grande ville et l'un des ports les plus fréquentés d'Afrique.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province de l'Eastern Cape ?",
+      "options": ["Bhisho", "Gqeberha", "East London", "Mthatha"],
+      "correctIndex": 0,
+      "explanation": "Bhisho est la capitale de la province du Cap-Oriental, qui compte aussi parmi ses grandes villes Gqeberha et East London.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province du North West ?",
+      "options": ["Rustenburg", "Mahikeng", "Klerksdorp", "Brits"],
+      "correctIndex": 1,
+      "explanation": "Mahikeng est la capitale de la province du Nord-Ouest, à proximité de la frontière avec le Botswana.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la capitale de la province du Northern Cape ?",
+      "options": ["Upington", "Springbok", "Kimberley", "De Aar"],
+      "correctIndex": 2,
+      "explanation": "Kimberley, ville réputée pour ses diamants, est la capitale du Cap-du-Nord, la plus vaste province du pays.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la plus vaste province d'Afrique du Sud ?",
+      "options": ["L'État-Libre", "Le Cap-Oriental", "Le Limpopo", "Le Cap-du-Nord"],
+      "correctIndex": 3,
+      "explanation": "Le Cap-du-Nord est la plus vaste province : ses 372 889 km² représentent près d'un tiers de la superficie du pays.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle est la plus petite province d'Afrique du Sud ?",
+      "options": ["Le Gauteng", "Le Mpumalanga", "Le KwaZulu-Natal", "Le North West"],
+      "correctIndex": 0,
+      "explanation": "Le Gauteng est la plus petite province : ses 18 178 km² ne représentent qu'environ 1,5 % du territoire national.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle province concentre la plus forte population d'Afrique du Sud ?",
+      "options": ["Le KwaZulu-Natal", "Le Gauteng", "Le Cap-Occidental", "L'Eastern Cape"],
+      "correctIndex": 1,
+      "explanation": "Le Gauteng abrite environ 25,3 % de la population du pays, soit le plus gros contingent des neuf provinces.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle province a la plus faible part de population nationale ?",
+      "options": ["Le North West", "Le Limpopo", "Le Cap-du-Nord", "L'État-Libre"],
+      "correctIndex": 2,
+      "explanation": "Le Cap-du-Nord, malgré sa superficie immense, ne concentre que 2,2 % de la population sud-africaine.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Combient de pays l'Afrique du Sud borde-t-elle ?",
+      "options": ["Quatre", "Cinq", "Sept", "Six"],
+      "correctIndex": 3,
+      "explanation": "L'Afrique du Sud partage ses frontières avec six pays : la Namibie, le Botswana, le Zimbabwe, le Mozambique, l'Eswatini et le Lesotho.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/geography-and-climate"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quel cap marque l'extrémité la plus méridionale de l'Afrique ?",
+      "options": ["Le cap des Aiguilles", "Le cap de Bonne-Espérance", "Le cap Point", "Le cap Hangklip"],
+      "correctIndex": 0,
+      "explanation": "Le cap des Aiguilles (Cape Agulhas) est le point le plus au sud du continent africain ; le cap de Bonne-Espérance se trouve plus au nord-ouest.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.southafrica.net/gl/en/travel/article/agulhas-national-park-western-cape-visit-the-southern-tip-of-africa"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quel est le plus long fleuve d'Afrique du Sud ?",
+      "options": ["Le Limpopo", "L'Orange", "Le Vaal", "Le Tugela"],
+      "correctIndex": 1,
+      "explanation": "L'Orange s'étire sur environ 2 200 km : c'est le plus long fleuve d'Afrique du Sud.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.southafrica.net/na/en/travel/article/paddle-the-orange-river"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Dans quel océan le fleuve Orange se jette-t-il ?",
+      "options": ["L'océan Indien", "La mer Rouge", "L'océan Atlantique", "L'océan Austral"],
+      "correctIndex": 2,
+      "explanation": "L'Orange se jette dans l'océan Atlantique, à Alexander Bay, après avoir traversé le pays d'est en ouest.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.southafrica.net/na/en/travel/article/paddle-the-orange-river"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quel est le plus haut saut d'eau d'Afrique du Sud ?",
+      "options": ["Les chutes d'Augrabies", "Les chutes de Lisbon", "Les chutes de Howick", "Les chutes Tugela"],
+      "correctIndex": 3,
+      "explanation": "Les chutes Tugela tombent de 948 m en cinq cascades dans le Royal Natal National Park, au KwaZulu-Natal : c'est le plus haut saut d'eau d'Afrique.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.southafrica.net/gl/en/travel/article/tugela-river-kwazulu-natal"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quelle chaîne de montagnes borde le KwaZulu-Natal à l'ouest ?",
+      "options": ["Le Drakensberg", "Les monts Matroosberg", "Le Swartberg", "Les monts Magaliesberg"],
+      "correctIndex": 0,
+      "explanation": "Le Drakensberg borde le KwaZulu-Natal à l'ouest et son parc uKhahlamba-Drakensberg est classé au patrimoine mondial depuis 2000.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/south-africas-provinces"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Dans quelle province se trouve le canyon de Blyde, troisième plus grand canyon du monde ?",
+      "options": ["Le Limpopo", "Le Mpumalanga", "Le KwaZulu-Natal", "L'Eastern Cape"],
+      "correctIndex": 1,
+      "explanation": "Le canyon de Blyde, aussi appelé canyon du Motlatse, se trouve au Mpumalanga, sur le grand escarpement du Drakensberg.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.southafrica.net/za/en/travel/article/blyde-river-canyon-nature-reserve-what-a-wonderful-world"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Dans quelle région les pluies tombent-elles principalement en hiver ?",
+      "options": ["Au Gauteng", "Au Limpopo", "Dans la province du Cap-Occidental", "Au KwaZulu-Natal"],
+      "correctIndex": 2,
+      "explanation": "Seule la province du Cap-Occidental reçoit l'essentiel de ses précipitations en hiver ; le reste du pays est à régime de pluies estivales.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/geography-and-climate"
+    },
+    {
+      "category": "south_africa_geographie",
+      "text": "Quel courant marin froid longe la côte ouest de l'Afrique du Sud ?",
+      "options": ["Le courant du Mozambique", "Le courant d'Agulhas", "Le courant équatorial", "Le courant de Benguela"],
+      "correctIndex": 3,
+      "explanation": "Le courant de Benguela, froid, remonte le long de la côte ouest, tandis que le courant d'Agulhas réchauffe les côtes est et sud du pays.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gov.za/about-sa/geography-and-climate"
+    }
+  ]
+}

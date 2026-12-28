@@ -1,0 +1,124 @@
+{
+  "countryId": "lebanon",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "lebanon",
+    "name": "Liban",
+    "countryCode": "LB",
+    "continentId": "asia",
+    "capital": "Beyrouth",
+    "enabled": true,
+    "flagEmoji": "🇱🇧",
+    "color": 4294956800,
+    "categoryIds": [
+      "lebanon_histoire",
+      "lebanon_culture",
+      "lebanon_gastronomie",
+      "lebanon_sport",
+      "lebanon_personnalites",
+      "lebanon_musique",
+      "lebanon_nature",
+      "lebanon_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "lebanon_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Liban",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_culture",
+      "name": "Culture",
+      "description": "Culture · Liban",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Liban",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_sport",
+      "name": "Sport",
+      "description": "Sport · Liban",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Liban",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_musique",
+      "name": "Musique",
+      "description": "Musique · Liban",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_nature",
+      "name": "Nature",
+      "description": "Nature · Liban",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    },
+    {
+      "id": "lebanon_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Liban",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "lebanon"
+      ]
+    }
+  ],
+  "questions": []
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "iran",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "iran",
+    "name": "Iran",
+    "countryCode": "IR",
+    "continentId": "asia",
+    "capital": "Téhéran",
+    "enabled": true,
+    "flagEmoji": "🇮🇷",
+    "color": 4283215696,
+    "categoryIds": [
+      "iran_histoire",
+      "iran_culture",
+      "iran_gastronomie",
+      "iran_sport",
+      "iran_personnalites",
+      "iran_musique",
+      "iran_nature",
+      "iran_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "iran_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Iran",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_culture",
+      "name": "Culture",
+      "description": "Culture · Iran",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Iran",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_sport",
+      "name": "Sport",
+      "description": "Sport · Iran",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Iran",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_musique",
+      "name": "Musique",
+      "description": "Musique · Iran",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_nature",
+      "name": "Nature",
+      "description": "Nature · Iran",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    },
+    {
+      "id": "iran_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Iran",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "iran"
+      ]
+    }
+  ],
+  "questions": []
+}

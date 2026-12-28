@@ -1,0 +1,124 @@
+{
+  "countryId": "north_macedonia",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "north_macedonia",
+    "name": "Macédoine du Nord",
+    "countryCode": "MK",
+    "continentId": "europe",
+    "capital": "Skopje",
+    "enabled": true,
+    "flagEmoji": "🇲🇰",
+    "color": 4288423856,
+    "categoryIds": [
+      "north_macedonia_histoire",
+      "north_macedonia_culture",
+      "north_macedonia_gastronomie",
+      "north_macedonia_sport",
+      "north_macedonia_personnalites",
+      "north_macedonia_musique",
+      "north_macedonia_nature",
+      "north_macedonia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "north_macedonia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Macédoine du Nord",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_culture",
+      "name": "Culture",
+      "description": "Culture · Macédoine du Nord",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Macédoine du Nord",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_sport",
+      "name": "Sport",
+      "description": "Sport · Macédoine du Nord",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Macédoine du Nord",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_musique",
+      "name": "Musique",
+      "description": "Musique · Macédoine du Nord",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_nature",
+      "name": "Nature",
+      "description": "Nature · Macédoine du Nord",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    },
+    {
+      "id": "north_macedonia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Macédoine du Nord",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "north_macedonia"
+      ]
+    }
+  ],
+  "questions": []
+}

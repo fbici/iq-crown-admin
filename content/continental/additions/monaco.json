@@ -1,0 +1,124 @@
+{
+  "countryId": "monaco",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "monaco",
+    "name": "Monaco",
+    "countryCode": "MC",
+    "continentId": "europe",
+    "capital": null,
+    "enabled": true,
+    "flagEmoji": "🇲🇨",
+    "color": 4281236786,
+    "categoryIds": [
+      "monaco_histoire",
+      "monaco_culture",
+      "monaco_gastronomie",
+      "monaco_sport",
+      "monaco_personnalites",
+      "monaco_musique",
+      "monaco_nature",
+      "monaco_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "monaco_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Monaco",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_culture",
+      "name": "Culture",
+      "description": "Culture · Monaco",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Monaco",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_sport",
+      "name": "Sport",
+      "description": "Sport · Monaco",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Monaco",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_musique",
+      "name": "Musique",
+      "description": "Musique · Monaco",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_nature",
+      "name": "Nature",
+      "description": "Nature · Monaco",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    },
+    {
+      "id": "monaco_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Monaco",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "monaco"
+      ]
+    }
+  ],
+  "questions": []
+}

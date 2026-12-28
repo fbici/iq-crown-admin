@@ -1,0 +1,124 @@
+{
+  "countryId": "vatican_city",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "vatican_city",
+    "name": "État de la Cité du Vatican",
+    "countryCode": "VA",
+    "continentId": "europe",
+    "capital": null,
+    "enabled": true,
+    "flagEmoji": "🇻🇦",
+    "color": 4293212469,
+    "categoryIds": [
+      "vatican_city_histoire",
+      "vatican_city_culture",
+      "vatican_city_gastronomie",
+      "vatican_city_sport",
+      "vatican_city_personnalites",
+      "vatican_city_musique",
+      "vatican_city_nature",
+      "vatican_city_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "vatican_city_histoire",
+      "name": "Histoire",
+      "description": "Histoire · État de la Cité du Vatican",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_culture",
+      "name": "Culture",
+      "description": "Culture · État de la Cité du Vatican",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · État de la Cité du Vatican",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_sport",
+      "name": "Sport",
+      "description": "Sport · État de la Cité du Vatican",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · État de la Cité du Vatican",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_musique",
+      "name": "Musique",
+      "description": "Musique · État de la Cité du Vatican",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_nature",
+      "name": "Nature",
+      "description": "Nature · État de la Cité du Vatican",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    },
+    {
+      "id": "vatican_city_geographie",
+      "name": "Géographie",
+      "description": "Géographie · État de la Cité du Vatican",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "vatican_city"
+      ]
+    }
+  ],
+  "questions": []
+}

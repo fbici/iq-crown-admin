@@ -1,0 +1,124 @@
+{
+  "countryId": "iceland",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "iceland",
+    "name": "Islande",
+    "countryCode": "IS",
+    "continentId": "europe",
+    "capital": "Reykjavik",
+    "enabled": true,
+    "flagEmoji": "🇮🇸",
+    "color": 4293212469,
+    "categoryIds": [
+      "iceland_histoire",
+      "iceland_culture",
+      "iceland_gastronomie",
+      "iceland_sport",
+      "iceland_personnalites",
+      "iceland_musique",
+      "iceland_volcans",
+      "iceland_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "iceland_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Islande",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_culture",
+      "name": "Culture",
+      "description": "Culture · Islande",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Islande",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_sport",
+      "name": "Sport",
+      "description": "Sport · Islande",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Islande",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_musique",
+      "name": "Musique",
+      "description": "Musique · Islande",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_volcans",
+      "name": "Volcans",
+      "description": "Volcans · Islande",
+      "color": 4294938368,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    },
+    {
+      "id": "iceland_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Islande",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "iceland"
+      ]
+    }
+  ],
+  "questions": []
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "saudi_arabia",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "saudi_arabia",
+    "name": "Arabie saoudite",
+    "countryCode": "SA",
+    "continentId": "asia",
+    "capital": "Riyad",
+    "enabled": true,
+    "flagEmoji": "🇸🇦",
+    "color": 4288423856,
+    "categoryIds": [
+      "saudi_arabia_histoire",
+      "saudi_arabia_culture",
+      "saudi_arabia_gastronomie",
+      "saudi_arabia_sport",
+      "saudi_arabia_personnalites",
+      "saudi_arabia_musique",
+      "saudi_arabia_nature",
+      "saudi_arabia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "saudi_arabia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Arabie saoudite",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_culture",
+      "name": "Culture",
+      "description": "Culture · Arabie saoudite",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Arabie saoudite",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_sport",
+      "name": "Sport",
+      "description": "Sport · Arabie saoudite",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Arabie saoudite",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_musique",
+      "name": "Musique",
+      "description": "Musique · Arabie saoudite",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_nature",
+      "name": "Nature",
+      "description": "Nature · Arabie saoudite",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    },
+    {
+      "id": "saudi_arabia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Arabie saoudite",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "saudi_arabia"
+      ]
+    }
+  ],
+  "questions": []
+}

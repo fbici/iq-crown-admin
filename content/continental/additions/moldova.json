@@ -1,0 +1,124 @@
+{
+  "countryId": "moldova",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "moldova",
+    "name": "Moldavie",
+    "countryCode": "MD",
+    "continentId": "europe",
+    "capital": "Chișinău",
+    "enabled": true,
+    "flagEmoji": "🇲🇩",
+    "color": 4281236786,
+    "categoryIds": [
+      "moldova_histoire",
+      "moldova_culture",
+      "moldova_gastronomie",
+      "moldova_sport",
+      "moldova_personnalites",
+      "moldova_musique",
+      "moldova_nature",
+      "moldova_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "moldova_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Moldavie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_culture",
+      "name": "Culture",
+      "description": "Culture · Moldavie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Moldavie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_sport",
+      "name": "Sport",
+      "description": "Sport · Moldavie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Moldavie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_musique",
+      "name": "Musique",
+      "description": "Musique · Moldavie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_nature",
+      "name": "Nature",
+      "description": "Nature · Moldavie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    },
+    {
+      "id": "moldova_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Moldavie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "moldova"
+      ]
+    }
+  ],
+  "questions": []
+}

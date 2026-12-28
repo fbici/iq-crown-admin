@@ -1,0 +1,124 @@
+{
+  "countryId": "slovenia",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "slovenia",
+    "name": "Slovénie",
+    "countryCode": "SI",
+    "continentId": "europe",
+    "capital": "Ljubljana",
+    "enabled": true,
+    "flagEmoji": "🇸🇮",
+    "color": 4294938368,
+    "categoryIds": [
+      "slovenia_histoire",
+      "slovenia_culture",
+      "slovenia_gastronomie",
+      "slovenia_sport",
+      "slovenia_personnalites",
+      "slovenia_musique",
+      "slovenia_nature",
+      "slovenia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "slovenia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Slovénie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_culture",
+      "name": "Culture",
+      "description": "Culture · Slovénie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Slovénie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_sport",
+      "name": "Sport",
+      "description": "Sport · Slovénie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Slovénie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_musique",
+      "name": "Musique",
+      "description": "Musique · Slovénie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_nature",
+      "name": "Nature",
+      "description": "Nature · Slovénie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    },
+    {
+      "id": "slovenia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Slovénie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "slovenia"
+      ]
+    }
+  ],
+  "questions": []
+}

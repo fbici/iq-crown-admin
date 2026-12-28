@@ -1,0 +1,187 @@
+{
+  "countryId": "togo",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "togo_langues",
+      "text": "Combien de langues nationales « protégées » le Togo reconnaît-il ?",
+      "options": ["2", "5", "1", "4"],
+      "correctIndex": 0,
+      "explanation": "Le Togo reconnaît deux langues nationales protégées : l'éwé (21 %) et le kabyè (14,7 %), selon l'AXL.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.axl.cefan.ulaval.ca/afrique/togo.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Selon l'AXL, les langues kwa (au sud) et gur (au nord) représentent à elles seules plus de combien des langues parlées au Togo ?",
+      "options": ["50 %", "plus de 90 %", "65 %", "80 %"],
+      "correctIndex": 1,
+      "explanation": "Selon l'AXL, les langues kwa (au sud) et gur (au nord) représentent à elles seules plus de 90 % des langues parlées au Togo.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.axl.cefan.ulaval.ca/afrique/togo.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Avec quel alphabet l'éwé est-il écrit ?",
+      "options": ["l'alphabet arabe", "le syllabaire N'Ko", "l'alphabet latin", "l'alphabet éthiopien"],
+      "correctIndex": 2,
+      "explanation": "L'éwé s'écrit à l'aide de l'alphabet latin, enrichi de quelques signes issus de l'alphabet phonétique.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://fongbebenin.com/ewe/presentation/ewe-presentation.html"
+    },
+    {
+      "category": "togo_langues",
+      "text": "En éwé, quel signe est placé au-dessus des voyelles pour noter leur nasalisation à l'écrit ?",
+      "options": ["l'accent aigu", "la cédille", "le tréma", "le tilde"],
+      "correctIndex": 3,
+      "explanation": "Le tilde (˜) est utilisé pour noter la nasalisation des voyelles en éwé.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://fongbebenin.com/ewe/presentation/ewe-presentation.html"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Dans l'écriture courante de l'éwé, les tons sont-ils marqués ?",
+      "options": ["Non, ils n'apparaissent le plus souvent pas", "Oui, systématiquement par un accent aigu", "Oui, par un point sous chaque voyelle", "Non, l'éwé n'est pas une langue tonale"],
+      "correctIndex": 0,
+      "explanation": "Les tons de l'éwé, marqués par divers accents, n'apparaissent le plus souvent pas dans l'écriture courante, sauf pour lever une ambiguïté.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://fongbebenin.com/ewe/presentation/ewe-presentation.html"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Qui a publié la première grammaire descriptive du kabiyè et en quelle année ?",
+      "options": ["Le R.P. Adjola Raphaël en 1983", "Jacques Delord en 1976", "Kézié Lébikaza en 1999", "Diedrich Westermann en 1905"],
+      "correctIndex": 1,
+      "explanation": "La première grammaire descriptive du kabiyè a été publiée en 1976 par Jacques Delord, missionnaire-linguiste.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/kabiye.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Quel organisme du ministère de l'Éducation du Togo a créé l'orthographe standard du kabiyè dans les années 1980 ?",
+      "options": ["Le Bureau of Ghana Languages", "La Société des missions de Brême", "Le Comité de langue nationale kabiyè (devenu Académie kabiyè)", "L'Office du baccalauréat"],
+      "correctIndex": 2,
+      "explanation": "L'orthographe standard du kabiyè a été créée dans les années 1980 par le Comité de langue nationale kabiyè, devenu Académie kabiyè, organe du ministère de l'Éducation du Togo.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/kabiye.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "L'orthographe standard du kabiyè est fondée sur quelle variété dialectale ?",
+      "options": ["Le Kpaguda", "Le Lamaa Ɖɩsɩ", "Le Kijaŋ", "Le Piya"],
+      "correctIndex": 3,
+      "explanation": "L'orthographe standard du kabiyè, élaborée dans les années 1980, est fondée sur la variété dialectale du Piya.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/kabiye.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "L'orthographe alternative du kabiyè élaborée par le R.P. Adjola Raphaël est surtout utilisée dans quel milieu ?",
+      "options": ["Le milieu catholique", "L'armée togolaise", "Le commerce côtier", "L'administration allemande"],
+      "correctIndex": 0,
+      "explanation": "L'orthographe alternative du kabiyè, élaborée par le R.P. Adjola Raphaël, est largement utilisée dans le milieu catholique.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/kabiye.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Le kabiyè appartient à quelle branche des langues gur ?",
+      "options": ["La branche septentrionale", "La branche méridionale (Grusi)", "La branche occidentale", "La branche centrale"],
+      "correctIndex": 1,
+      "explanation": "Le kabiyè est membre de la branche méridionale (Southern Gur ou Grusi) des langues gur de la famille nigéro-congolaise.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/kabiye.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Parmi ces formes, laquelle est une variante de nom reconnue du kabiyè ?",
+      "options": ["Kaboulo", "Kabyara", "Cabrais", "Kondé"],
+      "correctIndex": 2,
+      "explanation": "Le kabiyè est aussi connu sous les graphies Kabiyé, Kabiyè, Kabye, Kabyé, Kabyè, Kabire, Cabrai ou Cabrais.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/kabiye.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Le fon est également parlé dans quelle région du Togo ?",
+      "options": ["La région des Savanes", "La région du Centre", "La région de Kara", "La région des Plateaux"],
+      "correctIndex": 3,
+      "explanation": "Le fon est parlé principalement au sud du Bénin et aussi dans la région des Plateaux, au sud du Togo.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/fon.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Combien de locuteurs fon dénombrait-on au Togo en 1991 ?",
+      "options": ["Environ 35 500", "Environ 355 000", "Environ 3 550", "Environ 1 350 000"],
+      "correctIndex": 0,
+      "explanation": "On dénombrait environ 35 500 locuteurs fon au Togo en 1991.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.omniglot.com/writing/fon.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Selon Ethnologue, le gen (ou mina) est décrit comme quel type de langue ?",
+      "options": ["Une langue éteinte depuis les années 1970", "Une langue de communication plus large", "Un créole à base de français", "Une langue isolée sans parenté"],
+      "correctIndex": 1,
+      "explanation": "Selon Ethnologue, le gen (mina) est une langue de communication plus large qui a pris naissance au Togo et au Bénin.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ethnologue.com/language/gej/"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Combien de locuteurs le mina (gen) compte-t-il selon les données démographiques de l'AXL ?",
+      "options": ["41 300", "4 130 000", "413 000", "13 000"],
+      "correctIndex": 2,
+      "explanation": "L'AXL dénombre 413 000 locuteurs pour le mina (gen), soit 5,8 % de la population togolaise.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.axl.cefan.ulaval.ca/afrique/togo.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Le haoussa parlé au Togo appartient à quelle famille linguistique ?",
+      "options": ["La famille nigéro-congolaise", "La famille indo-européenne", "La famille bantoue", "La famille chamito-sémitique"],
+      "correctIndex": 3,
+      "explanation": "Le haoussa et l'arabe libanais sont les seules langues du Togo hors famille nigéro-congolaise : le haoussa appartient à la famille chamito-sémitique.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.axl.cefan.ulaval.ca/afrique/togo.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Quelle est la langue d'enseignement dans les écoles publiques du Togo ?",
+      "options": ["Le français", "L'éwé", "Le kabyè", "L'anglais"],
+      "correctIndex": 0,
+      "explanation": "Dans les écoles publiques du Togo, le français est la langue d'enseignement ; l'éwé et le kabyè y sont des matières d'enseignement.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.axl.cefan.ulaval.ca/afrique/togo.htm"
+    },
+    {
+      "category": "togo_langues",
+      "text": "Dans la réforme scolaire de 1975, quelle langue prévue a été remplacée par le kabyè ?",
+      "options": ["Le mina", "Le tem", "L'éwé", "Le gourma"],
+      "correctIndex": 1,
+      "explanation": "Promulguée en 1975, la réforme scolaire prévoyait le tem, qui a été remplacé par le kabyè, langue de l'ethnie du président Gnassingbé Eyadéma.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.axl.cefan.ulaval.ca/afrique/togo.htm"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "bhutan",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "bhutan",
+    "name": "Bhoutan",
+    "countryCode": "BT",
+    "continentId": "asia",
+    "capital": "Thimphou",
+    "enabled": true,
+    "flagEmoji": "🇧🇹",
+    "color": 4283215696,
+    "categoryIds": [
+      "bhutan_histoire",
+      "bhutan_culture",
+      "bhutan_gastronomie",
+      "bhutan_sport",
+      "bhutan_personnalites",
+      "bhutan_musique",
+      "bhutan_nature",
+      "bhutan_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "bhutan_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Bhoutan",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_culture",
+      "name": "Culture",
+      "description": "Culture · Bhoutan",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Bhoutan",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_sport",
+      "name": "Sport",
+      "description": "Sport · Bhoutan",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Bhoutan",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_musique",
+      "name": "Musique",
+      "description": "Musique · Bhoutan",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_nature",
+      "name": "Nature",
+      "description": "Nature · Bhoutan",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    },
+    {
+      "id": "bhutan_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Bhoutan",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "bhutan"
+      ]
+    }
+  ],
+  "questions": []
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "syria",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "syria",
+    "name": "Syrie",
+    "countryCode": "SY",
+    "continentId": "asia",
+    "capital": "Damas",
+    "enabled": true,
+    "flagEmoji": "🇸🇾",
+    "color": 4283215696,
+    "categoryIds": [
+      "syria_histoire",
+      "syria_culture",
+      "syria_gastronomie",
+      "syria_sport",
+      "syria_personnalites",
+      "syria_musique",
+      "syria_nature",
+      "syria_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "syria_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Syrie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_culture",
+      "name": "Culture",
+      "description": "Culture · Syrie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Syrie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_sport",
+      "name": "Sport",
+      "description": "Sport · Syrie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Syrie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_musique",
+      "name": "Musique",
+      "description": "Musique · Syrie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_nature",
+      "name": "Nature",
+      "description": "Nature · Syrie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    },
+    {
+      "id": "syria_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Syrie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "syria"
+      ]
+    }
+  ],
+  "questions": []
+}

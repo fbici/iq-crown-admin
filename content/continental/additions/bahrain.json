@@ -1,0 +1,124 @@
+{
+  "countryId": "bahrain",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "bahrain",
+    "name": "Bahreïn",
+    "countryCode": "BH",
+    "continentId": "asia",
+    "capital": "Manama",
+    "enabled": true,
+    "flagEmoji": "🇧🇭",
+    "color": 4278238420,
+    "categoryIds": [
+      "bahrain_histoire",
+      "bahrain_culture",
+      "bahrain_gastronomie",
+      "bahrain_sport",
+      "bahrain_personnalites",
+      "bahrain_musique",
+      "bahrain_perles",
+      "bahrain_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "bahrain_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Bahreïn",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_culture",
+      "name": "Culture",
+      "description": "Culture · Bahreïn",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Bahreïn",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_sport",
+      "name": "Sport",
+      "description": "Sport · Bahreïn",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Bahreïn",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_musique",
+      "name": "Musique",
+      "description": "Musique · Bahreïn",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_perles",
+      "name": "Perles",
+      "description": "Perles · Bahreïn",
+      "color": 4278238420,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    },
+    {
+      "id": "bahrain_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Bahreïn",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "bahrain"
+      ]
+    }
+  ],
+  "questions": []
+}

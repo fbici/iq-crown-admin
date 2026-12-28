@@ -1,0 +1,187 @@
+{
+  "countryId": "ghana",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "ghana_football",
+      "text": "Combien de fois Abedi Pelé a-t-il été élu meilleur joueur africain de la CAF consécutivement ?",
+      "options": ["Deux fois", "Trois fois", "Quatre fois", "Une seule fois"],
+      "correctIndex": 1,
+      "explanation": "Abedi Pelé a remporté le trophée du meilleur joueur africain de la CAF trois années de suite : 1991, 1992 et 1993.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/fr/infos/une-histoire-prestigieuse-du-prix-du-meilleur-joueur-africain-de-lannee-de-la-caf"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Contre quelle équipe le Ghana a-t-il remporté la finale de la Coupe d'Afrique des Nations de 1978 ?",
+      "options": ["La Libye", "L'Ouganda", "La Côte d'Ivoire", "Le Maroc"],
+      "correctIndex": 1,
+      "explanation": "Le Ghana a battu l'Ouganda 2-0 en finale de la CAN 1978 disputée à Accra.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.rsssf.org/tables/78a.html"
+    },
+    {
+      "category": "ghana_football",
+      "text": "En remportant la CAN 1982, le Ghana est devenu le premier pays à totaliser combien de titres ?",
+      "options": ["Deux titres", "Trois titres", "Quatre titres", "Cinq titres"],
+      "correctIndex": 2,
+      "explanation": "En 1982, le Ghana est devenu le premier pays à remporter quatre Coupes d'Afrique des Nations.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/caf-africa-cup-of-nations/news/four-black-stars-in-the-sky"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Comment la Côte d'Ivoire a-t-elle battu le Ghana en finale de la CAN 2015 ?",
+      "options": ["2-1 en prolongation", "3-0 dans le temps réglementaire", "Aux tirs au but (9-8)", "Sur un but en or"],
+      "correctIndex": 2,
+      "explanation": "La finale de la CAN 2015 s'est terminée 0-0 avant que la Côte d'Ivoire ne l'emporte 9-8 aux tirs au but.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/afcon2025/news/goalkeeper-barry-wins-cup-of-nations-for-ivorians"
+    },
+    {
+      "category": "ghana_football",
+      "text": "En quelle année le Ghana est devenu la première nation africaine championne du monde des moins de 20 ans ?",
+      "options": ["2005", "2007", "2009", "2011"],
+      "correctIndex": 2,
+      "explanation": "En 2009, le Ghana est devenu le premier pays africain à remporter la Coupe du monde des moins de 20 ans, en battant le Brésil aux tirs au but.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/caf-u-20-africa-cup-of-nations/news/africa-has-proud-history-at-the-fifa-under-20-world-cup"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Contre quelle sélection le Ghana a-t-il remporté la finale de la Coupe du monde des moins de 17 ans en 1995 ?",
+      "options": ["L'Allemagne", "Le Brésil", "L'Argentine", "Le Mexique"],
+      "correctIndex": 1,
+      "explanation": "Le Ghana a battu le Brésil 3-2 en finale de la Coupe du monde des moins de 17 ans 1995.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/news/nigerias-u-17-womens-world-cup-triumph-adds-to-africas-remarkable-history-of-global-youth-football-success"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quel a été le score de la première victoire du Ghana en Coupe du monde, en 2006 contre la Tchéquie ?",
+      "options": ["2-0", "1-0", "3-1", "2-1"],
+      "correctIndex": 0,
+      "explanation": "Le Ghana a battu la Tchéquie 2-0 en 2006 pour sa première victoire en phase finale de Coupe du monde.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "http://news.bbc.co.uk/sport1/hi/football/world_cup_2006/4853102.stm"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Lors de la Coupe du monde 2010, derrière quelle équipe le Ghana a-t-il terminé deuxième de son groupe ?",
+      "options": ["L'Australie", "La Serbie", "Le Portugal", "L'Allemagne"],
+      "correctIndex": 3,
+      "explanation": "Le Ghana a terminé deuxième du groupe D avec quatre points, derrière l'Allemagne.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "http://news.bbc.co.uk/sport1/hi/football/world_cup_2010/8395217.stm"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Combien de buts Asamoah Gyan a-t-il marqués en sélection avec les Black Stars ?",
+      "options": ["51 buts", "41 buts", "61 buts", "45 buts"],
+      "correctIndex": 0,
+      "explanation": "Asamoah Gyan, meilleur buteur de l'histoire du Ghana, a inscrit 51 buts en 109 sélections.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ghanafa.org/gfa-to-hold-testimonial-for-asamoah-gyan"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quel joueur détient le record de buts africains en Coupe du monde ?",
+      "options": ["Didier Drogba", "Samuel Eto'o", "Asamoah Gyan", "Mohamed Salah"],
+      "correctIndex": 2,
+      "explanation": "Asamoah Gyan est le meilleur buteur africain de l'histoire de la Coupe du monde avec six buts en trois tournois (2006, 2010 et 2014).",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ghanafa.org/gfa-to-hold-testimonial-for-asamoah-gyan"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quel Ghanéen est devenu le premier Africain meilleur buteur de la Bundesliga ?",
+      "options": ["Tony Yeboah", "Michael Essien", "Sulley Muntari", "Stephen Appiah"],
+      "correctIndex": 0,
+      "explanation": "Tony Yeboah a été meilleur buteur de la Bundesliga en 1993-1994 avec 18 buts, après un titre partagé la saison précédente.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bundesliga.com/en/bundesliga/news/a-history-of-top-scorers-by-season-lewandowski-muller-aubameyang-19353"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quel est le nom de l'ancêtre de la fédération ghanéenne, l'une des plus anciennes d'Afrique ?",
+      "options": ["Ashanti United Football Association", "Gold Coast Football Association", "Accra Football Federation", "Ghana National Federation"],
+      "correctIndex": 1,
+      "explanation": "La Gold Coast Football Association est l'ancêtre de la Ghana Football Association et l'une des plus anciennes fédérations de football d'Afrique.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://ghanafa.org/about-ghana-football-association/what-we-do/history"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quelle équipe a battu le Ghana en finale de la Coupe d'Afrique des Nations de 2010 ?",
+      "options": ["Le Nigeria", "L'Égypte", "Le Cameroun", "La Côte d'Ivoire"],
+      "correctIndex": 1,
+      "explanation": "L'Égypte a remporté la finale de la CAN 2010 par 1-0 grâce à un but de Gedo à la 85e minute.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "http://news.bbc.co.uk/sport1/hi/football/africa/8489708.stm"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Avec quel club Michael Essien a-t-il remporté la Ligue des champions en 2012 ?",
+      "options": ["L'Olympique Lyonnais", "Le Real Madrid", "Chelsea", "Le Bayern Munich"],
+      "correctIndex": 2,
+      "explanation": "Michael Essien a remporté la Ligue des champions 2012 avec Chelsea, notamment grâce à son rôle lors du remontada contre Naples.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/sport/football/50904909"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quelle est la capacité du Baba Yara Sports Stadium de Kumasi, le plus grand stade du Ghana ?",
+      "options": ["40 528 places", "25 000 places", "60 000 places", "35 000 places"],
+      "correctIndex": 0,
+      "explanation": "Le Baba Yara Sports Stadium de Kumasi est le plus grand stade du Ghana, avec une capacité de 40 528 places.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://ghanasoccernet.com/baba-yara-sports-stadium"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Où le Ghana a-t-il terminé la poule H de la Coupe du monde 2022 ?",
+      "options": ["Deuxième", "Premier", "Troisième", "Dernier"],
+      "correctIndex": 3,
+      "explanation": "Le Ghana a terminé dernier du groupe H de la Coupe du monde 2022, avec une victoire et deux défaites.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.com/sport/football/63839728"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quel joueur uruguayen a été expulsé pour une main sur la ligne contre le Ghana en quart de finale de la Coupe du monde 2010 ?",
+      "options": ["Diego Forlán", "Luis Suárez", "Edinson Cavani", "Diego Godín"],
+      "correctIndex": 1,
+      "explanation": "Luis Suárez a été expulsé pour avoir arrêté de la main un but sur la ligne : Asamoah Gyan a ensuite raté le penalty et l'Uruguay s'est qualifié aux tirs au but.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "http://news.bbc.co.uk/sport2/hi/football/world_cup_2010/8785140.stm"
+    },
+    {
+      "category": "ghana_football",
+      "text": "Quel joueur ghanéen a marqué un doublé lors du match Ghana 3-2 Corée du Sud de la Coupe du monde 2022 ?",
+      "options": ["Mohammed Salisu", "Jordan Ayew", "Mohammed Kudus", "Antoine Semenyo"],
+      "correctIndex": 2,
+      "explanation": "Mohammed Kudus a marqué deux buts lors de la victoire du Ghana 3-2 contre la Corée du Sud en 2022.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/sport/football/63698280"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "azerbaijan",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "azerbaijan",
+    "name": "Azerbaïdjan",
+    "countryCode": "AZ",
+    "continentId": "asia",
+    "capital": "Bakou",
+    "enabled": true,
+    "flagEmoji": "🇦🇿",
+    "color": 4283215696,
+    "categoryIds": [
+      "azerbaijan_histoire",
+      "azerbaijan_culture",
+      "azerbaijan_gastronomie",
+      "azerbaijan_sport",
+      "azerbaijan_personnalites",
+      "azerbaijan_musique",
+      "azerbaijan_nature",
+      "azerbaijan_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "azerbaijan_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Azerbaïdjan",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_culture",
+      "name": "Culture",
+      "description": "Culture · Azerbaïdjan",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Azerbaïdjan",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_sport",
+      "name": "Sport",
+      "description": "Sport · Azerbaïdjan",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Azerbaïdjan",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_musique",
+      "name": "Musique",
+      "description": "Musique · Azerbaïdjan",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_nature",
+      "name": "Nature",
+      "description": "Nature · Azerbaïdjan",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    },
+    {
+      "id": "azerbaijan_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Azerbaïdjan",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "azerbaijan"
+      ]
+    }
+  ],
+  "questions": []
+}

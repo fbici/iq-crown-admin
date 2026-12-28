@@ -1,0 +1,124 @@
+{
+  "countryId": "liechtenstein",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "liechtenstein",
+    "name": "Liechtenstein",
+    "countryCode": "LI",
+    "continentId": "europe",
+    "capital": "Vaduz",
+    "enabled": true,
+    "flagEmoji": "🇱🇮",
+    "color": 4278238420,
+    "categoryIds": [
+      "liechtenstein_histoire",
+      "liechtenstein_culture",
+      "liechtenstein_gastronomie",
+      "liechtenstein_sport",
+      "liechtenstein_personnalites",
+      "liechtenstein_musique",
+      "liechtenstein_nature",
+      "liechtenstein_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "liechtenstein_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Liechtenstein",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_culture",
+      "name": "Culture",
+      "description": "Culture · Liechtenstein",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Liechtenstein",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_sport",
+      "name": "Sport",
+      "description": "Sport · Liechtenstein",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Liechtenstein",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_musique",
+      "name": "Musique",
+      "description": "Musique · Liechtenstein",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_nature",
+      "name": "Nature",
+      "description": "Nature · Liechtenstein",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    },
+    {
+      "id": "liechtenstein_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Liechtenstein",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "liechtenstein"
+      ]
+    }
+  ],
+  "questions": []
+}

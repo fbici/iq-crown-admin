@@ -1,0 +1,124 @@
+{
+  "countryId": "marshall_islands",
+  "continentId": "oceania",
+  "status": "fiche",
+  "country": {
+    "id": "marshall_islands",
+    "name": "Îles Marshall",
+    "countryCode": "MH",
+    "continentId": "oceania",
+    "capital": "Majuro",
+    "enabled": true,
+    "flagEmoji": "🇲🇭",
+    "color": 4278238420,
+    "categoryIds": [
+      "marshall_islands_histoire",
+      "marshall_islands_culture",
+      "marshall_islands_gastronomie",
+      "marshall_islands_sport",
+      "marshall_islands_personnalites",
+      "marshall_islands_musique",
+      "marshall_islands_atolls",
+      "marshall_islands_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "marshall_islands_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Îles Marshall",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_culture",
+      "name": "Culture",
+      "description": "Culture · Îles Marshall",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Îles Marshall",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_sport",
+      "name": "Sport",
+      "description": "Sport · Îles Marshall",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Îles Marshall",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_musique",
+      "name": "Musique",
+      "description": "Musique · Îles Marshall",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_atolls",
+      "name": "Atolls",
+      "description": "Atolls · Îles Marshall",
+      "color": 4278238420,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    },
+    {
+      "id": "marshall_islands_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Îles Marshall",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "marshall_islands"
+      ]
+    }
+  ],
+  "questions": []
+}

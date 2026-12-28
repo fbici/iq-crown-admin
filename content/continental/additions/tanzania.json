@@ -1,0 +1,207 @@
+{
+  "countryId": "tanzania",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quelles sont les deux grandes îles de l'archipel de Zanzibar ?",
+      "options": ["Unguja et Pemba", "Mafia et Pemba", "Unguja et Mafia", "Zanzibar et Tanganyika"],
+      "correctIndex": 0,
+      "explanation": "L'archipel de Zanzibar se compose principalement de deux grandes îles, Unguja, la plus grande, et Pemba.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.embassyoftanzaniarome.info/en/about-tanzania/country-profile"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "En quelle année la ville de pierre de Zanzibar a-t-elle été inscrite au patrimoine mondial de l'UNESCO ?",
+      "options": ["1990", "1996", "2000", "2006"],
+      "correctIndex": 2,
+      "explanation": "La ville de pierre de Zanzibar a été inscrite sur la liste du patrimoine mondial de l'UNESCO en 2000.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "En quelle année Freddie Mercury est-il né sur l'île de Zanzibar ?",
+      "options": ["1944", "1946", "1948", "1950"],
+      "correctIndex": 1,
+      "explanation": "Freddie Mercury, né Farrokh Bulsara le 5 septembre 1946, est né sur l'île de Zanzibar.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://freddiemercury.com/bio/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel fut le dernier sultan régnant de Zanzibar, renversé en janvier 1964 ?",
+      "options": ["Majid bin Said", "Khalifa bin Harub", "Barghash bin Said", "Jamshid bin Abdullah"],
+      "correctIndex": 3,
+      "explanation": "Jamshid bin Abdullah fut le dernier sultan régnant de Zanzibar : il monta sur le trône le 1er juillet 1963 et fut renversé le 12 janvier 1964.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://dailynews.co.tz/last-sultan-of-zanzibar-sayyid-jamshid-bin-abdullah-al-said-dies-at-95-in-oman/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "En quelle date Zanzibar a-t-il obtenu son indépendance vis-à-vis du Royaume-Uni ?",
+      "options": ["10 décembre 1963", "9 décembre 1961", "26 avril 1964", "12 janvier 1964"],
+      "correctIndex": 0,
+      "explanation": "Zanzibar est devenu indépendant du Royaume-Uni le 10 décembre 1963, avant la révolution du 12 janvier 1964.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.us.tzembassy.go.tz/tanzania/about-tanzania"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "De quels deux États est née la Tanzanie par l'Union de 1964 ?",
+      "options": ["Le Kenya et l'Ouganda", "Le Rwanda et le Burundi", "La Zambie et le Malawi", "Le Tanganyika et Zanzibar"],
+      "correctIndex": 3,
+      "explanation": "L'Union du Tanganyika et de Zanzibar, ratifiée le 26 avril 1964, a donné naissance à la Tanzanie.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.us.tzembassy.go.tz/tanzania/about-tanzania"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Sur le site de quel lieu fut bâtie la cathédrale anglicane Christ Church de Stone Town ?",
+      "options": ["Un ancien palais royal", "La résidence du consul britannique", "Le dernier marché aux esclaves", "Une ancienne mosquée"],
+      "correctIndex": 2,
+      "explanation": "La cathédrale anglicane Christ Church a été construite sur le site du dernier marché aux esclaves de Zanzibar.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Sur le site de quel bâtiment antérieur l'Old Fort de Stone Town a-t-il été érigé ?",
+      "options": ["Un palais du sultan", "Une ancienne église portugaise", "Un comptoir vénitien", "Une caserne allemande"],
+      "correctIndex": 1,
+      "explanation": "L'Old Fort de Stone Town a été construit sur le site d'une ancienne église portugaise.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel célèbre marchand d'esclaves avait sa résidence dans la ville de pierre de Zanzibar ?",
+      "options": ["Tippu Tip", "Livingstone", "Stanley", "Speke"],
+      "correctIndex": 0,
+      "explanation": "La résidence du marchand d'esclaves Tippu Tip figure parmi les monuments majeurs de la ville de pierre.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quels monuments de Stone Town rappellent les anciens bains publics persans ?",
+      "options": ["Les jardins de Forodhani", "La citadelle de Ngome Kongwe", "Les souks de Darajani", "Les bains de Hamamni"],
+      "correctIndex": 3,
+      "explanation": "Les bains de Hamamni et autres bains persans comptent parmi les monuments historiques de Stone Town.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel élément décoratif caractéristique distingue les maisons de Stone Town selon l'UNESCO ?",
+      "options": ["Les toits de chaume", "Les fresques romaines", "Les doubles portes en bois sculpté", "Les balcons de fer forgé"],
+      "correctIndex": 2,
+      "explanation": "Les maisons de Stone Town se distinguent par leurs doubles portes en bois sculpté, dites portes de Zanzibar.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "De quels matériaux principaux sont exécutés les bâtiments de Stone Town ?",
+      "options": ["Granit et ardoise", "Pierre corallienne et bois de mangrove", "Brique cuite et cèdre", "Tuf volcanique et teck"],
+      "correctIndex": 1,
+      "explanation": "Les bâtiments de Stone Town sont exécutés principalement en pierre corallienne et en bois de mangrove.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/173/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Malgré son nom, à quoi l'île de Changuu (Prison Island) a-t-elle réellement servi ?",
+      "options": ["Station de quarantaine", "Base militaire britannique", "Colonie pénitentiaire", "Marché aux esclaves"],
+      "correctIndex": 0,
+      "explanation": "La prison de Changuu n'a jamais accueilli de détenus : l'île a surtout servi de station de quarantaine contre la fièvre jaune.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://staffblogs.le.ac.uk/carchipelago/2014/10/23/zanzibars-prison-island-the-prison-that-never-was-by-sarah-longair/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "D'où venaient les tortues géantes offertes à l'île de Changuu au début du XXe siècle ?",
+      "options": ["De Madagascar", "Des Seychelles", "De Maurice", "Du Kenya"],
+      "correctIndex": 1,
+      "explanation": "Des tortues géantes d'Aldabra ont été offertes à Changuu par le gouverneur des Seychelles à la fin des années 1910.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://staffblogs.le.ac.uk/carchipelago/2014/10/23/zanzibars-prison-island-the-prison-that-never-was-by-sarah-longair/"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel est le seul parc national de l'île de Zanzibar ?",
+      "options": ["Jozani-Chwaka Bay", "Serengeti", "Ngorongoro", "Tarangire"],
+      "correctIndex": 0,
+      "explanation": "La réserve de biosphère Jozani-Chwaka Bay contient le seul parc national de l'île de Zanzibar.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.unesco.org/en/mab/jozani-chwaka-bay"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel singe endémique de l'île de Zanzibar est protégé dans la réserve de Jozani ?",
+      "options": ["Le mandrill", "Le lémurien couronné", "Le colobe rouge de Zanzibar", "Le babouin olive"],
+      "correctIndex": 2,
+      "explanation": "Le colobe rouge de Zanzibar (Piliocolobus kirkii) est une espèce endémique menacée de l'île de Zanzibar.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.unesco.org/en/mab/jozani-chwaka-bay"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quelle musique traditionnelle est un pilier de l'identité culturelle de Zanzibar selon l'UNESCO ?",
+      "options": ["Le bongo flava", "Le ndombolo", "Le kuduro", "Le taarab"],
+      "correctIndex": 3,
+      "explanation": "Le taarab est une expression importante de l'identité culturelle et de la vie sociale de Zanzibar.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.unesco.org/en/articles/unesco-and-tui-care-foundation-support-safeguarding-taarab-music-tanzania"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel Ougandais, surnommé « field marshal », a joué un rôle central dans la révolution de Zanzibar de janvier 1964 ?",
+      "options": ["Abeid Karume", "John Okello", "Idi Amin", "Milton Obote"],
+      "correctIndex": 1,
+      "explanation": "John Okello, un Ougandais, a mené les insurgés lors de la révolution du 12 janvier 1964 et s'est annoncé à la radio comme « field marshal ».",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.geeska.com/en/john-okello-and-revolution-made-east-africa"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quel pourcentage de l'offre mondiale de clous de girofle provenait du sultanat de Zanzibar au début du XXe siècle ?",
+      "options": ["50 %", "70 %", "90 %", "99 %"],
+      "correctIndex": 2,
+      "explanation": "En 1919, selon le consul américain de Mombasa, 90 % de l'offre mondiale de clous de girofle provenaient du sultanat de Zanzibar.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://jimclifford.ca/the_tropical_agriculturist/a/1919-03/p181-clove-industry-of-zanzibar.html"
+    },
+    {
+      "category": "tanzania_zanzibar",
+      "text": "Quelle île produisait les trois quarts de la récolte de clous de girofle de Zanzibar à la fin du XIXe siècle ?",
+      "options": ["Pemba", "Unguja", "Mafia", "Madagascar"],
+      "correctIndex": 0,
+      "explanation": "À la fin du XIXe siècle, l'île de Pemba produisait les trois quarts de la récolte de clous de girofle de Zanzibar.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://jimclifford.ca/the_tropical_agriculturist/a/1892-12/p382-clove-culture-in-zanzibar.html"
+    }
+  ]
+}

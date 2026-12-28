@@ -1,0 +1,124 @@
+{
+  "countryId": "north_korea",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "north_korea",
+    "name": "Corée du Nord",
+    "countryCode": "KP",
+    "continentId": "asia",
+    "capital": "Pyongyang",
+    "enabled": true,
+    "flagEmoji": "🇰🇵",
+    "color": 4294938368,
+    "categoryIds": [
+      "north_korea_histoire",
+      "north_korea_culture",
+      "north_korea_gastronomie",
+      "north_korea_sport",
+      "north_korea_personnalites",
+      "north_korea_musique",
+      "north_korea_nature",
+      "north_korea_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "north_korea_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Corée du Nord",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_culture",
+      "name": "Culture",
+      "description": "Culture · Corée du Nord",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Corée du Nord",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_sport",
+      "name": "Sport",
+      "description": "Sport · Corée du Nord",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Corée du Nord",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_musique",
+      "name": "Musique",
+      "description": "Musique · Corée du Nord",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_nature",
+      "name": "Nature",
+      "description": "Nature · Corée du Nord",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    },
+    {
+      "id": "north_korea_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Corée du Nord",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "north_korea"
+      ]
+    }
+  ],
+  "questions": []
+}

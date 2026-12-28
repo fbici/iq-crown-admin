@@ -1,0 +1,124 @@
+{
+  "countryId": "estonia",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "estonia",
+    "name": "Estonie",
+    "countryCode": "EE",
+    "continentId": "europe",
+    "capital": "Tallinn",
+    "enabled": true,
+    "flagEmoji": "🇪🇪",
+    "color": 4289773253,
+    "categoryIds": [
+      "estonia_histoire",
+      "estonia_culture",
+      "estonia_gastronomie",
+      "estonia_sport",
+      "estonia_personnalites",
+      "estonia_musique",
+      "estonia_nature",
+      "estonia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "estonia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Estonie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_culture",
+      "name": "Culture",
+      "description": "Culture · Estonie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Estonie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_sport",
+      "name": "Sport",
+      "description": "Sport · Estonie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Estonie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_musique",
+      "name": "Musique",
+      "description": "Musique · Estonie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_nature",
+      "name": "Nature",
+      "description": "Nature · Estonie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    },
+    {
+      "id": "estonia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Estonie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "estonia"
+      ]
+    }
+  ],
+  "questions": []
+}

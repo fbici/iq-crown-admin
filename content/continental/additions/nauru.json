@@ -1,0 +1,124 @@
+{
+  "countryId": "nauru",
+  "continentId": "oceania",
+  "status": "fiche",
+  "country": {
+    "id": "nauru",
+    "name": "Nauru",
+    "countryCode": "NR",
+    "continentId": "oceania",
+    "capital": null,
+    "enabled": true,
+    "flagEmoji": "🇳🇷",
+    "color": 4294956800,
+    "categoryIds": [
+      "nauru_histoire",
+      "nauru_culture",
+      "nauru_gastronomie",
+      "nauru_sport",
+      "nauru_personnalites",
+      "nauru_musique",
+      "nauru_nature",
+      "nauru_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "nauru_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Nauru",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_culture",
+      "name": "Culture",
+      "description": "Culture · Nauru",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Nauru",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_sport",
+      "name": "Sport",
+      "description": "Sport · Nauru",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Nauru",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_musique",
+      "name": "Musique",
+      "description": "Musique · Nauru",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_nature",
+      "name": "Nature",
+      "description": "Nature · Nauru",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    },
+    {
+      "id": "nauru_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Nauru",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "nauru"
+      ]
+    }
+  ],
+  "questions": []
+}

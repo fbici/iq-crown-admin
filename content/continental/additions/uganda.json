@@ -1,0 +1,187 @@
+{
+  "countryId": "uganda",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "uganda_geographie",
+      "text": "Quel est le point culminant de l'Ouganda ?",
+      "options": ["Le pic Margherita (monts Rwenzori)", "Le mont Elgon", "Le mont Moroto", "Le mont Sabyinyo"],
+      "correctIndex": 0,
+      "explanation": "Le pic Margherita, à 5 109 m sur le mont Stanley dans les monts Rwenzori, est le plus haut sommet de l'Ouganda et le troisième d'Afrique.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/684/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Les chutes Ripon, sortie du lac Victoria identifiée en 1862 comme la source du Nil, se trouvaient sur les rives de quel lac ?",
+      "options": ["Le lac Albert", "Le lac Victoria", "Le lac Édouard", "Le lac Kyoga"],
+      "correctIndex": 1,
+      "explanation": "Les chutes Ripon marquaient l'embouchure du lac Victoria près de Jinja ; l'explorateur John Hanning Speke les a identifiées comme la source du Nil en 1862.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://aaa.ug/place/source-of-the-nile-jinja"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Quel surnom traditionnel portent les monts Rwenzori ?",
+      "options": ["Les Montagnes de la Lune", "Le Toit de l'Afrique", "Les Montagnes du Soleil", "La Chaîne des Volcans"],
+      "correctIndex": 2,
+      "explanation": "Les Rwenzori sont les légendaires « Mountains of the moon », surnom retenu par l'UNESCO pour décrire ce massif brumeux.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/684/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Quel parc national ougandais abrite près de la moitié de la population mondiale de gorilles de montagne ?",
+      "options": ["Le parc de Murchison Falls", "Le parc de Kidepo Valley", "Le parc de Queen Elizabeth", "Le parc de Bwindi Impenetrable"],
+      "correctIndex": 3,
+      "explanation": "Le parc de Bwindi Impenetrable, classé au patrimoine mondial en 1994, abrite près de la moitié (environ 340 individus) des gorilles de montagne.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/682/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "À quelles chutes le Nil Victoria s'engouffre-t-il dans une gorge d'une dizaine de mètres de large avant de plonger d'une quarantaine de mètres ?",
+      "options": ["Les chutes Murchison", "Les chutes Sipi", "Les chutes Karuma", "Les chutes Bujagali"],
+      "correctIndex": 0,
+      "explanation": "Aux chutes Murchison (ou Kabalega), le Nil Victoria passe par une gorge étroite avant de plonger dans la piscine du Diable, dans le parc de Murchison Falls.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://ugandawildlife.org/national-parks/murchison-falls/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Le canal de Kazinga relie le lac George à quel autre lac ?",
+      "options": ["Le lac Bunyonyi", "Le lac Édouard", "Le lac Kyoga", "Le lac Albert"],
+      "correctIndex": 1,
+      "explanation": "Le canal de Kazinga, large voie d'eau d'environ 32 km, relie le lac George au lac Édouard au cœur du parc de Queen Elizabeth.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.esa.int/media/lake-george-uganda-en-377447"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Combien d'îles compte le lac Bunyonyi, dans le sud-ouest de l'Ouganda ?",
+      "options": ["7 îles", "16 îles", "29 îles", "45 îles"],
+      "correctIndex": 2,
+      "explanation": "Le lac Bunyonyi, traduit par « lieu de nombreux petits oiseaux », est parsemé de 29 îles à quelques kilomètres à l'ouest de Kabale.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://aaa.ug/place/lake-bunyonyi"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Le mont Elgon, partagé avec le Kenya, est :",
+      "options": ["un volcan éteint", "une chaîne de falaises calcaires", "un massif glaciaire", "un cratère en activité"],
+      "correctIndex": 0,
+      "explanation": "Le mont Elgon est un volcan éteint de 4 321 m coupé par la frontière ougando-kényane ; ses pentes abritent les chutes Sipi.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.nfa.org.ug/national-parks/mount-elgon-national-park/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Dans quel secteur du parc de Queen Elizabeth peut-on observer des lions qui grimpent dans les arbres ?",
+      "options": ["Ishasha", "Kasenyi", "Kyambura", "Mweya"],
+      "correctIndex": 0,
+      "explanation": "Le secteur d'Ishasha est célèbre pour ses lions qui se perchent sur les figuiers, un comportement rare à l'échelle du continent.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://ugandawildlife.org/national-parks/queen-elizabeth/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Quel parc national, le plus reculé de l'Ouganda, borde le Soudan du Sud au nord-ouest ?",
+      "options": ["Le parc de Lake Mburo", "Le parc de Kidepo Valley", "Le parc de Murchison Falls", "Le parc du mont Elgon"],
+      "correctIndex": 1,
+      "explanation": "Kidepo Valley, dans l'extrême nord-est du pays, borde le Soudan du Sud et le Kenya, à environ 700 km de Kampala.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://ugandawildlife.org/national-parks/kidepo-valley-national-park/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "L'aéroport international d'Entebbe est implanté :",
+      "options": ["au nord-ouest de Kampala, en plaine sèche", "sur une presqu'île bordant le lac Victoria", "à l'embouchure du Nil Albert", "au pied du mont Elgon"],
+      "correctIndex": 1,
+      "explanation": "L'aéroport d'Entebbe se trouve sur une presqu'île entourée par le lac Victoria, à environ 40 km au sud-ouest de Kampala.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://caa.go.ug/entebbe-international-airport/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Quel est le régime pluviométrique dominant de l'Ouganda ?",
+      "options": ["Une seule saison des pluies, de juillet à septembre", "Des pluies exclusivement en hiver austral", "Des pluies régulières toute l'année sans saison sèche", "Deux saisons des pluies, de mars à mai et de septembre à novembre"],
+      "correctIndex": 3,
+      "explanation": "Sous un climat tropical modéré par l'altitude, l'Ouganda connaît deux saisons des pluies : mars–mai et septembre–novembre.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://abuja.mofa.go.ug/uganda/geography"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Combien de districts compte l'Ouganda selon son office statistique national ?",
+      "options": ["146 districts", "98 districts", "210 districts", "75 districts"],
+      "correctIndex": 0,
+      "explanation": "L'Uganda Bureau of Statistics recense 146 districts, répartis en quatre régions : centrale, occidentale, septentrionale et orientale.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ubos.org/uganda-profile/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Fort Portal, ville de l'ouest de l'Ouganda, est notamment surnommée :",
+      "options": ["la Capitale de la pêche", "la Capitale touristique de l'Ouganda", "la Ville du coton", "la Porte du désert"],
+      "correctIndex": 1,
+      "explanation": "Fort Portal, nichée au pied des monts Rwenzori, est surnommée « Tourism Capital of Uganda » et sert de porte d'accès au parc des Rwenzori.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://fortportalcity.go.ug/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Le Nil Victoria se jette dans le lac Albert ; sous quel nom le fleuve quitte-t-il ce lac vers le nord ?",
+      "options": ["Le Nil Bleu", "Le Nil Kafu", "Le Nil Albert", "La rivière Semliki"],
+      "correctIndex": 2,
+      "explanation": "Le Nil Victoria entre dans le lac Albert puis en ressort sous le nom de Nil Albert, en direction de Nimule et du Soudan du Sud.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://nema.go.ug/chein/?page_id=230"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Quelle est la plus grande ville du nord de l'Ouganda ?",
+      "options": ["Arua", "Lira", "Gulu", "Soroti"],
+      "correctIndex": 2,
+      "explanation": "Gulu, chef-lieu du district du même nom, est la plus grande ville du nord de l'Ouganda et le centre régional de l'Acholi.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.tourismuganda.org/cities/gulu/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Quel est le seul parc national d'Ouganda où l'on observe des impalas ?",
+      "options": ["Le parc de Lake Mburo", "Le parc de Kidepo Valley", "Le parc de Murchison Falls", "Le parc de Queen Elizabeth"],
+      "correctIndex": 0,
+      "explanation": "Le parc de Lake Mburo, plus petit parc de savane du pays (370 km²), abrite la seule population d'impalas d'Ouganda.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.thisisuganda.org/national-parks/lake-mburo-national-park/"
+    },
+    {
+      "category": "uganda_geographie",
+      "text": "Où peut-on observer des rhinocéros en Ouganda aujourd'hui ?",
+      "options": ["Au parc de Murchison Falls", "Au sanctuaire de Ziwa", "Au parc de Kidepo Valley", "Au parc de Lake Mburo"],
+      "correctIndex": 1,
+      "explanation": "Le sanctuaire de Ziwa, créé en 2005 dans le district de Nakasongola, a réintroduit le rhinocéros blanc austral et reste le seul lieu du pays où l'on en voit.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://ugandawildlife.org/animals/rhino/"
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "countryId": "benin",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "benin_histoire",
+      "text": "En quel mois de 1990 s’est tenue la Conférence nationale du Bénin ?",
+      "options": [
+        "Janvier",
+        "Février",
+        "Juin",
+        "Décembre"
+      ],
+      "correctIndex": 1,
+      "explanation": "La Conférence nationale des forces vives de la nation s’est tenue à Cotonou du 19 au 28 février 1990.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1990.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quelle fonction Nicéphore Soglo a-t-il occupée pendant la transition de 1990, avant de devenir président ?",
+      "options": [
+        "Président de la Cour constitutionnelle",
+        "Président de l’Assemblée nationale",
+        "Chef du gouvernement de transition",
+        "Maire de Porto-Novo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Un gouvernement de transition dirigé par Nicéphore Soglo a été formé après la Conférence nationale ; il sera élu président en 1991.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1990.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "En quelle année la Constitution béninoise issue de la transition a-t-elle été promulguée ?",
+      "options": [
+        "1990",
+        "1985",
+        "1996",
+        "2001"
+      ],
+      "correctIndex": 0,
+      "explanation": "La loi n° 90-32 portant Constitution de la République du Bénin est promulguée le 11 décembre 1990, après le référendum du 2 décembre 1990.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel souverain a précédé Béhanzin sur le trône du Dahomey ?",
+      "options": [
+        "Agadja",
+        "Guézo",
+        "Tégbessou",
+        "Glélé"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glélé a régné de 1858 à 1889 ; le prince Kondo, qui lui succède, prend le nom de Béhanzin.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "http://www.universalis.fr/encyclopedie/glele-gelele"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quelle est la devise de la République du Bénin selon l’article 1 de la Constitution ?",
+      "options": [
+        "Fraternité, Justice, Travail",
+        "Liberté, Égalité, Fraternité",
+        "Unité, Travail, Progrès",
+        "Paix, Travail, Patrie"
+      ],
+      "correctIndex": 0,
+      "explanation": "L’article 1 de la Constitution du 11 décembre 1990 énonce : « La Devise de la République est Fraternité-Justice-Travail ».",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1990.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Comment s’appelait la formation politique créée en 1975 pour encadrer le régime révolutionnaire béninois ?",
+      "options": [
+        "Parti du renouveau démocratique",
+        "Union démocratique dahoméenne",
+        "Parti de la révolution populaire du Bénin",
+        "Parti républicain du Dahomey"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kérékou a créé le Parti de la révolution populaire du Bénin (PRPB) en 1975, parti unique du régime.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://sahistory.org.za/place/benin"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quelle orientation idéologique le gouvernement de Mathieu Kérékou a-t-il officiellement adoptée en 1974 ?",
+      "options": [
+        "Le monarchisme constitutionnel",
+        "Le gaullisme",
+        "Le fédéralisme européen",
+        "Le marxisme-léninisme"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le 30 novembre 1974, Kérékou proclame l’adoption du marxisme-léninisme comme doctrine officielle.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel roi de Porto-Novo le décret français du 14 avril 1882 a-t-il placé sous protectorat ?",
+      "options": [
+        "Toffa Ier",
+        "Béhanzin",
+        "Agadja",
+        "Sagbadjou Glèlè"
+      ],
+      "correctIndex": 0,
+      "explanation": "Le décret du 14 avril 1882 accorda le protectorat de la France au roi Toffa et aux chefs du pays de Porto-Novo.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://archive.org/stream/noticesurledahom00fons/noticesurledahom00fons_djvu.txt"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel rôle Mgr Isidore de Souza a-t-il joué lors de la Conférence nationale de 1990 ?",
+      "options": [
+        "Il a dirigé les forces armées",
+        "Il a présidé les débats",
+        "Il a été élu président de la République",
+        "Il a fondé le syndicat des enseignants"
+      ],
+      "correctIndex": 1,
+      "explanation": "La Conférence nationale s’est tenue sous la présidence de l’évêque de Cotonou, Mgr de Souza.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1990.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel monarque du Dahomey, déporté après sa reddition, est mort en Algérie en 1906 ?",
+      "options": [
+        "Agadja",
+        "Glélé",
+        "Béhanzin",
+        "Tégbessou"
+      ],
+      "correctIndex": 2,
+      "explanation": "Béhanzin meurt le 10 décembre 1906 à Blida, en Algérie, après son exil.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.franceinfo.fr/monde/afrique/benin/behanzin-le-dernier-roi-dalger_3065457.html"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Dans quelle ville se trouve le musée historique aménagé dans les anciens palais des rois du Dahomey ?",
+      "options": [
+        "Grand-Popo",
+        "Kandi",
+        "Djougou",
+        "Abomey"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le musée historique est installé dans les palais royaux d’Abomey, dont les palais de Ghézo et de Glélé, inscrits au patrimoine mondial en 1985.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/323"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel ancien président du Dahomey était médecin et a dirigé le pays de 1968 à 1969 ?",
+      "options": [
+        "Émile Derlin Zinsou",
+        "Hubert Maga",
+        "Justin Ahomadégbé",
+        "Christophe Soglo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Émile-Derlin Zinsou, médecin, est propulsé à la présidence le 17 juillet 1968 et renversé par un putsch en décembre 1969.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://cths.fr/an/savant.php?id=123110"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Combien de membres siégeaient au Conseil présidentiel instauré en 1970 au Dahomey ?",
+      "options": [
+        "Deux",
+        "Trois",
+        "Cinq",
+        "Sept"
+      ],
+      "correctIndex": 1,
+      "explanation": "L’article 12 de la Charte du 7 mai 1970 compose le Conseil de trois membres : Maga, Ahomadégbé-Tometin et Apithy.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1970.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel site d’Ouidah porte le nom de « Porte du non-retour » ?",
+      "options": [
+        "Un ancien siège de l’Assemblée nationale",
+        "Une garnison de l’armée de 1972",
+        "Un mémorial de la traite atlantique",
+        "Un ancien poste de péage colonial"
+      ],
+      "correctIndex": 2,
+      "explanation": "Inaugurée en 1995 à Ouidah, la Porte du non-retour commémore la déportation des captifs de la traite atlantique.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://memoire-esclavage.org/la-porte-du-non-retour"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel roi du Dahomey a succédé à Béhanzin dans le contexte de la conquête coloniale française ?",
+      "options": [
+        "Guézo",
+        "Tégbessou",
+        "Agadja",
+        "Agoli-Agbo"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le 15 janvier 1894, les chefs du haut Dahomey proclament roi d’Abomey Agoli-Agbo, qui succède à Béhanzin déchu.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1841.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quelle institution béninoise a pour mission de contrôler la conformité des lois à la Constitution ?",
+      "options": [
+        "La Cour constitutionnelle",
+        "La Haute Autorité de l’audiovisuel et de la communication",
+        "Le Conseil économique et social",
+        "La Commission électorale nationale autonome"
+      ],
+      "correctIndex": 0,
+      "explanation": "L’article 114 de la Constitution dispose que la Cour constitutionnelle est juge de la constitutionnalité de la loi.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/bj1990.htm"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quelle ville est parfois appelée « la cité des Kobourou » dans l’histoire et la culture du nord du Bénin ?",
+      "options": [
+        "Cotonou",
+        "Parakou",
+        "Ouidah",
+        "Comè"
+      ],
+      "correctIndex": 1,
+      "explanation": "Parakou, dans le département du Borgou, est aussi appelée « Cité des Kobourou ».",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gouv.bj/article/939/destination-benin---parakou--ville-cosmopolite-pole-economique-septentrion"
+    },
+    {
+      "category": "benin_histoire",
+      "text": "Quel fort d’Ouidah est aujourd’hui associé au musée d’histoire local et à la présence portugaise ?",
+      "options": [
+        "Le fort de Cape Coast",
+        "Le fort d’Elmina",
+        "Le fort São João Baptista de Ajudá",
+        "Le fort de James Island"
+      ],
+      "correctIndex": 2,
+      "explanation": "Le fort portugais São João Baptista de Ajudá, bâti en 1721 à Ouidah, a été converti en musée d’histoire de Ouidah.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "http://www.benintourisme.net/en/news/ouidah"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Quel surnom traditionnel portent les Zangbeto, sociétés de gardiens du Vodun à Porto-Novo ?",
+      "options": [
+        "Les chasseurs de nuit",
+        "Les gardiens des temples",
+        "Les devins du Fâ",
+        "Les messagers des rois"
+      ],
+      "correctIndex": 0,
+      "explanation": "Le gouvernement béninois présente les Zangbeto comme des « chasseurs de nuit », gardiens chargés de veiller sur les lieux, notamment dans leur fief de Porto-Novo.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gouv.bj/article/2945/vodun-days-2025-zangbeto-demonstration-esplanade-fort-francais-lieu-charge-histoire"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Quelle force de la nature Hèviosso, divinité du Vodun, est-elle censée incarner ?",
+      "options": [
+        "Les rivières et les lacs",
+        "Le tonnerre et la foudre",
+        "La terre et les récoltes",
+        "Les marchés et les carrefours"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hèviosso est le vodun du tonnerre et de la foudre ; dans la présentation du Bénin à l’UNESCO, il représente l’élément feu.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://unescoref.org/culture-tradition-and-heritage/refclopedia/vodun-benin-togo"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Dans la tradition vodun, quel vodun salue-t-on en premier parce qu’il garde les seuils et les carrefours ?",
+      "options": [
+        "Dangbé",
+        "Sakpata",
+        "Legba",
+        "Hèviosso"
+      ],
+      "correctIndex": 2,
+      "explanation": "Legba est le gardien des maisons, des villages, des marchés et des carrefours ; il est salué en premier, avant tous les autres vodun.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/en/legba/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Comment Mami Wata, esprit d’eau vénéré sur les côtes d’Afrique de l’Ouest, est-il souvent représenté ?",
+      "options": [
+        "Un serpent à cornes",
+        "Un léopard doré",
+        "Un aigle aux ailes déployées",
+        "Une sirène, mi-femme et mi-poisson"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mami Wata, dont le nom signifie « Mother Water », est souvent représenté comme une sirène, mi-femme et mi-poisson.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://fowler.ucla.edu/exhibitions/mami-wata-arts-for-water-spirits-in-africa-and-its-diasporas"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Quel est le vodun de l’eau de la maison royale d’Abomey ?",
+      "options": [
+        "Tohossou",
+        "Agbè",
+        "Nesuhwe",
+        "Avlékété"
+      ],
+      "correctIndex": 0,
+      "explanation": "Le Tohossou est le vodun de l’eau de la maison royale d’Abomey ; leur nom signifie « rois de l’eau » selon Melville Herskovits.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/en/tohossou/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Qui est le premier des Tohossou, vodun protecteur de la dynastie d’Abomey ?",
+      "options": [
+        "Akaba",
+        "Zomadonou",
+        "Kpassè",
+        "Tolègba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zomadonou est le premier des Tohossou, vodun lié à la dynastie d’Abomey et honoré jusque dans le Brésil, à la Casa das Minas de São Luís.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/en/tohossou/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "La forêt sacrée de Kpassè, à Ouidah, porte le nom de quel personnage selon la tradition ?",
+      "options": [
+        "Le premier roi du Danxomè",
+        "Un guerrier de la Route des Esclaves",
+        "Le fondateur du royaume d’Ouidah",
+        "Le premier prêtre du temple des pythons"
+      ],
+      "correctIndex": 2,
+      "explanation": "La forêt de Kpassè porte le nom de Kpassè, fondateur du royaume d’Ouidah, réputé avoir disparu pour réapparaître dans un iroko.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/lieux/foret-sacree-de-kpasse/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Depuis quel événement de 1993 la forêt de Kpassè est-elle devenue un lieu ouvert à toute la ville d’Ouidah ?",
+      "options": [
+        "La conférence nationale de 1990",
+        "L’indépendance du Bénin en 1960",
+        "La construction de la Porte du non-retour",
+        "Le festival Ouidah 92"
+      ],
+      "correctIndex": 3,
+      "explanation": "C’est pendant le festival Ouidah 92, tenu en février 1993, que la forêt, jusque-là lieu d’une seule lignée, est devenue un site où se retrouve toute la ville.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/lieux/foret-sacree-de-kpasse/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "En quel mois et année le festival international des arts et cultures vodun Ouidah 92 s’est-il tenu ?",
+      "options": [
+        "Février 1993",
+        "Décembre 1992",
+        "Janvier 1994",
+        "Mai 1991"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ouidah 92 s’est tenu à Ouidah du 8 au 18 février 1993 : reporté, le festival a gardé son nom d’origine évoquant 1992.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/histoire/ouidah-92/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Quel président béninois a eu l’initiative du festival Ouidah 92 ?",
+      "options": [
+        "Mathieu Kérékou",
+        "Nicéphore Soglo",
+        "Hubert Maga",
+        "Thomas Boni Yayi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le festival Ouidah 92 a été voulu par le président Nicéphore Soglo, organisé avec l’appui de l’UNESCO.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://vodunbenin.org/histoire/ouidah-92/"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Depuis la loi n° 2024-32, quelle est la date de la fête annuelle des religions traditionnelles au Bénin ?",
+      "options": [
+        "Le 10 janvier",
+        "Le 15 octobre",
+        "Le deuxième vendredi de janvier",
+        "Le dernier vendredi de décembre"
+      ],
+      "correctIndex": 2,
+      "explanation": "La loi n° 2024-32 du 2 septembre 2024 place la fête au deuxième vendredi de janvier, ce jour et le jeudi qui le précède étant chômés et payés.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://racinesspirituelles.org/encyclopedie/religions-africaines/fete-des-religions-endogenes-du-10-janvier"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Quel nom officiel la fête nationale des religions traditionnelles du Bénin porte-t-elle depuis 2024 ?",
+      "options": [
+        "La Fête des esclaves",
+        "Le Festival des religions endogènes",
+        "Les Journées du patrimoine",
+        "Vodun Days"
+      ],
+      "correctIndex": 3,
+      "explanation": "Depuis janvier 2024, la fête porte officiellement le nom de « Vodun Days », entourée d’un festival à Ouidah et sur les plages de Grand-Popo.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://racinesspirituelles.org/encyclopedie/religions-africaines/fete-des-religions-endogenes-du-10-janvier"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "En quelle année et en quel mois le Comité des rites Vodun du Bénin a-t-il été créé par décret présidentiel ?",
+      "options": [
+        "Septembre 2023",
+        "Mars 2021",
+        "Janvier 2024",
+        "Juin 2019"
+      ],
+      "correctIndex": 0,
+      "explanation": "Le Comité des rites Vodun du Bénin a été créé par décret présidentiel en septembre 2023, placé sous la direction du professeur Mahougnon Kakpo.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://lanouvelletribune.info/2025/10/benin-le-comite-des-rites-vodun-lance-la-labellisation-des-pratiques-spirituelles"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Avec quel pays le Bénin porte-t-il devant l’UNESCO le dossier « Vodun : rituels, pratiques sociales et art de vie » ?",
+      "options": [
+        "Le Togo",
+        "Haïti",
+        "Le Nigeria",
+        "Le Brésil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le Bénin porte avec Haïti ce dossier binational de patrimoine culturel immatériel, visé pour le cycle 2028 de la Liste représentative.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.gouv.bj/article/3776/patrimoine-culturel-immateriel-benin-intensifie-plaidoyer-reconnaissance-internationale-gaani-vodun"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Où se trouve la Casa das Minas, temple afro-brésilien dédié aux voduns ?",
+      "options": [
+        "Salvador, en Bahia",
+        "Recife, au Pernambuc",
+        "São Luís, au Maranhão",
+        "Rio de Janeiro"
+      ],
+      "correctIndex": 2,
+      "explanation": "La Casa das Minas, à São Luís dans le Maranhão, a été fondée par des esclaves originaires du Bénin, locuteurs de la langue fon.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://museuafro.ufma.br/?p=5794"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Quelle reconnaissance patrimoine la Casa das Minas obtient-elle au Brésil en 2002 ?",
+      "options": [
+        "Le premier temple inscrit au Livro de Tombo",
+        "Le deuxième temple inscrit au Livro de Tombo",
+        "Le classement par l’UNESCO au patrimoine mondial",
+        "Le troisième terreiro inscrit au Livro de Tombo de l’IPHAN"
+      ],
+      "correctIndex": 3,
+      "explanation": "Inscrite en 2002 au Livro de Tombo de l’IPHAN, la Casa das Minas est le troisième terreiro brésilien porté sur ce registre du patrimoine.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://museuafro.ufma.br/?p=5794"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Combien de signes, appelés « Du », comporte le système divinatoire du Fâ ?",
+      "options": [
+        "64",
+        "128",
+        "256",
+        "4096"
+      ],
+      "correctIndex": 2,
+      "explanation": "Les deux branches du chapelet du Fâ donnent 16 × 16, soit 256 signes (« Du ») : 16 figures doubles et 240 autres combinaisons.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.afrik.com/benin-a-la-decouverte-de-ifa-l-art-divinatoire-du-golfe-de-guinee"
+    },
+    {
+      "category": "benin_vodoun",
+      "text": "Chez les Yoruba, l’art divinatoire des Fon connu sous le nom de Fâ porte quel nom ?",
+      "options": [
+        "Odù",
+        "Ifâ",
+        "Orúnlá",
+        "Gèlèdé"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le Fâ des Fon est le même art divinatoire que l’Ifâ des Yoruba : « Ifâ en Yoruba ou simplement le Fâ en Fon ».",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.afrik.com/benin-a-la-decouverte-de-ifa-l-art-divinatoire-du-golfe-de-guinee"
+    }
+  ]
+}

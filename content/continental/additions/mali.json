@@ -1,0 +1,277 @@
+{
+  "countryId": "mali",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année l’Empire du Mali a-t-il été fondé ?",
+      "options": [
+        "1180",
+        "1235",
+        "1300",
+        "1324"
+      ],
+      "correctIndex": 1,
+      "explanation": "L’Empire du Mali a été fondé en 1235 par le roi Sundiata, après sa victoire sur Sumanguru Kanté.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://sahistory.org.za/article/empire-mali-1230-1600"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "Qui a fondé l’Empire du Mali ?",
+      "options": [
+        "Mansa Musa",
+        "Sumanguru Kanté",
+        "Sakura",
+        "Soundiata Keïta"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sundiata (ou Soundiata) Keïta a fondé l’Empire du Mali en 1235 ; il en devint le premier mansa.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://sahistory.org.za/article/empire-mali-1230-1600"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année Mansa Musa est-il devenu mansa de l’Empire du Mali ?",
+      "options": [
+        "1312",
+        "1324",
+        "1337",
+        "1300"
+      ],
+      "correctIndex": 0,
+      "explanation": "Musa Keita est devenu Mansa Musa en 1312, après que son prédécesseur ne revint pas de son voyage vers l’Atlantique ; il a régné jusqu’en 1337.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/bitesize/articles/zjch6g8"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année la mosquée Djingareyber de Tombouctou a-t-elle été achevée selon l’inscription au-dessus de sa porte principale ?",
+      "options": [
+        "1324",
+        "1327",
+        "1337",
+        "1352"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bâtie par Kankou Moussa de retour de son pèlerinage en 1325, la mosquée porte l’inscription datée de 1327 relevée par l’explorateur Heinrich Barth.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://artsandculture.google.com/story/djinguereber-mosque/_wWBhTCQ8P9hPg?hl=fr"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "Combien de temps l’économie égyptienne a-t-elle mis à se remettre après les dépenses d’or de Mansa Musa ?",
+      "options": [
+        "5 ans",
+        "8 ans",
+        "12 ans",
+        "20 ans"
+      ],
+      "correctIndex": 2,
+      "explanation": "Les dépenses et dons d’or de Mansa Musa ont fait chuter la valeur de l’or : il a fallu 12 ans à l’économie égyptienne pour s’en remettre.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/bitesize/articles/zjch6g8"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année Ibn Battuta a-t-il voyagé à travers l’empire du Mali ?",
+      "options": [
+        "1298",
+        "1325",
+        "1375",
+        "1352"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ibn Battuta a traversé le Sahara et l’empire du Mali en 1352-1353, rapportant ensuite son voyage dans ses récits.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.larousse.fr/encyclopedie/personnage/Abu_Abd_Allah_Muhammad_ibn_Abd_Allah_Ibn_Battuta/124641"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année le savant Ahmed Baba de Tombouctou est-il mort ?",
+      "options": [
+        "1627",
+        "1556",
+        "1632",
+        "1591"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ahmed Baba, né en 1556, est un grand savant de Tombouctou mort en 1627 après son exil au Maroc.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "http://www.dw.com/fr/ahmed-baba-le-savant-de-tombouctou/a-42769831"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "Quelle est, selon l’UNESCO, la plus grande structure en terre du monde ?",
+      "options": [
+        "La mosquée Djingareyber de Tombouctou",
+        "La grande mosquée de Djenné",
+        "La grande mosquée de Sankoré",
+        "La cité ancienne de Djenné"
+      ],
+      "correctIndex": 1,
+      "explanation": "L’UNESCO présente la mosquée de Djenné comme la plus grande structure en terre (earthen structure) du monde.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/urban-heritage-atlas/djenne"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année la grande mosquée de Djenné a-t-elle été reconstruite ?",
+      "options": [
+        "1905",
+        "1906",
+        "1907",
+        "1910"
+      ],
+      "correctIndex": 2,
+      "explanation": "La grande mosquée de Djenné, en banco, a été reconstruite en 1907.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/urban-heritage-atlas/djenne"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année Samory Touré a-t-il été capturé par les Français ?",
+      "options": [
+        "1891",
+        "1896",
+        "1897",
+        "1898"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le 29 septembre 1898, Samory Touré est capturé par le capitaine Gouraud, mettant fin à sa longue résistance.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.herodote.net/histoire/evenement.php?jour=18980929&ID_dossier=134"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "Où Samory Touré est-il mort en 1900 ?",
+      "options": [
+        "Au Gabon",
+        "À Kankan",
+        "À Kong",
+        "À Ségou"
+      ],
+      "correctIndex": 0,
+      "explanation": "Déporté au Gabon, Samory Touré y meurt le 2 juin 1900 ; ses cendres ont été rapatriées en 1968.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.herodote.net/histoire/evenement.php?jour=18980929&ID_dossier=134"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année Samory Touré a-t-il conclu un traité de paix et de commerce avec les Français ?",
+      "options": [
+        "1885",
+        "1886",
+        "1887",
+        "1891"
+      ],
+      "correctIndex": 1,
+      "explanation": "Le 28 mars 1886, un traité de paix et de commerce reconnaît l’autorité de Samory Touré sur un vaste royaume.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.herodote.net/histoire/evenement.php?jour=18980929&ID_dossier=134"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année la conférence de Berlin s’est-elle ouverte ?",
+      "options": [
+        "1882",
+        "1883",
+        "1884",
+        "1885"
+      ],
+      "correctIndex": 2,
+      "explanation": "La conférence de Berlin s’est tenue du 15 novembre 1884 au 26 février 1885, pour régler le partage de l’Afrique entre puissances européennes.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.larousse.fr/encyclopedie/divers/conférence_de_Berlin/108516"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année le gouvernement français a-t-il ordonné d’arrêter la colonne Voulet-Chanoine ?",
+      "options": [
+        "1897",
+        "1898",
+        "1900",
+        "1899"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le 20 avril 1899, le gouvernement donne l’ordre d’interrompre la colonne Voulet-Chanoine, accusée d’atrocités en route vers le lac Tchad.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.herodote.net/histoire/evenement.php?jour=18990420"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année les principes constitutionnels de la Fédération du Mali ont-ils été adoptés ?",
+      "options": [
+        "1959",
+        "1958",
+        "1960",
+        "1957"
+      ],
+      "correctIndex": 0,
+      "explanation": "Le 17 janvier 1959, quarante-quatre délégués adoptent les principes constitutionnels menant à la création de la Fédération du Mali.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://fresques.ina.fr/independances/fiche-media/Indepe00101/la-federation-du-mali-un-projet-politique-original.html"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "Dans quelle nuit le Sénégal a-t-il proclamé son indépendance en quittant la Fédération du Mali ?",
+      "options": [
+        "Du 15 au 16 août 1960",
+        "Du 17 au 18 août 1960",
+        "Du 3 au 4 août 1960",
+        "Du 20 au 21 août 1960"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le Sénégal proclame son indépendance dans la nuit du 20 août 1960, peu après la rupture de la Fédération du Mali.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.com/afrique/articles/cr5q0r58zv9o"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année Modibo Keïta, premier président du Mali, est-il décédé ?",
+      "options": [
+        "1968",
+        "1975",
+        "1977",
+        "1971"
+      ],
+      "correctIndex": 2,
+      "explanation": "Modibo Keïta, premier président du Mali, est décédé le 16 mai 1977, huit ans après avoir été renversé.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://koulouba.ml/la-presidence/histoire-symboles/les-anciens-presidents-de-la-republique/modibo-keita"
+    },
+    {
+      "category": "mali_histoire",
+      "text": "En quelle année la loi-cadre Defferre a-t-elle été adoptée par le Parlement français ?",
+      "options": [
+        "1954",
+        "1955",
+        "1960",
+        "1956"
+      ],
+      "correctIndex": 3,
+      "explanation": "La loi-cadre n° 56-619, dite loi-cadre Defferre, a été adoptée par le Parlement le 23 juin 1956.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://fresques.ina.fr/independances/fiche-media/Indepe00120/la-loi-cadre-defferre-de-1956.html"
+    }
+  ]
+}

@@ -10,3 +10,7 @@ dist/
 # Continental publication reports (local)
 continental-local.json
 continental-audit*.json
+continental-import*.json
+continental-check*.json
+continental-alignement*.json
+.continental-import-state.json

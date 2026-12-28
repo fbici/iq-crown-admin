@@ -1,0 +1,124 @@
+{
+  "countryId": "kiribati",
+  "continentId": "oceania",
+  "status": "fiche",
+  "country": {
+    "id": "kiribati",
+    "name": "Kiribati",
+    "countryCode": "KI",
+    "continentId": "oceania",
+    "capital": null,
+    "enabled": true,
+    "flagEmoji": "🇰🇮",
+    "color": 4294938368,
+    "categoryIds": [
+      "kiribati_histoire",
+      "kiribati_culture",
+      "kiribati_gastronomie",
+      "kiribati_sport",
+      "kiribati_personnalites",
+      "kiribati_musique",
+      "kiribati_atolls",
+      "kiribati_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "kiribati_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Kiribati",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_culture",
+      "name": "Culture",
+      "description": "Culture · Kiribati",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Kiribati",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_sport",
+      "name": "Sport",
+      "description": "Sport · Kiribati",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Kiribati",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_musique",
+      "name": "Musique",
+      "description": "Musique · Kiribati",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_atolls",
+      "name": "Atolls",
+      "description": "Atolls · Kiribati",
+      "color": 4278238420,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    },
+    {
+      "id": "kiribati_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Kiribati",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "kiribati"
+      ]
+    }
+  ],
+  "questions": []
+}

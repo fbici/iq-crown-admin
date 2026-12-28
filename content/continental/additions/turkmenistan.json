@@ -1,0 +1,124 @@
+{
+  "countryId": "turkmenistan",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "turkmenistan",
+    "name": "Turkménistan",
+    "countryCode": "TM",
+    "continentId": "asia",
+    "capital": "Achgabat",
+    "enabled": true,
+    "flagEmoji": "🇹🇲",
+    "color": 4283215696,
+    "categoryIds": [
+      "turkmenistan_histoire",
+      "turkmenistan_culture",
+      "turkmenistan_gastronomie",
+      "turkmenistan_sport",
+      "turkmenistan_personnalites",
+      "turkmenistan_musique",
+      "turkmenistan_nature",
+      "turkmenistan_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "turkmenistan_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Turkménistan",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_culture",
+      "name": "Culture",
+      "description": "Culture · Turkménistan",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Turkménistan",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_sport",
+      "name": "Sport",
+      "description": "Sport · Turkménistan",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Turkménistan",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_musique",
+      "name": "Musique",
+      "description": "Musique · Turkménistan",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_nature",
+      "name": "Nature",
+      "description": "Nature · Turkménistan",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    },
+    {
+      "id": "turkmenistan_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Turkménistan",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "turkmenistan"
+      ]
+    }
+  ],
+  "questions": []
+}

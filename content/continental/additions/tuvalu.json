@@ -1,0 +1,124 @@
+{
+  "countryId": "tuvalu",
+  "continentId": "oceania",
+  "status": "fiche",
+  "country": {
+    "id": "tuvalu",
+    "name": "Tuvalu",
+    "countryCode": "TV",
+    "continentId": "oceania",
+    "capital": null,
+    "enabled": true,
+    "flagEmoji": "🇹🇻",
+    "color": 4281236786,
+    "categoryIds": [
+      "tuvalu_histoire",
+      "tuvalu_culture",
+      "tuvalu_gastronomie",
+      "tuvalu_sport",
+      "tuvalu_personnalites",
+      "tuvalu_musique",
+      "tuvalu_atolls",
+      "tuvalu_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "tuvalu_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Tuvalu",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_culture",
+      "name": "Culture",
+      "description": "Culture · Tuvalu",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Tuvalu",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_sport",
+      "name": "Sport",
+      "description": "Sport · Tuvalu",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Tuvalu",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_musique",
+      "name": "Musique",
+      "description": "Musique · Tuvalu",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_atolls",
+      "name": "Atolls",
+      "description": "Atolls · Tuvalu",
+      "color": 4278238420,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    },
+    {
+      "id": "tuvalu_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Tuvalu",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "tuvalu"
+      ]
+    }
+  ],
+  "questions": []
+}

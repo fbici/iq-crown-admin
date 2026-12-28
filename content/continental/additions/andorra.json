@@ -1,0 +1,124 @@
+{
+  "countryId": "andorra",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "andorra",
+    "name": "Andorre",
+    "countryCode": "AD",
+    "continentId": "europe",
+    "capital": "Andorre-la-Vieille",
+    "enabled": true,
+    "flagEmoji": "🇦🇩",
+    "color": 4278238420,
+    "categoryIds": [
+      "andorra_histoire",
+      "andorra_culture",
+      "andorra_gastronomie",
+      "andorra_sport",
+      "andorra_personnalites",
+      "andorra_musique",
+      "andorra_nature",
+      "andorra_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "andorra_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Andorre",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_culture",
+      "name": "Culture",
+      "description": "Culture · Andorre",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Andorre",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_sport",
+      "name": "Sport",
+      "description": "Sport · Andorre",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Andorre",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_musique",
+      "name": "Musique",
+      "description": "Musique · Andorre",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_nature",
+      "name": "Nature",
+      "description": "Nature · Andorre",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    },
+    {
+      "id": "andorra_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Andorre",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "andorra"
+      ]
+    }
+  ],
+  "questions": []
+}

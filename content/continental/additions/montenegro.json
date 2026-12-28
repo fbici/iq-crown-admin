@@ -1,0 +1,124 @@
+{
+  "countryId": "montenegro",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "montenegro",
+    "name": "Monténégro",
+    "countryCode": "ME",
+    "continentId": "europe",
+    "capital": "Podgorica",
+    "enabled": true,
+    "flagEmoji": "🇲🇪",
+    "color": 4294956800,
+    "categoryIds": [
+      "montenegro_histoire",
+      "montenegro_culture",
+      "montenegro_gastronomie",
+      "montenegro_sport",
+      "montenegro_personnalites",
+      "montenegro_musique",
+      "montenegro_nature",
+      "montenegro_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "montenegro_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Monténégro",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_culture",
+      "name": "Culture",
+      "description": "Culture · Monténégro",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Monténégro",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_sport",
+      "name": "Sport",
+      "description": "Sport · Monténégro",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Monténégro",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_musique",
+      "name": "Musique",
+      "description": "Musique · Monténégro",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_nature",
+      "name": "Nature",
+      "description": "Nature · Monténégro",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    },
+    {
+      "id": "montenegro_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Monténégro",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "montenegro"
+      ]
+    }
+  ],
+  "questions": []
+}

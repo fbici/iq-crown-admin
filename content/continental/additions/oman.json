@@ -1,0 +1,124 @@
+{
+  "countryId": "oman",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "oman",
+    "name": "Oman",
+    "countryCode": "OM",
+    "continentId": "asia",
+    "capital": "Mascate",
+    "enabled": true,
+    "flagEmoji": "🇴🇲",
+    "color": 4288423856,
+    "categoryIds": [
+      "oman_histoire",
+      "oman_culture",
+      "oman_gastronomie",
+      "oman_sport",
+      "oman_personnalites",
+      "oman_musique",
+      "oman_nature",
+      "oman_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "oman_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Oman",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_culture",
+      "name": "Culture",
+      "description": "Culture · Oman",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Oman",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_sport",
+      "name": "Sport",
+      "description": "Sport · Oman",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Oman",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_musique",
+      "name": "Musique",
+      "description": "Musique · Oman",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_nature",
+      "name": "Nature",
+      "description": "Nature · Oman",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    },
+    {
+      "id": "oman_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Oman",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "oman"
+      ]
+    }
+  ],
+  "questions": []
+}

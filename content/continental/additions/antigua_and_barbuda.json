@@ -1,0 +1,124 @@
+{
+  "countryId": "antigua_and_barbuda",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "antigua_and_barbuda",
+    "name": "Antigua-et-Barbuda",
+    "countryCode": "AG",
+    "continentId": "north_america",
+    "capital": "Saint John's",
+    "enabled": true,
+    "flagEmoji": "🇦🇬",
+    "color": 4294938368,
+    "categoryIds": [
+      "antigua_and_barbuda_histoire",
+      "antigua_and_barbuda_culture",
+      "antigua_and_barbuda_gastronomie",
+      "antigua_and_barbuda_sport",
+      "antigua_and_barbuda_personnalites",
+      "antigua_and_barbuda_musique",
+      "antigua_and_barbuda_nature",
+      "antigua_and_barbuda_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "antigua_and_barbuda_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Antigua-et-Barbuda",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_culture",
+      "name": "Culture",
+      "description": "Culture · Antigua-et-Barbuda",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Antigua-et-Barbuda",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_sport",
+      "name": "Sport",
+      "description": "Sport · Antigua-et-Barbuda",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Antigua-et-Barbuda",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_musique",
+      "name": "Musique",
+      "description": "Musique · Antigua-et-Barbuda",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_nature",
+      "name": "Nature",
+      "description": "Nature · Antigua-et-Barbuda",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    },
+    {
+      "id": "antigua_and_barbuda_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Antigua-et-Barbuda",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "antigua_and_barbuda"
+      ]
+    }
+  ],
+  "questions": []
+}

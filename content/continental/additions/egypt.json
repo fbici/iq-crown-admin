@@ -1,0 +1,187 @@
+{
+  "countryId": "egypt",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "egypt_pharaons",
+      "text": "Quel roi est associé à l'unification de la Haute et de la Basse Égypte vers 3100 av. J.-C., comme l'atteste la célèbre palette portant son nom ?",
+      "options": ["Djoser", "Sésostris III", "Narmer", "Pépi II"],
+      "correctIndex": 2,
+      "explanation": "La palette de Narmer, datée d'environ 3100 av. J.-C., est l'un des plus anciens documents hiéroglyphiques : elle montre le roi Narmer réunir les deux couronnes de la Haute et de la Basse Égypte.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/collections/narmer-palette-1"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Quel document, découvert en 1799 à Rosette, a constitué la clé du déchiffrement des hiéroglyphes ?",
+      "options": ["La Pierre de Rosette", "Le papyrus d'Ani", "La stèle de la famine", "Le livre des morts d'Hunefer"],
+      "correctIndex": 0,
+      "explanation": "Découverte à Rosette en juillet 1799, cette stèle porte le même décret en hiéroglyphes, en démotique et en grec : la comparaison des trois écritures a permis de déchiffrer les hiéroglyphes.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "En quelle bataille navale du 2 septembre 31 av. J.-C. furent vaincues les flottes de Marc Antoine et de Cléopâtre ?",
+      "options": ["Salamine", "Dyrrachium", "Philippes", "Actium"],
+      "correctIndex": 3,
+      "explanation": "À Actium, la flotte d'Octavien, commandée par Agrippa, écrasa celles de Marc Antoine et de Cléopâtre : la défaite ouvrit la conquête romaine de l'Égypte.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Actium"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Quel dieu égyptien, représenté à tête de chacal, présidait à l'embaumement des morts ?",
+      "options": ["Horus", "Anubis", "Seth", "Khonsou"],
+      "correctIndex": 1,
+      "explanation": "Anubis, dieu de l'embaumement, est représenté en chien ou en chacal noir : il veille sur la momie et accompagne le défunt vers l'au-delà.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.globalegyptianmuseum.org/glossary.aspx?id=67"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Qui fut la dernière souveraine de la dynastie ptolémaïque d'Égypte, régnant de 51 à 30 av. J.-C. ?",
+      "options": ["Arsinoé IV", "Cléopâtre VII", "Bérénice IV", "Cléopâtre V"],
+      "correctIndex": 1,
+      "explanation": "Cléopâtre VII (51–30 av. J.-C.) fut la dernière reine de la dynastie ptolémaïque : après sa mort, l'Égypte devint une province de l'Empire romain.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/cleopatravii.html"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Combien de vases canopiques accompagnaient traditionnellement une momie pour conserver ses organes ?",
+      "options": ["Trois", "Quatre", "Six", "Huit"],
+      "correctIndex": 2,
+      "explanation": "Les quatre organes les plus importants étaient conservés dans quatre vases canopiques, placés sous la protection des quatre fils d'Horus.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/collections/canopic-jars-8"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Quel pharaon de la IIIe dynastie a fait bâtir la pyramide à degrés de Saqqare, la première pyramide d'Égypte ?",
+      "options": ["Djoser", "Khéops", "Sneferou", "Menkaourê"],
+      "correctIndex": 0,
+      "explanation": "La pyramide à degrés de Djoser (c. 2667–2648 av. J.-C.), à Saqqare, est la toute première pyramide construite par les Égyptiens ; elle fut conçue par l'architecte Imhotep.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Quel pharaon est traditionnellement crédité de la sculpture du grand Sphinx de Gizeh ?",
+      "options": ["Khéops", "Khéphren", "Djédêfro", "Menkaourê"],
+      "correctIndex": 1,
+      "explanation": "Les indices archéologiques, notamment le temple de la vallée voisin et les traits du visage, indiquent que le Sphinx a été taillé sous le règne de Khéphren, bâtisseur de la deuxième pyramide de Gizeh.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/monuments/the-great-sphinx"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Combien de colonnes compte la grande salle hypostyle du temple d'Amon-Rê à Karnak ?",
+      "options": ["100", "122", "148", "134"],
+      "correctIndex": 3,
+      "explanation": "La grande salle hypostyle de Karnak est une forêt de 134 colonnes, dont douze colonnes centrales culminent à 21 mètres de haut.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/archaeological-sites/karnak"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Quelle reine a organisé une expédition vers le pays de Punt, racontée en bas-reliefs dans son temple de Deir el-Bahari ?",
+      "options": ["Hatchepsout", "Néfertiti", "Tiy", "Cléopâtre VII"],
+      "correctIndex": 0,
+      "explanation": "Les reliefs du grand portique de Deir el-Bahari dépeignent l'expédition de Hatchepsout au pays de Punt, avec ses richesses, ses arbres à encens et ses animaux exotiques.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/monuments/hatshepsut-temple"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Quel nom portait la capitale éphémère fondée par Akhénaton au milieu du XIVe siècle av. J.-C., sur le site aujourd'hui appelé Amarna ?",
+      "options": ["Thèbes", "Memphis", "Akhetaton", "Pi-Ramesses"],
+      "correctIndex": 2,
+      "explanation": "Akhénaton appela sa nouvelle résidence Akhetaton, c'est-à-dire « l'horizon d'Aton » : bâtie en toute hâte, la ville fut abandonnée peu après sa mort.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.amarnaproject.com/about-amarna"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "En quelle année Jean-François Champollion a-t-il annoncé le déchiffrement des hiéroglyphes devant l'Académie des inscriptions et belles-lettres ?",
+      "options": ["1799", "1822", "1824", "1802"],
+      "correctIndex": 1,
+      "explanation": "Le 27 septembre 1822, Champollion présente à l'Académie des inscriptions et belles-lettres le déchiffrement des hiéroglyphes, publié dans sa Lettre à M. Dacier.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.archives-nationales.culture.gouv.fr/archives-la-loupe/les-archives-de-champollion-un-voyage-au-coeur-de-legyptologie"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Combien de jours comptait l'année du calendrier civil égyptien ?",
+      "options": ["365", "354", "360", "384"],
+      "correctIndex": 0,
+      "explanation": "Le calendrier civil égyptien comptait 12 mois de 30 jours, soit 360 jours, plus 5 jours épagoménaux ajoutés en fin d'année : 365 jours au total, sans année bissextile.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.globalegyptianmuseum.org/glossary.aspx?id=148"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Combien d'objets Howard Carter a-t-il inventoriés dans la tombe de Toutankhamon ?",
+      "options": ["1 200", "2 500", "3 750", "5 398"],
+      "correctIndex": 3,
+      "explanation": "L'équipe de Carter numérotala de 1 à 5 398 les objets de la tombe KV62, retrouvée quasi intacte en 1922 : l'inventaire complet a pris environ dix ans.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.griffith.ox.ac.uk/gri/4tutnumber.html"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Combien de temps a régné Ramsès II, selon les documents antiques ?",
+      "options": ["42 ans", "66 ans", "90 ans", "58 ans"],
+      "correctIndex": 1,
+      "explanation": "Les sources antiques, dont Manéthon, donnent à Ramsès II un règne d'environ 66 ans (1279–1213 av. J.-C.), le plus long règne enregistré pour un pharaon.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://en.wikipedia.org/wiki/Ramesses_II"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "En quelle année a été gravé le dernier texte hiéroglyphique connu, sur la porte d'Hadrian à Philae ?",
+      "options": ["100 apr. J.-C.", "300 apr. J.-C.", "394 apr. J.-C.", "452 apr. J.-C."],
+      "correctIndex": 2,
+      "explanation": "Le graffito d'Esmet-Akhom, gravé sur la porte d'Hadrian à Philae le 24 août 394 apr. J.-C., est la dernière inscription hiéroglyphique connue et datée.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.guinnessworldrecords.com/world-records/89545-last-hieroglyph"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Où vivaient les ouvriers qui ont bâti les grandes pyramides de Gizeh, à environ 400 mètres au sud du Sphinx ?",
+      "options": ["La ville des pyramides de Heit el-Ghurab", "Le village d'ouvriers de Deir el-Médina", "La résidence royale de Pi-Ramesses", "Le quartier des artisans de Tanis"],
+      "correctIndex": 0,
+      "explanation": "Fouillée depuis 1988 par l'AERA, la cité de Heit el-Ghurab, au sud du Sphinx, abritait travailleurs, artisans et administrateurs des chantiers des grandes pyramides de Gizeh.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://aeraweb.org/projects/lost-city"
+    },
+    {
+      "category": "egypt_pharaons",
+      "text": "Pourquoi la pyramide de Dahshur est-elle surnommée « pyramide rhombique » (bent pyramid) ?",
+      "options": ["Elle est entièrement taillée dans le granit rose", "Elle fut la tombe de Hatchepsout", "Elle a été creusée dans le roc, sans construction", "Son angle d'inclinaison a dû être réduit en cours de construction"],
+      "correctIndex": 3,
+      "explanation": "Bâtie par Sneferou, cette pyramide a débuté avec un angle de 55°, puis l'inclinaison a été ramenée à 43° en cours de travaux par faute de stabilité : d'où sa forme « pliée ».",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid"
+    }
+  ]
+}

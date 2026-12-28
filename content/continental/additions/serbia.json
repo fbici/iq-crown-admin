@@ -1,0 +1,124 @@
+{
+  "countryId": "serbia",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "serbia",
+    "name": "Serbie",
+    "countryCode": "RS",
+    "continentId": "europe",
+    "capital": "Belgrade",
+    "enabled": true,
+    "flagEmoji": "🇷🇸",
+    "color": 4293212469,
+    "categoryIds": [
+      "serbia_histoire",
+      "serbia_culture",
+      "serbia_gastronomie",
+      "serbia_sport",
+      "serbia_personnalites",
+      "serbia_musique",
+      "serbia_nature",
+      "serbia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "serbia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Serbie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_culture",
+      "name": "Culture",
+      "description": "Culture · Serbie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Serbie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_sport",
+      "name": "Sport",
+      "description": "Sport · Serbie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Serbie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_musique",
+      "name": "Musique",
+      "description": "Musique · Serbie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_nature",
+      "name": "Nature",
+      "description": "Nature · Serbie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    },
+    {
+      "id": "serbia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Serbie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "serbia"
+      ]
+    }
+  ],
+  "questions": []
+}

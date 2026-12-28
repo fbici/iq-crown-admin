@@ -1,0 +1,124 @@
+{
+  "countryId": "san_marino",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "san_marino",
+    "name": "Saint-Marin",
+    "countryCode": "SM",
+    "continentId": "europe",
+    "capital": "Saint-Marin",
+    "enabled": true,
+    "flagEmoji": "🇸🇲",
+    "color": 4294938368,
+    "categoryIds": [
+      "san_marino_histoire",
+      "san_marino_culture",
+      "san_marino_gastronomie",
+      "san_marino_sport",
+      "san_marino_personnalites",
+      "san_marino_musique",
+      "san_marino_nature",
+      "san_marino_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "san_marino_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Saint-Marin",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_culture",
+      "name": "Culture",
+      "description": "Culture · Saint-Marin",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Saint-Marin",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_sport",
+      "name": "Sport",
+      "description": "Sport · Saint-Marin",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Saint-Marin",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_musique",
+      "name": "Musique",
+      "description": "Musique · Saint-Marin",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_nature",
+      "name": "Nature",
+      "description": "Nature · Saint-Marin",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    },
+    {
+      "id": "san_marino_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Saint-Marin",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "san_marino"
+      ]
+    }
+  ],
+  "questions": []
+}

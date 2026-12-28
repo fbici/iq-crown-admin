@@ -1,0 +1,124 @@
+{
+  "countryId": "malta",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "malta",
+    "name": "Malte",
+    "countryCode": "MT",
+    "continentId": "europe",
+    "capital": "La Valette",
+    "enabled": true,
+    "flagEmoji": "🇲🇹",
+    "color": 4278238420,
+    "categoryIds": [
+      "malta_histoire",
+      "malta_culture",
+      "malta_gastronomie",
+      "malta_sport",
+      "malta_personnalites",
+      "malta_musique",
+      "malta_nature",
+      "malta_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "malta_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Malte",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_culture",
+      "name": "Culture",
+      "description": "Culture · Malte",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Malte",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_sport",
+      "name": "Sport",
+      "description": "Sport · Malte",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Malte",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_musique",
+      "name": "Musique",
+      "description": "Musique · Malte",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_nature",
+      "name": "Nature",
+      "description": "Nature · Malte",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    },
+    {
+      "id": "malta_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Malte",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "malta"
+      ]
+    }
+  ],
+  "questions": []
+}

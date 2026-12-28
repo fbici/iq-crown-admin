@@ -1,0 +1,124 @@
+{
+  "countryId": "brunei",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "brunei",
+    "name": "Brunei",
+    "countryCode": "BN",
+    "continentId": "asia",
+    "capital": "Bandar Seri Begawan",
+    "enabled": true,
+    "flagEmoji": "🇧🇳",
+    "color": 4294956800,
+    "categoryIds": [
+      "brunei_histoire",
+      "brunei_culture",
+      "brunei_gastronomie",
+      "brunei_sport",
+      "brunei_personnalites",
+      "brunei_musique",
+      "brunei_nature",
+      "brunei_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "brunei_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Brunei",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_culture",
+      "name": "Culture",
+      "description": "Culture · Brunei",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Brunei",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_sport",
+      "name": "Sport",
+      "description": "Sport · Brunei",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Brunei",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_musique",
+      "name": "Musique",
+      "description": "Musique · Brunei",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_nature",
+      "name": "Nature",
+      "description": "Nature · Brunei",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    },
+    {
+      "id": "brunei_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Brunei",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "brunei"
+      ]
+    }
+  ],
+  "questions": []
+}

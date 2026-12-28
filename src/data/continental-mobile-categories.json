@@ -1,0 +1,1327 @@
+{
+ "_source": "iq_arena/lib/models/country_model.dart (ContinentalCategories.categoriesByCountry)",
+ "_note": "Copie de référence en lecture seule pour l administration ; le dépôt Flutter n est pas modifié.",
+ "categories": {
+  "algeria": [
+   "algeria_histoire",
+   "algeria_geographie",
+   "algeria_gastronomie",
+   "algeria_sport",
+   "algeria_musique",
+   "algeria_guerre",
+   "algeria_personnalites",
+   "algeria_culture"
+  ],
+  "egypt": [
+   "egypt_histoire",
+   "egypt_pharaons",
+   "egypt_culture",
+   "egypt_geographie",
+   "egypt_gastronomie",
+   "egypt_sport",
+   "egypt_personnalites",
+   "egypt_sciences"
+  ],
+  "libya": [
+   "libya_histoire",
+   "libya_gastronomie",
+   "libya_sport",
+   "libya_sahara",
+   "libya_personnalites",
+   "libya_culture",
+   "libya_geographie",
+   "libya_berbere"
+  ],
+  "morocco": [
+   "morocco_histoire",
+   "morocco_culture",
+   "morocco_gastronomie",
+   "morocco_geographie",
+   "morocco_sport",
+   "morocco_personnalites",
+   "morocco_art",
+   "morocco_musique"
+  ],
+  "sudan": [
+   "sudan_histoire",
+   "sudan_nubie",
+   "sudan_gastronomie",
+   "sudan_sport",
+   "sudan_personnalites",
+   "sudan_culture",
+   "sudan_geographie",
+   "sudan_musique"
+  ],
+  "tunisia": [
+   "tunisia_histoire",
+   "tunisia_carthage",
+   "tunisia_gastronomie",
+   "tunisia_sport",
+   "tunisia_personnalites",
+   "tunisia_culture",
+   "tunisia_medicina",
+   "tunisia_musique"
+  ],
+  "benin": [
+   "benin_histoire",
+   "benin_vodoun",
+   "benin_culture",
+   "benin_gastronomie",
+   "benin_sport",
+   "benin_personnalites",
+   "benin_dahomey",
+   "benin_musique"
+  ],
+  "burkina_faso": [
+   "burkina_faso_histoire",
+   "burkina_faso_culture",
+   "burkina_faso_gastronomie",
+   "burkina_faso_sport",
+   "burkina_faso_film",
+   "burkina_faso_personnalites",
+   "burkina_faso_musique",
+   "burkina_faso_langues"
+  ],
+  "cape_verde": [
+   "cape_verde_histoire",
+   "cape_verde_morna",
+   "cape_verde_culture",
+   "cape_verde_gastronomie",
+   "cape_verde_sport",
+   "cape_verde_personnalites",
+   "cape_verde_nature",
+   "cape_verde_iles"
+  ],
+  "ivory_coast": [
+   "ivory_coast_histoire",
+   "ivory_coast_culture",
+   "ivory_coast_gastronomie",
+   "ivory_coast_football",
+   "ivory_coast_personnalites",
+   "ivory_coast_musique",
+   "ivory_coast_cacao",
+   "ivory_coast_sport"
+  ],
+  "gambia": [
+   "gambia_histoire",
+   "gambia_culture",
+   "gambia_gastronomie",
+   "gambia_sport",
+   "gambia_geographie",
+   "gambia_personnalites",
+   "gambia_musique",
+   "gambia_rivieres"
+  ],
+  "ghana": [
+   "ghana_histoire",
+   "ghana_football",
+   "ghana_culture",
+   "ghana_gastronomie",
+   "ghana_personnalites",
+   "ghana_cacao",
+   "ghana_musique",
+   "ghana_sport"
+  ],
+  "guinea": [
+   "guinea_histoire",
+   "guinea_culture",
+   "guinea_gastronomie",
+   "guinea_sport",
+   "guinea_musique",
+   "guinea_personnalites",
+   "guinea_bauxite",
+   "guinea_langues"
+  ],
+  "guinea_bissau": [
+   "guinea_bissau_histoire",
+   "guinea_bissau_culture",
+   "guinea_bissau_gastronomie",
+   "guinea_bissau_sport",
+   "guinea_bissau_personnalites",
+   "guinea_bissau_musique",
+   "guinea_bissau_bijagos",
+   "guinea_bissau_nature"
+  ],
+  "liberia": [
+   "liberia_histoire",
+   "liberia_culture",
+   "liberia_gastronomie",
+   "liberia_sport",
+   "liberia_personnalites",
+   "liberia_musique",
+   "liberia_geographie",
+   "liberia_diamants"
+  ],
+  "mali": [
+   "mali_histoire",
+   "mali_langues",
+   "mali_gastronomie",
+   "mali_sport",
+   "mali_musique",
+   "mali_personnalites",
+   "mali_culture",
+   "mali_mande"
+  ],
+  "mauritania": [
+   "mauritania_histoire",
+   "mauritania_culture",
+   "mauritania_gastronomie",
+   "mauritania_sport",
+   "mauritania_sahara",
+   "mauritania_personnalites",
+   "mauritania_musique",
+   "mauritania_geographie"
+  ],
+  "niger": [
+   "niger_histoire",
+   "niger_culture",
+   "niger_gastronomie",
+   "niger_sport",
+   "niger_langues",
+   "niger_personnalites",
+   "niger_nature",
+   "niger_tuareg"
+  ],
+  "nigeria": [
+   "nigeria_histoire",
+   "nigeria_nollywood",
+   "nigeria_musique",
+   "nigeria_gastronomie",
+   "nigeria_sport",
+   "nigeria_personnalites",
+   "nigeria_culture",
+   "nigeria_langues"
+  ],
+  "senegal": [
+   "senegal_histoire",
+   "senegal_musique",
+   "senegal_gastronomie",
+   "senegal_sport",
+   "senegal_culture",
+   "senegal_personnalites",
+   "senegal_litterature",
+   "senegal_langues"
+  ],
+  "sierra_leone": [
+   "sierra_leone_histoire",
+   "sierra_leone_culture",
+   "sierra_leone_gastronomie",
+   "sierra_leone_sport",
+   "sierra_leone_personnalites",
+   "sierra_leone_diamants",
+   "sierra_leone_musique",
+   "sierra_leone_nature"
+  ],
+  "togo": [
+   "togo_histoire",
+   "togo_langues",
+   "togo_culture",
+   "togo_gastronomie",
+   "togo_sport",
+   "togo_personnalites",
+   "togo_musique",
+   "togo_nature"
+  ],
+  "cameroon": [
+   "cameroon_histoire",
+   "cameroon_football",
+   "cameroon_culture",
+   "cameroon_gastronomie",
+   "cameroon_personnalites",
+   "cameroon_musique",
+   "cameroon_nature",
+   "cameroon_sport"
+  ],
+  "central_african_republic": [
+   "central_african_republic_histoire",
+   "central_african_republic_culture",
+   "central_african_republic_gastronomie",
+   "central_african_republic_sport",
+   "central_african_republic_personnalites",
+   "central_african_republic_nature",
+   "central_african_republic_musique",
+   "central_african_republic_geographie"
+  ],
+  "chad": [
+   "chad_histoire",
+   "chad_culture",
+   "chad_gastronomie",
+   "chad_sport",
+   "chad_sahara",
+   "chad_personnalites",
+   "chad_lac_tchad",
+   "chad_musique"
+  ],
+  "congo_kinshasa": [
+   "congo_kinshasa_histoire",
+   "congo_kinshasa_culture",
+   "congo_kinshasa_gastronomie",
+   "congo_kinshasa_sport",
+   "congo_kinshasa_personnalites",
+   "congo_kinshasa_musique",
+   "congo_kinshasa_nature",
+   "congo_kinshasa_minerais"
+  ],
+  "republic_congo": [
+   "republic_congo_histoire",
+   "republic_congo_culture",
+   "republic_congo_gastronomie",
+   "republic_congo_sport",
+   "republic_congo_personnalites",
+   "republic_congo_musique",
+   "republic_congo_brazzaville",
+   "republic_congo_nature"
+  ],
+  "equatorial_guinea": [
+   "equatorial_guinea_histoire",
+   "equatorial_guinea_culture",
+   "equatorial_guinea_gastronomie",
+   "equatorial_guinea_sport",
+   "equatorial_guinea_personnalites",
+   "equatorial_guinea_musique",
+   "equatorial_guinea_iles",
+   "equatorial_guinea_nature"
+  ],
+  "gabon": [
+   "gabon_histoire",
+   "gabon_culture",
+   "gabon_gastronomie",
+   "gabon_sport",
+   "gabon_personnalites",
+   "gabon_musique",
+   "gabon_nature",
+   "gabon_petrolio"
+  ],
+  "sao_tome_and_principe": [
+   "sao_tome_and_principe_histoire",
+   "sao_tome_and_principe_culture",
+   "sao_tome_and_principe_gastronomie",
+   "sao_tome_and_principe_sport",
+   "sao_tome_and_principe_personnalites",
+   "sao_tome_and_principe_musique",
+   "sao_tome_and_principe_iles",
+   "sao_tome_and_principe_cacao"
+  ],
+  "burundi": [
+   "burundi_histoire",
+   "burundi_culture",
+   "burundi_gastronomie",
+   "burundi_sport",
+   "burundi_personnalites",
+   "burundi_musique",
+   "burundi_nature",
+   "burundi_geographie"
+  ],
+  "comoros": [
+   "comoros_histoire",
+   "comoros_culture",
+   "comoros_gastronomie",
+   "comoros_sport",
+   "comoros_personnalites",
+   "comoros_musique",
+   "comoros_iles",
+   "comoros_vanille"
+  ],
+  "djibouti": [
+   "djibouti_histoire",
+   "djibouti_culture",
+   "djibouti_gastronomie",
+   "djibouti_sport",
+   "djibouti_personnalites",
+   "djibouti_musique",
+   "djibouti_danakil",
+   "djibouti_geographie"
+  ],
+  "eritrea": [
+   "eritrea_histoire",
+   "eritrea_culture",
+   "eritrea_gastronomie",
+   "eritrea_sport",
+   "eritrea_personnalites",
+   "eritrea_musique",
+   "eritrea_architecture",
+   "eritrea_geographie"
+  ],
+  "ethiopia": [
+   "ethiopia_histoire",
+   "ethiopia_culture",
+   "ethiopia_gastronomie",
+   "ethiopia_sport",
+   "ethiopia_personnalites",
+   "ethiopia_cafe",
+   "ethiopia_geographie",
+   "ethiopia_lalibela"
+  ],
+  "kenya": [
+   "kenya_histoire",
+   "kenya_sport",
+   "kenya_nature",
+   "kenya_culture",
+   "kenya_gastronomie",
+   "kenya_personnalites",
+   "kenya_geographie",
+   "kenya_wildlife"
+  ],
+  "madagascar": [
+   "madagascar_histoire",
+   "madagascar_culture",
+   "madagascar_gastronomie",
+   "madagascar_sport",
+   "madagascar_personnalites",
+   "madagascar_wildlife",
+   "madagascar_nature",
+   "madagascar_musique"
+  ],
+  "malawi": [
+   "malawi_histoire",
+   "malawi_culture",
+   "malawi_gastronomie",
+   "malawi_sport",
+   "malawi_personnalites",
+   "malawi_lac",
+   "malawi_nature",
+   "malawi_musique"
+  ],
+  "mauritius": [
+   "mauritius_histoire",
+   "mauritius_culture",
+   "mauritius_gastronomie",
+   "mauritius_sport",
+   "mauritius_personnalites",
+   "mauritius_plages",
+   "mauritius_nature",
+   "mauritius_musique"
+  ],
+  "mozambique": [
+   "mozambique_histoire",
+   "mozambique_culture",
+   "mozambique_gastronomie",
+   "mozambique_sport",
+   "mozambique_personnalites",
+   "mozambique_musique",
+   "mozambique_plages",
+   "mozambique_nature"
+  ],
+  "rwanda": [
+   "rwanda_histoire",
+   "rwanda_culture",
+   "rwanda_gastronomie",
+   "rwanda_sport",
+   "rwanda_personnalites",
+   "rwanda_gorilles",
+   "rwanda_musique",
+   "rwanda_technologie"
+  ],
+  "seychelles": [
+   "seychelles_histoire",
+   "seychelles_culture",
+   "seychelles_gastronomie",
+   "seychelles_sport",
+   "seychelles_personnalites",
+   "seychelles_plages",
+   "seychelles_nature",
+   "seychelles_musique"
+  ],
+  "somalia": [
+   "somalia_histoire",
+   "somalia_culture",
+   "somalia_gastronomie",
+   "somalia_sport",
+   "somalia_personnalites",
+   "somalia_musique",
+   "somalia_corned",
+   "somalia_poesie"
+  ],
+  "south_sudan": [
+   "south_sudan_histoire",
+   "south_sudan_culture",
+   "south_sudan_gastronomie",
+   "south_sudan_sport",
+   "south_sudan_personnalites",
+   "south_sudan_musique",
+   "south_sudan_nature",
+   "south_sudan_sahel"
+  ],
+  "tanzania": [
+   "tanzania_histoire",
+   "tanzania_sport",
+   "tanzania_nature",
+   "tanzania_culture",
+   "tanzania_gastronomie",
+   "tanzania_personnalites",
+   "tanzania_geographie",
+   "tanzania_zanzibar"
+  ],
+  "uganda": [
+   "uganda_histoire",
+   "uganda_culture",
+   "uganda_gastronomie",
+   "uganda_sport",
+   "uganda_personnalites",
+   "uganda_geographie",
+   "uganda_musique",
+   "uganda_nature"
+  ],
+  "angola": [
+   "angola_histoire",
+   "angola_culture",
+   "angola_gastronomie",
+   "angola_football",
+   "angola_personnalites",
+   "angola_musique",
+   "angola_kuduro",
+   "angola_nature"
+  ],
+  "botswana": [
+   "botswana_histoire",
+   "botswana_culture",
+   "botswana_gastronomie",
+   "botswana_sport",
+   "botswana_personnalites",
+   "botswana_wildlife",
+   "botswana_okavango",
+   "botswana_musique"
+  ],
+  "eswatini": [
+   "eswatini_histoire",
+   "eswatini_culture",
+   "eswatini_gastronomie",
+   "eswatini_sport",
+   "eswatini_personnalites",
+   "eswatini_musique",
+   "eswatini_festivals",
+   "eswatini_nature"
+  ],
+  "lesotho": [
+   "lesotho_histoire",
+   "lesotho_culture",
+   "lesotho_gastronomie",
+   "lesotho_sport",
+   "lesotho_personnalites",
+   "lesotho_musique",
+   "lesotho_montagnes",
+   "lesotho_geographie"
+  ],
+  "namibia": [
+   "namibia_histoire",
+   "namibia_culture",
+   "namibia_gastronomie",
+   "namibia_sport",
+   "namibia_personnalites",
+   "namibia_nature",
+   "namibia_skeleton_coast",
+   "namibia_musique"
+  ],
+  "south_africa": [
+   "south_africa_histoire",
+   "south_africa_apartheid",
+   "south_africa_culture",
+   "south_africa_gastronomie",
+   "south_africa_geographie",
+   "south_africa_personnalites",
+   "south_africa_musique",
+   "south_africa_sport"
+  ],
+  "zambia": [
+   "zambia_histoire",
+   "zambia_culture",
+   "zambia_gastronomie",
+   "zambia_sport",
+   "zambia_personnalites",
+   "zambia_victoria",
+   "zambia_nature",
+   "zambia_musique"
+  ],
+  "zimbabwe": [
+   "zimbabwe_histoire",
+   "zimbabwe_culture",
+   "zimbabwe_gastronomie",
+   "zimbabwe_sport",
+   "zimbabwe_personnalites",
+   "zimbabwe_victoria",
+   "zimbabwe_nature",
+   "zimbabwe_musique"
+  ],
+  "japan": [
+   "japan_histoire",
+   "japan_culture",
+   "japan_gastronomie",
+   "japan_technologie",
+   "japan_manga",
+   "japan_sport",
+   "japan_personnalites",
+   "japan_traditions"
+  ],
+  "china": [
+   "china_histoire",
+   "china_culture",
+   "china_gastronomie",
+   "china_technologie",
+   "china_sport",
+   "china_personnalites",
+   "china_geographie",
+   "china_inventions"
+  ],
+  "india": [
+   "india_histoire",
+   "india_culture",
+   "india_gastronomie",
+   "india_bollywood",
+   "india_sport",
+   "india_personnalites",
+   "india_sciences",
+   "india_religion"
+  ],
+  "south_korea": [
+   "south_korea_histoire",
+   "south_korea_kpop",
+   "south_korea_drama",
+   "south_korea_gastronomie",
+   "south_korea_technologie",
+   "south_korea_culture",
+   "south_korea_sport",
+   "south_korea_personnalites"
+  ],
+  "thailand": [
+   "thailand_histoire",
+   "thailand_culture",
+   "thailand_gastronomie",
+   "thailand_sport",
+   "thailand_tourisme",
+   "thailand_personnalites",
+   "thailand_nature",
+   "thailand_musique"
+  ],
+  "indonesia": [
+   "indonesia_histoire",
+   "indonesia_culture",
+   "indonesia_gastronomie",
+   "indonesia_sport",
+   "indonesia_personnalites",
+   "indonesia_nature",
+   "indonesia_iles",
+   "indonesia_musique"
+  ],
+  "vietnam": [
+   "vietnam_histoire",
+   "vietnam_culture",
+   "vietnam_gastronomie",
+   "vietnam_sport",
+   "vietnam_personnalites",
+   "vietnam_nature",
+   "vietnam_musique",
+   "vietnam_geographie"
+  ],
+  "philippines": [
+   "philippines_histoire",
+   "philippines_culture",
+   "philippines_gastronomie",
+   "philippines_sport",
+   "philippines_personnalites",
+   "philippines_iles",
+   "philippines_musique",
+   "philippines_festivals"
+  ],
+  "malaysia": [
+   "malaysia_histoire",
+   "malaysia_culture",
+   "malaysia_gastronomie",
+   "malaysia_sport",
+   "malaysia_personnalites",
+   "malaysia_nature",
+   "malaysia_musique",
+   "malaysia_tourisme"
+  ],
+  "singapore": [
+   "singapore_histoire",
+   "singapore_culture",
+   "singapore_gastronomie",
+   "singapore_technologie",
+   "singapore_personnalites",
+   "singapore_sport",
+   "singapore_musique",
+   "singapore_architecture"
+  ],
+  "pakistan": [
+   "pakistan_histoire",
+   "pakistan_culture",
+   "pakistan_gastronomie",
+   "pakistan_sport",
+   "pakistan_personnalites",
+   "pakistan_musique",
+   "pakistan_geographie",
+   "pakistan_religion"
+  ],
+  "bangladesh": [
+   "bangladesh_histoire",
+   "bangladesh_culture",
+   "bangladesh_gastronomie",
+   "bangladesh_sport",
+   "bangladesh_personnalites",
+   "bangladesh_musique",
+   "bangladesh_textile",
+   "bangladesh_geographie"
+  ],
+  "sri_lanka": [
+   "sri_lanka_histoire",
+   "sri_lanka_culture",
+   "sri_lanka_gastronomie",
+   "sri_lanka_sport",
+   "sri_lanka_personnalites",
+   "sri_lanka_nature",
+   "sri_lanka_musique",
+   "sri_lanka_thes"
+  ],
+  "nepal": [
+   "nepal_histoire",
+   "nepal_culture",
+   "nepal_gastronomie",
+   "nepal_sport",
+   "nepal_personnalites",
+   "nepal_himalaya",
+   "nepal_musique",
+   "nepal_religion"
+  ],
+  "myanmar": [
+   "myanmar_histoire",
+   "myanmar_culture",
+   "myanmar_gastronomie",
+   "myanmar_sport",
+   "myanmar_personnalites",
+   "myanmar_nature",
+   "myanmar_musique",
+   "myanmar_pagodes"
+  ],
+  "cambodia": [
+   "cambodia_histoire",
+   "cambodia_culture",
+   "cambodia_gastronomie",
+   "cambodia_sport",
+   "cambodia_personnalites",
+   "cambodia_angkor",
+   "cambodia_musique",
+   "cambodia_nature"
+  ],
+  "laos": [
+   "laos_histoire",
+   "laos_culture",
+   "laos_gastronomie",
+   "laos_sport",
+   "laos_personnalites",
+   "laos_nature",
+   "laos_musique",
+   "laos_bouddhisme"
+  ],
+  "mongolia": [
+   "mongolia_histoire",
+   "mongolia_culture",
+   "mongolia_gastronomie",
+   "mongolia_sport",
+   "mongolia_personnalites",
+   "mongolia_ger",
+   "mongolia_nature",
+   "mongolia_musique"
+  ],
+  "taiwan": [
+   "taiwan_histoire",
+   "taiwan_culture",
+   "taiwan_gastronomie",
+   "taiwan_technologie",
+   "taiwan_personnalites",
+   "taiwan_sport",
+   "taiwan_musique",
+   "taiwan_nature"
+  ],
+  "uae": [
+   "uae_histoire",
+   "uae_culture",
+   "uae_gastronomie",
+   "uae_sport",
+   "uae_personnalites",
+   "uae_architecture",
+   "uae_musique",
+   "uae_desert"
+  ],
+  "france": [
+   "france_histoire",
+   "france_gastronomie",
+   "france_geographie",
+   "france_culture",
+   "france_personnalites",
+   "france_sport",
+   "france_art",
+   "france_langue"
+  ],
+  "spain": [
+   "spain_histoire",
+   "spain_gastronomie",
+   "spain_culture",
+   "spain_sport",
+   "spain_musique",
+   "spain_personnalites",
+   "spain_art",
+   "spain_festivals"
+  ],
+  "germany": [
+   "germany_histoire",
+   "germany_culture",
+   "germany_gastronomie",
+   "germany_technologie",
+   "germany_sport",
+   "germany_personnalites",
+   "germany_musique",
+   "germany_science"
+  ],
+  "italy": [
+   "italy_histoire",
+   "italy_gastronomie",
+   "italy_culture",
+   "italy_sport",
+   "italy_art",
+   "italy_personnalites",
+   "italy_musique",
+   "italy_mode"
+  ],
+  "united_kingdom": [
+   "united_kingdom_histoire",
+   "united_kingdom_culture",
+   "united_kingdom_musique",
+   "united_kingdom_sport",
+   "united_kingdom_litterature",
+   "united_kingdom_personnalites",
+   "united_kingdom_geographie",
+   "united_kingdom_technologie"
+  ],
+  "portugal": [
+   "portugal_histoire",
+   "portugal_gastronomie",
+   "portugal_culture",
+   "portugal_sport",
+   "portugal_musique",
+   "portugal_personnalites",
+   "portugal_exploration",
+   "portugal_fado"
+  ],
+  "netherlands": [
+   "netherlands_histoire",
+   "netherlands_culture",
+   "netherlands_gastronomie",
+   "netherlands_sport",
+   "netherlands_personnalites",
+   "netherlands_art",
+   "netherlands_musique",
+   "netherlands_tulipes"
+  ],
+  "belgium": [
+   "belgium_histoire",
+   "belgium_gastronomie",
+   "belgium_culture",
+   "belgium_sport",
+   "belgium_personnalites",
+   "belgium_art",
+   "belgium_musique",
+   "belgium_bieres"
+  ],
+  "switzerland": [
+   "switzerland_histoire",
+   "switzerland_culture",
+   "switzerland_gastronomie",
+   "switzerland_sport",
+   "switzerland_personnalites",
+   "switzerland_nature",
+   "switzerland_musique",
+   "switzerland_alpes"
+  ],
+  "austria": [
+   "austria_histoire",
+   "austria_culture",
+   "austria_gastronomie",
+   "austria_sport",
+   "austria_personnalites",
+   "austria_musique",
+   "austria_nature",
+   "austria_alpes"
+  ],
+  "sweden": [
+   "sweden_histoire",
+   "sweden_culture",
+   "sweden_gastronomie",
+   "sweden_sport",
+   "sweden_personnalites",
+   "sweden_technologie",
+   "sweden_nature",
+   "sweden_musique"
+  ],
+  "norway": [
+   "norway_histoire",
+   "norway_culture",
+   "norway_gastronomie",
+   "norway_sport",
+   "norway_personnalites",
+   "norway_nature",
+   "norway_fjords",
+   "norway_musique"
+  ],
+  "denmark": [
+   "denmark_histoire",
+   "denmark_culture",
+   "denmark_gastronomie",
+   "denmark_sport",
+   "denmark_personnalites",
+   "denmark_design",
+   "denmark_nature",
+   "denmark_musique"
+  ],
+  "finland": [
+   "finland_histoire",
+   "finland_culture",
+   "finland_gastronomie",
+   "finland_sport",
+   "finland_personnalites",
+   "finland_nature",
+   "finland_technologie",
+   "finland_musique"
+  ],
+  "poland": [
+   "poland_histoire",
+   "poland_culture",
+   "poland_gastronomie",
+   "poland_sport",
+   "poland_personnalites",
+   "poland_musique",
+   "poland_art",
+   "poland_geographie"
+  ],
+  "czech_republic": [
+   "czech_republic_histoire",
+   "czech_republic_culture",
+   "czech_republic_gastronomie",
+   "czech_republic_sport",
+   "czech_republic_personnalites",
+   "czech_republic_bieres",
+   "czech_republic_musique",
+   "czech_republic_architecture"
+  ],
+  "greece": [
+   "greece_histoire",
+   "greece_culture",
+   "greece_gastronomie",
+   "greece_sport",
+   "greece_personnalites",
+   "greece_mythologie",
+   "greece_musique",
+   "greece_iles"
+  ],
+  "turkey": [
+   "turkey_histoire",
+   "turkey_culture",
+   "turkey_gastronomie",
+   "turkey_sport",
+   "turkey_personnalites",
+   "turkey_musique",
+   "turkey_geographie",
+   "turkey_bazar"
+  ],
+  "ireland": [
+   "ireland_histoire",
+   "ireland_culture",
+   "ireland_gastronomie",
+   "ireland_sport",
+   "ireland_personnalites",
+   "ireland_litterature",
+   "ireland_musique",
+   "ireland_nature"
+  ],
+  "romania": [
+   "romania_histoire",
+   "romania_culture",
+   "romania_gastronomie",
+   "romania_sport",
+   "romania_personnalites",
+   "romania_dracula",
+   "romania_musique",
+   "romania_nature"
+  ],
+  "usa": [
+   "usa_histoire",
+   "usa_culture",
+   "usa_sport",
+   "usa_geographie",
+   "usa_personnalites",
+   "usa_technologie",
+   "usa_musique",
+   "usa_cinema"
+  ],
+  "mexico": [
+   "mexico_histoire",
+   "mexico_gastronomie",
+   "mexico_culture",
+   "mexico_sport",
+   "mexico_musique",
+   "mexico_personnalites",
+   "mexico_festivals",
+   "mexico_geographie"
+  ],
+  "canada": [
+   "canada_histoire",
+   "canada_culture",
+   "canada_geographie",
+   "canada_sport",
+   "canada_personnalites",
+   "canada_nature",
+   "canada_musique",
+   "canada_technologie"
+  ],
+  "cuba": [
+   "cuba_histoire",
+   "cuba_musique",
+   "cuba_culture",
+   "cuba_sport",
+   "cuba_personnalites",
+   "cuba_gastronomie",
+   "cuba_cinema",
+   "cuba_litterature"
+  ],
+  "jamaica": [
+   "jamaica_histoire",
+   "jamaica_musique",
+   "jamaica_sport",
+   "jamaica_culture",
+   "jamaica_personnalites",
+   "jamaica_gastronomie",
+   "jamaica_athletisme",
+   "jamaica_nature"
+  ],
+  "haiti": [
+   "haiti_histoire",
+   "haiti_culture",
+   "haiti_gastronomie",
+   "haiti_sport",
+   "haiti_personnalites",
+   "haiti_musique",
+   "haiti_art",
+   "haiti_vodou"
+  ],
+  "dominican_republic": [
+   "dominican_republic_histoire",
+   "dominican_republic_culture",
+   "dominican_republic_gastronomie",
+   "dominican_republic_sport",
+   "dominican_republic_personnalites",
+   "dominican_republic_musique",
+   "dominican_republic_bachata",
+   "dominican_republic_plages"
+  ],
+  "trinidad_and_tobago": [
+   "trinidad_and_tobago_histoire",
+   "trinidad_and_tobago_culture",
+   "trinidad_and_tobago_gastronomie",
+   "trinidad_and_tobago_sport",
+   "trinidad_and_tobago_personnalites",
+   "trinidad_and_tobago_musique",
+   "trinidad_and_tobago_carnaval",
+   "trinidad_and_tobago_nature"
+  ],
+  "guatemala": [
+   "guatemala_histoire",
+   "guatemala_culture",
+   "guatemala_gastronomie",
+   "guatemala_sport",
+   "guatemala_personnalites",
+   "guatemala_mayen",
+   "guatemala_nature",
+   "guatemala_musique"
+  ],
+  "honduras": [
+   "honduras_histoire",
+   "honduras_culture",
+   "honduras_gastronomie",
+   "honduras_sport",
+   "honduras_personnalites",
+   "honduras_nature",
+   "honduras_musique",
+   "honduras_plages"
+  ],
+  "el_salvador": [
+   "el_salvador_histoire",
+   "el_salvador_culture",
+   "el_salvador_gastronomie",
+   "el_salvador_sport",
+   "el_salvador_personnalites",
+   "el_salvador_volcans",
+   "el_salvador_nature",
+   "el_salvador_musique"
+  ],
+  "nicaragua": [
+   "nicaragua_histoire",
+   "nicaragua_culture",
+   "nicaragua_gastronomie",
+   "nicaragua_sport",
+   "nicaragua_personnalites",
+   "nicaragua_lacs",
+   "nicaragua_nature",
+   "nicaragua_musique"
+  ],
+  "costa_rica": [
+   "costa_rica_histoire",
+   "costa_rica_culture",
+   "costa_rica_gastronomie",
+   "costa_rica_sport",
+   "costa_rica_personnalites",
+   "costa_rica_nature",
+   "costa_rica_wildlife",
+   "costa_rica_musique"
+  ],
+  "panama": [
+   "panama_histoire",
+   "panama_culture",
+   "panama_gastronomie",
+   "panama_sport",
+   "panama_personnalites",
+   "panama_canal",
+   "panama_nature",
+   "panama_musique"
+  ],
+  "belize": [
+   "belize_histoire",
+   "belize_culture",
+   "belize_gastronomie",
+   "belize_sport",
+   "belize_personnalites",
+   "belize_plongee",
+   "belize_nature",
+   "belize_mayen"
+  ],
+  "brazil": [
+   "brazil_histoire",
+   "brazil_football",
+   "brazil_musique",
+   "brazil_gastronomie",
+   "brazil_carnaval",
+   "brazil_nature",
+   "brazil_personnalites",
+   "brazil_capoeira"
+  ],
+  "argentina": [
+   "argentina_histoire",
+   "argentina_football",
+   "argentina_musique",
+   "argentina_gastronomie",
+   "argentina_culture",
+   "argentina_personnalites",
+   "argentina_litterature",
+   "argentina_sport"
+  ],
+  "colombia": [
+   "colombia_histoire",
+   "colombia_musique",
+   "colombia_gastronomie",
+   "colombia_culture",
+   "colombia_sport",
+   "colombia_personnalites",
+   "colombia_nature",
+   "colombia_litterature"
+  ],
+  "chile": [
+   "chile_histoire",
+   "chile_geographie",
+   "chile_culture",
+   "chile_sport",
+   "chile_gastronomie",
+   "chile_personnalites",
+   "chile_vin",
+   "chile_nature"
+  ],
+  "peru": [
+   "peru_histoire",
+   "peru_incas",
+   "peru_gastronomie",
+   "peru_culture",
+   "peru_geographie",
+   "peru_sport",
+   "peru_personnalites",
+   "peru_nature"
+  ],
+  "venezuela": [
+   "venezuela_histoire",
+   "venezuela_culture",
+   "venezuela_gastronomie",
+   "venezuela_sport",
+   "venezuela_personnalites",
+   "venezuela_musique",
+   "venezuela_nature",
+   "venezuela_beauty"
+  ],
+  "ecuador": [
+   "ecuador_histoire",
+   "ecuador_culture",
+   "ecuador_gastronomie",
+   "ecuador_sport",
+   "ecuador_personnalites",
+   "ecuador_galapagos",
+   "ecuador_nature",
+   "ecuador_musique"
+  ],
+  "bolivia": [
+   "bolivia_histoire",
+   "bolivia_culture",
+   "bolivia_gastronomie",
+   "bolivia_sport",
+   "bolivia_personnalites",
+   "bolivia_andes",
+   "bolivia_nature",
+   "bolivia_musique"
+  ],
+  "paraguay": [
+   "paraguay_histoire",
+   "paraguay_culture",
+   "paraguay_gastronomie",
+   "paraguay_sport",
+   "paraguay_personnalites",
+   "paraguay_guarani",
+   "paraguay_nature",
+   "paraguay_musique"
+  ],
+  "uruguay": [
+   "uruguay_histoire",
+   "uruguay_football",
+   "uruguay_culture",
+   "uruguay_gastronomie",
+   "uruguay_personnalites",
+   "uruguay_musique",
+   "uruguay_plages",
+   "uruguay_litterature"
+  ],
+  "guyana": [
+   "guyana_histoire",
+   "guyana_culture",
+   "guyana_gastronomie",
+   "guyana_sport",
+   "guyana_personnalites",
+   "guyana_nature",
+   "guyana_musique",
+   "guyana_diversite"
+  ],
+  "suriname": [
+   "suriname_histoire",
+   "suriname_culture",
+   "suriname_gastronomie",
+   "suriname_sport",
+   "suriname_personnalites",
+   "suriname_nature",
+   "suriname_musique",
+   "suriname_diversite"
+  ],
+  "australia": [
+   "australia_histoire",
+   "australia_culture",
+   "australia_sport",
+   "australia_nature",
+   "australia_wildlife",
+   "australia_geographie",
+   "australia_personnalites",
+   "australia_aborigenes"
+  ],
+  "new_zealand": [
+   "new_zealand_histoire",
+   "new_zealand_culture",
+   "new_zealand_sport",
+   "new_zealand_nature",
+   "new_zealand_maori",
+   "new_zealand_geographie",
+   "new_zealand_personnalites",
+   "new_zealand_cinema"
+  ],
+  "fiji": [
+   "fiji_histoire",
+   "fiji_culture",
+   "fiji_sport",
+   "fiji_nature",
+   "fiji_geographie",
+   "fiji_personnalites",
+   "fiji_gastronomie",
+   "fiji_traditions"
+  ],
+  "papua_new_guinea": [
+   "papua_new_guinea_histoire",
+   "papua_new_guinea_culture",
+   "papua_new_guinea_nature",
+   "papua_new_guinea_langues",
+   "papua_new_guinea_geographie",
+   "papua_new_guinea_personnalites",
+   "papua_new_guinea_wildlife",
+   "papua_new_guinea_tribus"
+  ],
+  "samoa": [
+   "samoa_histoire",
+   "samoa_culture",
+   "samoa_sport",
+   "samoa_nature",
+   "samoa_traditions",
+   "samoa_personnalites",
+   "samoa_gastronomie",
+   "samoa_geographie"
+  ],
+  "tonga": [
+   "tonga_histoire",
+   "tonga_culture",
+   "tonga_sport",
+   "tonga_nature",
+   "tonga_traditions",
+   "tonga_personnalites",
+   "tonga_gastronomie",
+   "tonga_geographie"
+  ],
+  "vanuatu": [
+   "vanuatu_histoire",
+   "vanuatu_culture",
+   "vanuatu_nature",
+   "vanuatu_sport",
+   "vanuatu_volcans",
+   "vanuatu_personnalites",
+   "vanuatu_traditions",
+   "vanuatu_musique"
+  ],
+  "solomon_islands": [
+   "solomon_islands_histoire",
+   "solomon_islands_culture",
+   "solomon_islands_nature",
+   "solomon_islands_sport",
+   "solomon_islands_personnalites",
+   "solomon_islands_plongee",
+   "solomon_islands_traditions",
+   "solomon_islands_gastronomie"
+  ],
+  "micronesia": [
+   "micronesia_histoire",
+   "micronesia_culture",
+   "micronesia_nature",
+   "micronesia_sport",
+   "micronesia_personnalites",
+   "micronesia_plongee",
+   "micronesia_traditions",
+   "micronesia_gastronomie"
+  ],
+  "palau": [
+   "palau_histoire",
+   "palau_culture",
+   "palau_nature",
+   "palau_sport",
+   "palau_personnalites",
+   "palau_plongee",
+   "palau_traditions",
+   "palau_gastronomie"
+  ],
+  "antarctica": [
+   "antarctica_exploration",
+   "antarctica_science",
+   "antarctica_faune",
+   "antarctica_geographie",
+   "antarctica_climat",
+   "antarctica_histoire",
+   "antarctica_technologie",
+   "antarctica_curiosites"
+  ]
+ },
+ "_commit": "800a977dad1b172c8a0abf4026be72d497ac5a1e"
+}

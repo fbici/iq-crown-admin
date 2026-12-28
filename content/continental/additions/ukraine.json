@@ -1,0 +1,124 @@
+{
+  "countryId": "ukraine",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "ukraine",
+    "name": "Ukraine",
+    "countryCode": "UA",
+    "continentId": "europe",
+    "capital": "Kyiv",
+    "enabled": true,
+    "flagEmoji": "🇺🇦",
+    "color": 4288423856,
+    "categoryIds": [
+      "ukraine_histoire",
+      "ukraine_culture",
+      "ukraine_gastronomie",
+      "ukraine_sport",
+      "ukraine_personnalites",
+      "ukraine_musique",
+      "ukraine_nature",
+      "ukraine_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "ukraine_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Ukraine",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_culture",
+      "name": "Culture",
+      "description": "Culture · Ukraine",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Ukraine",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_sport",
+      "name": "Sport",
+      "description": "Sport · Ukraine",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Ukraine",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_musique",
+      "name": "Musique",
+      "description": "Musique · Ukraine",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_nature",
+      "name": "Nature",
+      "description": "Nature · Ukraine",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    },
+    {
+      "id": "ukraine_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Ukraine",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "ukraine"
+      ]
+    }
+  ],
+  "questions": []
+}

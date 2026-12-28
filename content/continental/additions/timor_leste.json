@@ -1,0 +1,124 @@
+{
+  "countryId": "timor_leste",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "timor_leste",
+    "name": "Timor oriental",
+    "countryCode": "TL",
+    "continentId": "asia",
+    "capital": "Dili",
+    "enabled": true,
+    "flagEmoji": "🇹🇱",
+    "color": 4283215696,
+    "categoryIds": [
+      "timor_leste_histoire",
+      "timor_leste_culture",
+      "timor_leste_gastronomie",
+      "timor_leste_sport",
+      "timor_leste_personnalites",
+      "timor_leste_musique",
+      "timor_leste_nature",
+      "timor_leste_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "timor_leste_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Timor oriental",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_culture",
+      "name": "Culture",
+      "description": "Culture · Timor oriental",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Timor oriental",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_sport",
+      "name": "Sport",
+      "description": "Sport · Timor oriental",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Timor oriental",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_musique",
+      "name": "Musique",
+      "description": "Musique · Timor oriental",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_nature",
+      "name": "Nature",
+      "description": "Nature · Timor oriental",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    },
+    {
+      "id": "timor_leste_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Timor oriental",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "timor_leste"
+      ]
+    }
+  ],
+  "questions": []
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "bahamas",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "bahamas",
+    "name": "Bahamas",
+    "countryCode": "BS",
+    "continentId": "north_america",
+    "capital": "Nassau",
+    "enabled": true,
+    "flagEmoji": "🇧🇸",
+    "color": 4294956800,
+    "categoryIds": [
+      "bahamas_histoire",
+      "bahamas_culture",
+      "bahamas_gastronomie",
+      "bahamas_sport",
+      "bahamas_personnalites",
+      "bahamas_musique",
+      "bahamas_nature",
+      "bahamas_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "bahamas_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Bahamas",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_culture",
+      "name": "Culture",
+      "description": "Culture · Bahamas",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Bahamas",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_sport",
+      "name": "Sport",
+      "description": "Sport · Bahamas",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Bahamas",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_musique",
+      "name": "Musique",
+      "description": "Musique · Bahamas",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_nature",
+      "name": "Nature",
+      "description": "Nature · Bahamas",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    },
+    {
+      "id": "bahamas_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Bahamas",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "bahamas"
+      ]
+    }
+  ],
+  "questions": []
+}

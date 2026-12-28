@@ -1,0 +1,124 @@
+{
+  "countryId": "latvia",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "latvia",
+    "name": "Lettonie",
+    "countryCode": "LV",
+    "continentId": "europe",
+    "capital": "Riga",
+    "enabled": true,
+    "flagEmoji": "🇱🇻",
+    "color": 4280191205,
+    "categoryIds": [
+      "latvia_histoire",
+      "latvia_culture",
+      "latvia_gastronomie",
+      "latvia_sport",
+      "latvia_personnalites",
+      "latvia_musique",
+      "latvia_nature",
+      "latvia_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "latvia_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Lettonie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_culture",
+      "name": "Culture",
+      "description": "Culture · Lettonie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Lettonie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_sport",
+      "name": "Sport",
+      "description": "Sport · Lettonie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Lettonie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_musique",
+      "name": "Musique",
+      "description": "Musique · Lettonie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_nature",
+      "name": "Nature",
+      "description": "Nature · Lettonie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    },
+    {
+      "id": "latvia_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Lettonie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "latvia"
+      ]
+    }
+  ],
+  "questions": []
+}

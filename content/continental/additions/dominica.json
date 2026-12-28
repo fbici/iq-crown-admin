@@ -1,0 +1,124 @@
+{
+  "countryId": "dominica",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "dominica",
+    "name": "Dominique",
+    "countryCode": "DM",
+    "continentId": "north_america",
+    "capital": "Roseau",
+    "enabled": true,
+    "flagEmoji": "🇩🇲",
+    "color": 4289773253,
+    "categoryIds": [
+      "dominica_histoire",
+      "dominica_culture",
+      "dominica_gastronomie",
+      "dominica_sport",
+      "dominica_personnalites",
+      "dominica_musique",
+      "dominica_nature",
+      "dominica_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "dominica_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Dominique",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_culture",
+      "name": "Culture",
+      "description": "Culture · Dominique",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Dominique",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_sport",
+      "name": "Sport",
+      "description": "Sport · Dominique",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Dominique",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_musique",
+      "name": "Musique",
+      "description": "Musique · Dominique",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_nature",
+      "name": "Nature",
+      "description": "Nature · Dominique",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    },
+    {
+      "id": "dominica_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Dominique",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "dominica"
+      ]
+    }
+  ],
+  "questions": []
+}

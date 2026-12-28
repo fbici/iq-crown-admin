@@ -1,0 +1,124 @@
+{
+  "countryId": "kyrgyzstan",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "kyrgyzstan",
+    "name": "Kirghizstan",
+    "countryCode": "KG",
+    "continentId": "asia",
+    "capital": "Bichkek",
+    "enabled": true,
+    "flagEmoji": "🇰🇬",
+    "color": 4294938368,
+    "categoryIds": [
+      "kyrgyzstan_histoire",
+      "kyrgyzstan_culture",
+      "kyrgyzstan_gastronomie",
+      "kyrgyzstan_sport",
+      "kyrgyzstan_personnalites",
+      "kyrgyzstan_musique",
+      "kyrgyzstan_montagnes",
+      "kyrgyzstan_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "kyrgyzstan_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Kirghizstan",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_culture",
+      "name": "Culture",
+      "description": "Culture · Kirghizstan",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Kirghizstan",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_sport",
+      "name": "Sport",
+      "description": "Sport · Kirghizstan",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Kirghizstan",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_musique",
+      "name": "Musique",
+      "description": "Musique · Kirghizstan",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_montagnes",
+      "name": "Montagnes",
+      "description": "Montagnes · Kirghizstan",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    },
+    {
+      "id": "kyrgyzstan_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Kirghizstan",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "kyrgyzstan"
+      ]
+    }
+  ],
+  "questions": []
+}

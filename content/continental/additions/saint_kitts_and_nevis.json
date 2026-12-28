@@ -1,0 +1,124 @@
+{
+  "countryId": "saint_kitts_and_nevis",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "saint_kitts_and_nevis",
+    "name": "Saint-Christophe-et-Niévès",
+    "countryCode": "KN",
+    "continentId": "north_america",
+    "capital": "Basseterre",
+    "enabled": true,
+    "flagEmoji": "🇰🇳",
+    "color": 4280191205,
+    "categoryIds": [
+      "saint_kitts_and_nevis_histoire",
+      "saint_kitts_and_nevis_culture",
+      "saint_kitts_and_nevis_gastronomie",
+      "saint_kitts_and_nevis_sport",
+      "saint_kitts_and_nevis_personnalites",
+      "saint_kitts_and_nevis_musique",
+      "saint_kitts_and_nevis_nature",
+      "saint_kitts_and_nevis_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "saint_kitts_and_nevis_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Saint-Christophe-et-Niévès",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_culture",
+      "name": "Culture",
+      "description": "Culture · Saint-Christophe-et-Niévès",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Saint-Christophe-et-Niévès",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_sport",
+      "name": "Sport",
+      "description": "Sport · Saint-Christophe-et-Niévès",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Saint-Christophe-et-Niévès",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_musique",
+      "name": "Musique",
+      "description": "Musique · Saint-Christophe-et-Niévès",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_nature",
+      "name": "Nature",
+      "description": "Nature · Saint-Christophe-et-Niévès",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    },
+    {
+      "id": "saint_kitts_and_nevis_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Saint-Christophe-et-Niévès",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "saint_kitts_and_nevis"
+      ]
+    }
+  ],
+  "questions": []
+}

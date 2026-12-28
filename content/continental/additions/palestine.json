@@ -1,0 +1,124 @@
+{
+  "countryId": "palestine",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "palestine",
+    "name": "Territoires palestiniens",
+    "countryCode": "PS",
+    "continentId": "asia",
+    "capital": null,
+    "enabled": true,
+    "flagEmoji": "🇵🇸",
+    "color": 4280191205,
+    "categoryIds": [
+      "palestine_histoire",
+      "palestine_culture",
+      "palestine_gastronomie",
+      "palestine_sport",
+      "palestine_personnalites",
+      "palestine_musique",
+      "palestine_nature",
+      "palestine_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "palestine_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Territoires palestiniens",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_culture",
+      "name": "Culture",
+      "description": "Culture · Territoires palestiniens",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Territoires palestiniens",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_sport",
+      "name": "Sport",
+      "description": "Sport · Territoires palestiniens",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Territoires palestiniens",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_musique",
+      "name": "Musique",
+      "description": "Musique · Territoires palestiniens",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_nature",
+      "name": "Nature",
+      "description": "Nature · Territoires palestiniens",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    },
+    {
+      "id": "palestine_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Territoires palestiniens",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "palestine"
+      ]
+    }
+  ],
+  "questions": []
+}

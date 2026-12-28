@@ -1,0 +1,124 @@
+{
+  "countryId": "maldives",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "maldives",
+    "name": "Maldives",
+    "countryCode": "MV",
+    "continentId": "asia",
+    "capital": "Malé",
+    "enabled": true,
+    "flagEmoji": "🇲🇻",
+    "color": 4281236786,
+    "categoryIds": [
+      "maldives_histoire",
+      "maldives_culture",
+      "maldives_gastronomie",
+      "maldives_sport",
+      "maldives_personnalites",
+      "maldives_musique",
+      "maldives_atolls",
+      "maldives_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "maldives_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Maldives",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_culture",
+      "name": "Culture",
+      "description": "Culture · Maldives",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Maldives",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_sport",
+      "name": "Sport",
+      "description": "Sport · Maldives",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Maldives",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_musique",
+      "name": "Musique",
+      "description": "Musique · Maldives",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_atolls",
+      "name": "Atolls",
+      "description": "Atolls · Maldives",
+      "color": 4278238420,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    },
+    {
+      "id": "maldives_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Maldives",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "maldives"
+      ]
+    }
+  ],
+  "questions": []
+}

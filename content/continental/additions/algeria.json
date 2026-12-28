@@ -1,0 +1,367 @@
+{
+  "countryId": "algeria",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "algeria_culture",
+      "text": "En quelle année la Casbah d'Alger a-t-elle été inscrite sur la liste du patrimoine mondial de l'UNESCO ?",
+      "options": ["1992", "1962", "2005", "1980"],
+      "correctIndex": 0,
+      "explanation": "La Casbah d'Alger a été inscrite sur la liste du patrimoine mondial de l'UNESCO en 1992.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/565"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "D'après l'UNESCO, quel empereur romain a fait créer la ville de Timgad de toutes pièces en l'an 100 ?",
+      "options": ["Nerva", "Trajan", "Auguste", "Hadrien"],
+      "correctIndex": 1,
+      "explanation": "Timgad a été créée ex nihilo par l'empereur Trajan en l'an 100 après Jésus-Christ.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/194"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Sous le règne de quel empereur romain l'ancienne colonie de Djémila (Cuicul) a-t-elle été fondée ?",
+      "options": ["Nerva", "Trajan", "Commode", "Septime Sévère"],
+      "correctIndex": 0,
+      "explanation": "Djémila, l'ancienne colonie romaine de Cuicul, a été fondée pendant le règne de Nerva, de 96 à 98 après Jésus-Christ.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/191"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Combien de dessins et de gravures le Tassili n'Ajjer compte-t-il selon l'UNESCO ?",
+      "options": ["Plus de 5 000", "Plus de 50 000", "Plus de 15 000", "Plus de 100 000"],
+      "correctIndex": 2,
+      "explanation": "Le Tassili n'Ajjer compte plus de 15 000 dessins et gravures rupestres.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/list/179"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Combien de ksour, ces villages fortifiés, composent la vallée du M'Zab inscrite au patrimoine mondial ?",
+      "options": ["Trois", "Sept", "Neuf", "Cinq"],
+      "correctIndex": 3,
+      "explanation": "La vallée du M'Zab est composée de cinq ksour : El Atteuf, Bou Noura, Beni Isguen, Melika et Ghardaïa.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/en/activities/768"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Dans quelle ville d'Algérie Albert Camus est-il né en 1913 ?",
+      "options": ["Alger", "Mondovi", "Oran", "Annaba"],
+      "correctIndex": 1,
+      "explanation": "Albert Camus est né le 7 novembre 1913 à Mondovi, en Algérie française.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.nobelprize.org/prizes/literature/1957/camus/facts"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "En quelle année le roman Nedjma de Kateb Yacine a-t-il été publié ?",
+      "options": ["1956", "1945", "1962", "1975"],
+      "correctIndex": 0,
+      "explanation": "Nedjma, roman majeur de Kateb Yacine, a été publié en 1956.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.larousse.fr/encyclopedie/oeuvre/Nedjma/103527"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "En quelle année l'écrivaine algérienne Assia Djebar a-t-elle été élue à l'Académie française ?",
+      "options": ["1995", "2010", "2005", "1980"],
+      "correctIndex": 2,
+      "explanation": "Assia Djebar a été élue à l'Académie française en 2005, au fauteuil numéro 5.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.academie-francaise.fr/les-immortels/assia-djebar"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Quel film algérien de Mohamed Lakhdar-Hamina a remporté la Palme d'or au Festival de Cannes en 1975 ?",
+      "options": ["Chronique des années de braise", "La Colline oubliée", "Z", "Le Miroir brisé"],
+      "correctIndex": 0,
+      "explanation": "Chronique des années de braise a remporté la Palme d'or au Festival de Cannes en 1975.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.festival-cannes.com/f/chronique-des-annees-de-braise"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Quel film de Gillo Pontecorvo, qui se déroule à Alger, a remporté le Lion d'or à la Mostra de Venise en 1966 ?",
+      "options": ["Chronique des années de braise", "La Bataille d'Alger", "Z", "L'Étranger"],
+      "correctIndex": 1,
+      "explanation": "La battaglia di Algeri, dit La Bataille d'Alger, de Gillo Pontecorvo a remporté le Lion d'or en 1966.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://asac.labiennale.org/attivita/cinema/9090"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Dans quelle ville d'Algérie la musique raï est-elle née au début du XXe siècle ?",
+      "options": ["Alger", "Constantine", "Tlemcen", "Oran"],
+      "correctIndex": 3,
+      "explanation": "Le raï est un genre musical algérien né au début du XXe siècle autour d'Oran.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://algerianembassy.gov.om/musique%20en%20Algerie.html"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Quel était le vrai nom de Cheikha Rimitti, considérée comme la mère du raï ?",
+      "options": ["Aïcha Mokrani", "Fatema Benali", "Saâdia Bedief", "Zohra Zerouki"],
+      "correctIndex": 2,
+      "explanation": "Cheikha Rimitti s'appelait en réalité Saâdia Bedief.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.radiofrance.fr/franceculture/cheikha-rimitti-reine-du-rai-7156826"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Le Yennayer, premier jour de l'an amazigh, est célébré en Algérie le combien janvier ?",
+      "options": ["Le 1", "Le 12", "Le 5", "Le 20"],
+      "correctIndex": 1,
+      "explanation": "La célébration nationale et officielle du Yennayer a lieu le 12 janvier, premier jour de l'an amazigh.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://hcamazighite.dz/fr/espace-presse/communique-yennayer-celebration-nationale-et-officielle-du-1er-jour-ferie-de-lan-amazigh-art678"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Né dans la Casbah d'Alger en 1907, quel musicien est considéré comme le créateur du chaâbi ?",
+      "options": ["Dahmane El Harrachi", "El Hadj M'hamed El Anka", "Cheb Khaled", "Amar Ezzahi"],
+      "correctIndex": 1,
+      "explanation": "El Hadj M'hamed El Anka, né en 1907 dans la Casbah d'Alger, est le créateur du chaâbi algérien.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://greatalgeria.com/music/chaabi-el-anka"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "En quelle année le jardin d'essai du Hamma à Alger a-t-il été institué par décret ?",
+      "options": ["1832", "1830", "1867", "1900"],
+      "correctIndex": 0,
+      "explanation": "Le jardin d'essai du Hamma a été institué par décret le 30 décembre 1832.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.radiofrance.fr/franceculture/podcasts/esprit-des-lieux/jardin-d-essai-du-hamma-le-poumon-d-alger-6647618"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "En quelle année les écoles supérieures d'Alger ont-elles été organisées en université ?",
+      "options": ["1859", "1962", "1909", "1920"],
+      "correctIndex": 2,
+      "explanation": "Les écoles de médecine, de sciences, de lettres et de droit d'Alger ont été organisées en université en 1909.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://test.univ-alger.dz/en/universite/history"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "Dans quelle ville d'Algérie s'est développée l'école du malouf, branche de la musique arabo-andalouse ?",
+      "options": ["Tlemcen", "Oran", "Ghardaïa", "Constantine"],
+      "correctIndex": 3,
+      "explanation": "Le malouf est l'école de musique arabo-andalouse de Constantine, aux côtés du Ghernati de Tlemcen et du Ça'naa d'Alger.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://algerianembassy.gov.om/musique%20en%20Algerie.html"
+    },
+    {
+      "category": "algeria_culture",
+      "text": "En quelle année la basilique Notre-Dame d'Afrique d'Alger a-t-elle été achevée et consacrée ?",
+      "options": ["1872", "1866", "1858", "1900"],
+      "correctIndex": 0,
+      "explanation": "Le cardinal Lavigerie a achevé les travaux de la basilique Notre-Dame d'Afrique en 1872 et l'a consacrée le 2 juillet de cette année-là.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://notre-dame-afrique.org/un-patrimoine-exceptionnel/origines"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "En quelle année le savoir-faire du couscous a-t-il été inscrit par l'UNESCO sur la liste représentative du patrimoine culturel immatériel de l'humanité ?",
+      "options": ["2016", "2018", "2020", "2022"],
+      "correctIndex": 2,
+      "explanation": "Le savoir-faire du couscous a été inscrit en 2020, au titre d'un dossier partagé par l'Algérie, la Mauritanie, le Maroc et la Tunisie.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://ich.unesco.org/fr/RL/les-savoirs-savoir-faire-et-pratiques-lies-a-la-production-et-a-la-consommation-du-couscous-01602"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Quelle particularité distingue la sauce du tajine de poulet aux olives (djaj b zitoun) selon Dziriya ?",
+      "options": ["Elle est blanche, au citron, et sans tomate", "Elle est rouge, à la tomate et au piment", "Elle est noire, aux olives noires", "Elle est à la crème et au lait"],
+      "correctIndex": 0,
+      "explanation": "Le tajine djaj b zitoun se distingue par une sauce blanche parfumée au citron et des olives vertes, sans tomate.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://dziriya.net/recette-tajine-de-poulet-aux-olives/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "La rechta, spécialité d'Alger à base de nouilles et de sauce blanche à la cannelle, accompagne quelles fêtes selon Évasion Culinaire ?",
+      "options": ["L'Aïd el-Fitr et le Nouvel An", "Le Mawlid et l'Achoura", "Noël et l'Épiphanie", "Le Ramadan et l'Aïd el-Adha"],
+      "correctIndex": 1,
+      "explanation": "La rechta algéroise est un plat de fête servi notamment à l'occasion du Mawlid et de l'Achoura.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://evasion-culinaire.com/rechta-algeroise-nouilles-au-poulet-sauce-blanche/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Dans la chakchouka algérienne, comment les œufs sont-ils cuits selon CuisineAZ ?",
+      "options": ["Ils sont pochés à l'eau séparément", "Ils sont battus puis mélangés à la sauce", "Ils sont frits puis ajoutés en fin de cuisson", "Ils sont cuits dans les trous de la garniture"],
+      "correctIndex": 3,
+      "explanation": "Dans la chakchouka, les œufs sont cassés et cuits directement dans les trous de la garniture de poivrons et de tomates.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cuisineaz.com/recettes/chakchouka-algerienne-88269.aspx"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Le méchoui algérien est traditionnellement préparé à partir de quelle viande, marinée et rôtie à la broche selon Cuisine Tchahit ?",
+      "options": ["De l'agneau", "Du bœuf", "Du poulet", "Du chameau"],
+      "correctIndex": 0,
+      "explanation": "Le méchoui consiste en un agneau entier mariné et rôti à la broche sur les braises, servi lors des mariages et de l'Aïd el-Adha.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://tchahit.com/fr/kitchen/algeria/mechoui"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Le sfenj, beignet traditionnel d'Algéro, est principalement préparé à base de quoi selon Cuisinez avec Djouza ?",
+      "options": ["De farine de riz", "De semoule", "De pommes de terre", "D'amandes"],
+      "correctIndex": 1,
+      "explanation": "La pâte du sfenj est faite principalement de semoule et d'un peu de farine, après un long pétrissage.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://cuisinezavecdjouza.fr/article-sfenj-algerien-85453380-html/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Boufarik, ville du nord de l'Algérie, est réputée comme le berceau de quelle pâtisserie selon TSA Algérie ?",
+      "options": ["La ghriba", "Le makrout", "La gazelle", "La zlabia"],
+      "correctIndex": 3,
+      "explanation": "Boufarik est présentée comme le berceau de l'Orangina et de la zlabia, pâtisserie sucrée de la région.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.tsa-algerie.com/reportage-boufarik-berceau-de-lorangina-et-de-la-zlabia/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Depuis quelle date la datte Deglet Nour de Tolga bénéficie-t-elle d'une indication géographique protégée selon l'ONU Algérie ?",
+      "options": ["Le 1er janvier 2010", "Le 15 mars 2019", "Le 22 septembre 2016", "Le 10 décembre 2021"],
+      "correctIndex": 2,
+      "explanation": "L'indication géographique protégée de la datte Deglet Nour de Tolga date du 22 septembre 2016.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://algeria.un.org/fr/280581-valorisation-de-la-%C2%AB-datte-deglet-nour-de-tolga-%C2%BB"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Selon l'Académie du Goût, dans quoi les merguez dites « véritable » sont-elles embossées ?",
+      "options": ["Dans des boyaux d'agneau", "Dans des boyaux de porc", "Dans de la peau de poulet", "Dans des feuilles de vigne"],
+      "correctIndex": 0,
+      "explanation": "La mention « véritable » garantit des merguez fabriquées avec de la viande de bœuf et/ou de mouton, embossées dans des boyaux d'agneau.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.academiedugout.fr/ingredients/merguez_526"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "La tamina algérienne, traditionnellement préparée pour le Mawlid, associe semoule grillée, beurre et quel ingrédient selon Cuisine Algérie ?",
+      "options": ["Du sucre glace", "Du miel", "De la crème fraîche", "Du chocolat"],
+      "correctIndex": 1,
+      "explanation": "La tamina mélange de la semoule grillée, du beurre et du miel ; elle est traditionnellement préparée pour le Mawlid.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "http://cuisinealgerie.com/tamina/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Quels ingrédients garnissent les légumes farcis de la dolma algérienne selon le Journal des Femmes ?",
+      "options": ["Du poisson et des lentilles", "Du fromage et des épinards", "De la viande hachée et du riz", "Des champignons et du boudin"],
+      "correctIndex": 2,
+      "explanation": "La dolma algérienne est préparée avec des légumes farcis de viande hachée et de riz, parfumés à la cannelle et à la coriandre.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://cuisine.journaldesfemmes.fr/recette/348985-dolmas"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Quelle feuille sert traditionnellement à confectionner le bourek algérien selon Évasion Culinaire ?",
+      "options": ["La feuille de vigne", "La crêpe de blé noir", "La feuille de laurier", "La feuille de brick (dioul)"],
+      "correctIndex": 3,
+      "explanation": "Le bourek est roulé dans des feuilles de brick (dioul) garnies de viande hachée et d'œufs, puis frit.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://evasion-culinaire.com/bourek-viande-hachee/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Selon la Confrérie du Thé, quelle signification porte la mousse du thé à la menthe servi à l'invité ?",
+      "options": ["C'est un signe de chance et de fortune", "C'est le signe d'un thé trop sucré", "C'est un présage de deuil", "C'est un signe de thé refroidi"],
+      "correctIndex": 0,
+      "explanation": "Seul le thé servi très mousseux honore dignement l'invité : la mousse est un présage de chance et de fortune.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "http://www.confrerieduthe.org/le-the/comment-on-boit-le-the-dans-le-monde/maroc-the-a-la-menthe/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "La taguella, pain traditionnel des Touareg, est cuite de quelle manière selon Terres Touareg ?",
+      "options": ["À la vapeur d'eau", "Sous la cendre et le sable", "Dans un four à bois", "Dans une poêle huilée"],
+      "correctIndex": 1,
+      "explanation": "La taguella est une galette de semoule cuite en étant enfouie sous la cendre et le sable, une tradition touarègue.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.terres-touareg.com/la-taguella/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Le griwech, pâtisserie algérienne populaire à Tlemcen et Oran, est une friture trempée dans quoi selon 196Flavors ?",
+      "options": ["Du sirop de canne", "De la confiture d'abricot", "Du miel", "Du chocolat fondu"],
+      "correctIndex": 2,
+      "explanation": "Le griwech est une pâtisserie frite puis trempée au miel, populaire à Tlemcen et Oran.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.196flavors.com/algeria-griouech/"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Selon Cuisine Tchahit, quelles deux épices accompagnent les piments et l'ail dans la harissa algérienne ?",
+      "options": ["Le fenouil et la cannelle", "L'anis et le gingembre", "Le paprika et le curcuma", "Le cumin et le carvi"],
+      "correctIndex": 3,
+      "explanation": "La harissa algérienne de Cuisine Tchahit associe piments, ail, cumin et carvi, avec du sel et de l'huile d'olive.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://tchahit.com/fr/kitchen/algeria/harissa-algerienne"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Combien de variétés d'oliviers endémiques d'Algérie ont fait l'objet d'une caractérisation moléculaire cofinancée par Expertise France en 2023 ?",
+      "options": ["12", "36", "48", "72"],
+      "correctIndex": 1,
+      "explanation": "Expertise France a co-signé le 16 mai 2023 le financement de la caractérisation moléculaire de 36 variétés d'oliviers endémiques d'Algérie, avec l'ITAF et le CRBt de Constantine.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.expertisefrance.fr/fr/actualites/expertise-france-accompagne-la-valorisation-du-patrimoine-oleicole-algerien"
+    },
+    {
+      "category": "algeria_gastronomie",
+      "text": "Selon la RTBF, qu'ajoute-t-on au thé à la menthe en Algérie et en Tunisie, mais pas au Maroc ?",
+      "options": ["Des pignons de pin et une branche de menthe", "Du sucre et une pincée de sel", "Des dattes et de la cannelle", "De l'absinthe et du lait"],
+      "correctIndex": 0,
+      "explanation": "Selon la RTBF, le thé à la menthe est servi avec des pignons de pin et une branche de menthe en Tunisie et en Algérie, alors qu'on n'y ajoute rien au Maroc.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.rtbf.be/article/comment-se-preparer-un-veritable-the-a-la-menthe-10894827"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "bosnia_and_herzegovina",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "bosnia_and_herzegovina",
+    "name": "Bosnie-Herzégovine",
+    "countryCode": "BA",
+    "continentId": "europe",
+    "capital": "Sarajevo",
+    "enabled": true,
+    "flagEmoji": "🇧🇦",
+    "color": 4294956800,
+    "categoryIds": [
+      "bosnia_and_herzegovina_histoire",
+      "bosnia_and_herzegovina_culture",
+      "bosnia_and_herzegovina_gastronomie",
+      "bosnia_and_herzegovina_sport",
+      "bosnia_and_herzegovina_personnalites",
+      "bosnia_and_herzegovina_musique",
+      "bosnia_and_herzegovina_nature",
+      "bosnia_and_herzegovina_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "bosnia_and_herzegovina_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Bosnie-Herzégovine",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_culture",
+      "name": "Culture",
+      "description": "Culture · Bosnie-Herzégovine",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Bosnie-Herzégovine",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_sport",
+      "name": "Sport",
+      "description": "Sport · Bosnie-Herzégovine",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Bosnie-Herzégovine",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_musique",
+      "name": "Musique",
+      "description": "Musique · Bosnie-Herzégovine",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_nature",
+      "name": "Nature",
+      "description": "Nature · Bosnie-Herzégovine",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    },
+    {
+      "id": "bosnia_and_herzegovina_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Bosnie-Herzégovine",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "bosnia_and_herzegovina"
+      ]
+    }
+  ],
+  "questions": []
+}

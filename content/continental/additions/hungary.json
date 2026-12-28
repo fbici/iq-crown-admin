@@ -1,0 +1,124 @@
+{
+  "countryId": "hungary",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "hungary",
+    "name": "Hongrie",
+    "countryCode": "HU",
+    "continentId": "europe",
+    "capital": "Budapest",
+    "enabled": true,
+    "flagEmoji": "🇭🇺",
+    "color": 4294938368,
+    "categoryIds": [
+      "hungary_histoire",
+      "hungary_culture",
+      "hungary_gastronomie",
+      "hungary_sport",
+      "hungary_personnalites",
+      "hungary_musique",
+      "hungary_nature",
+      "hungary_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "hungary_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Hongrie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_culture",
+      "name": "Culture",
+      "description": "Culture · Hongrie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Hongrie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_sport",
+      "name": "Sport",
+      "description": "Sport · Hongrie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Hongrie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_musique",
+      "name": "Musique",
+      "description": "Musique · Hongrie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_nature",
+      "name": "Nature",
+      "description": "Nature · Hongrie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    },
+    {
+      "id": "hungary_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Hongrie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "hungary"
+      ]
+    }
+  ],
+  "questions": []
+}

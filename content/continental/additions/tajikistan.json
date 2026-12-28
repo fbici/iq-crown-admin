@@ -1,0 +1,124 @@
+{
+  "countryId": "tajikistan",
+  "continentId": "asia",
+  "status": "fiche",
+  "country": {
+    "id": "tajikistan",
+    "name": "Tadjikistan",
+    "countryCode": "TJ",
+    "continentId": "asia",
+    "capital": "Douchanbé",
+    "enabled": true,
+    "flagEmoji": "🇹🇯",
+    "color": 4283215696,
+    "categoryIds": [
+      "tajikistan_histoire",
+      "tajikistan_culture",
+      "tajikistan_gastronomie",
+      "tajikistan_sport",
+      "tajikistan_personnalites",
+      "tajikistan_musique",
+      "tajikistan_nature",
+      "tajikistan_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "tajikistan_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Tadjikistan",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_culture",
+      "name": "Culture",
+      "description": "Culture · Tadjikistan",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Tadjikistan",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_sport",
+      "name": "Sport",
+      "description": "Sport · Tadjikistan",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Tadjikistan",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_musique",
+      "name": "Musique",
+      "description": "Musique · Tadjikistan",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_nature",
+      "name": "Nature",
+      "description": "Nature · Tadjikistan",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    },
+    {
+      "id": "tajikistan_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Tadjikistan",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "tajikistan"
+      ]
+    }
+  ],
+  "questions": []
+}

@@ -1,0 +1,124 @@
+{
+  "countryId": "bulgaria",
+  "continentId": "europe",
+  "status": "fiche",
+  "country": {
+    "id": "bulgaria",
+    "name": "Bulgarie",
+    "countryCode": "BG",
+    "continentId": "europe",
+    "capital": "Sofia",
+    "enabled": true,
+    "flagEmoji": "🇧🇬",
+    "color": 4280191205,
+    "categoryIds": [
+      "bulgaria_histoire",
+      "bulgaria_culture",
+      "bulgaria_gastronomie",
+      "bulgaria_sport",
+      "bulgaria_personnalites",
+      "bulgaria_musique",
+      "bulgaria_nature",
+      "bulgaria_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "bulgaria_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Bulgarie",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_culture",
+      "name": "Culture",
+      "description": "Culture · Bulgarie",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Bulgarie",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_sport",
+      "name": "Sport",
+      "description": "Sport · Bulgarie",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Bulgarie",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_musique",
+      "name": "Musique",
+      "description": "Musique · Bulgarie",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_nature",
+      "name": "Nature",
+      "description": "Nature · Bulgarie",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    },
+    {
+      "id": "bulgaria_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Bulgarie",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "bulgaria"
+      ]
+    }
+  ],
+  "questions": []
+}

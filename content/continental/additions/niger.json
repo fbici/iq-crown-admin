@@ -1,0 +1,607 @@
+{
+  "countryId": "niger",
+  "continentId": "africa",
+  "status": "draft",
+  "questions": [
+    {
+      "category": "niger_sport",
+      "text": "En quelle année la Fédération Nigérienne de Football a-t-elle été affiliée à la FIFA ?",
+      "options": ["1964", "1957", "1971", "1980"],
+      "correctIndex": 0,
+      "explanation": "La fiche officielle du Niger sur le site de la CAF indique que la fédération nigérienne est affiliée à la FIFA depuis 1964.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/en/inside-caf/member-associations/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Qui préside la Fédération Nigérienne de Football (FENIFOOT) ?",
+      "options": ["Djibrilla Hima Hamidou", "Harouna Doula Gabde", "Issaka Adamou", "Moulaye Mahamane Oumarou"],
+      "correctIndex": 2,
+      "explanation": "La CAF indique que le président de la fédération nigérienne est Issaka Adamou, dont le siège est à Niamey.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/en/inside-caf/member-associations/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel est le surnom de la sélection nigérienne de football ?",
+      "options": ["Les Étalons", "Les Mena", "Les Aigles", "Les Étoiles du Sahel"],
+      "correctIndex": 1,
+      "explanation": "Sur sa fiche officielle du Niger pour le CHAN, la CAF indique que le surnom de la sélection est « The Mena », les Mena.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/caf-african-nations-championship/teams/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Que désigne le mot « Mena », surnom de la sélection du Niger ?",
+      "options": ["Le lion du Sahel", "L'aigle royal", "Le crocodile du Nil", "La gazelle dama"],
+      "correctIndex": 3,
+      "explanation": "Le Mena est le nom local de la plus grande gazelle africaine, la gazelle dama, animal totemique du pays.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.dzfoot.com/equipes-nationales/reportage-a-la-decouverte-du-niger-212257.html"
+    },
+    {
+      "category": "niger_sport",
+      "text": "En quelle année le Niger a-t-il disputé pour la première fois une phase finale de Coupe d'Afrique des nations ?",
+      "options": ["2012", "2006", "2013", "1998"],
+      "correctIndex": 0,
+      "explanation": "Selon la CAF, Harouna Doula a qualifié le Niger pour la première Coupe d'Afrique des nations de son histoire en 2012, au Gabon et en Guinée équatoriale.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/fr/championnat-dafrique-des-nations/teams/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Après 2012, quelle autre phase finale de Coupe d'Afrique des nations le Niger a-t-il disputée ?",
+      "options": ["2015", "2017", "2013", "2019"],
+      "correctIndex": 2,
+      "explanation": "Après sa première CAN en 2012, le Niger a disputé sa seconde phase finale en 2013, en Afrique du Sud.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.dzfoot.com/equipes-nationales/reportage-a-la-decouverte-du-niger-212257.html"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Avec quelles équipes le Niger a-t-il partagé son groupe à la CAN 2012 ?",
+      "options": ["Mali, Tunisie et Sénégal", "Gabon, Tunisie et Maroc", "Ghana, Cameroun et Guinée", "Nigeria, Zambie et Libye"],
+      "correctIndex": 1,
+      "explanation": "Le Niger a hérité du groupe C de la CAN 2012 avec le Gabon pays organisateur, la Tunisie et le Maroc.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.football.fr/can/le-niger-en-decouverte-107058.html"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Combien de points le Niger a-t-il totalisé à l'issue de la phase de poules de la CAN 2012 ?",
+      "options": ["1 point", "2 points", "3 points", "0 point"],
+      "correctIndex": 3,
+      "explanation": "Le Mena a terminé la poule de la CAN 2012 à zéro point, malgré des matchs serrés selon l'analyse de Rolland Courbis.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.dzfoot.com/equipes-nationales/reportage-a-la-decouverte-du-niger-212257.html"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Contre quelle équipe William Ngounou a-t-il marqué le seul but nigérien en phase finale de CAN ?",
+      "options": ["La Tunisie", "Le Gabon", "Le Maroc", "L'Égypte"],
+      "correctIndex": 0,
+      "explanation": "William Ngounou a inscrit face à la Tunisie le unique but du Niger en phase finale de CAN selon le bilan de DZfoot.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.dzfoot.com/equipes-nationales/reportage-a-la-decouverte-du-niger-212257.html"
+    },
+    {
+      "category": "niger_sport",
+      "text": "En quelle année le Niger a-t-il disputé pour la première fois le Championnat d'Afrique des nations (CHAN) ?",
+      "options": ["2009", "2014", "2011", "2016"],
+      "correctIndex": 2,
+      "explanation": "La CAF rappelle que Harouna Doula a permis au Niger de se qualifier pour son premier CHAN en 2011 au Soudan, où il est sorti en quart de finale.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/fr/championnat-dafrique-des-nations/teams/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel est le meilleur classement du Niger au Championnat d'Afrique des nations (CHAN) ?",
+      "options": ["Vainqueur", "4e place", "Finaliste", "3e place"],
+      "correctIndex": 1,
+      "explanation": "La fiche technique de la CAF indique que le meilleur classement du Niger au CHAN est la quatrième place, obtenue en 2022.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/fr/championnat-dafrique-des-nations/teams/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Contre quel pays le Niger s'est-il qualifié pour le CHAN 2024 après un 1-1 à l'aller et un 0-0 au retour ?",
+      "options": ["Le Ghana", "La Guinée", "Le Soudan", "Le Togo"],
+      "correctIndex": 3,
+      "explanation": "Le Niger a battu le Togo lors du dernier tour des qualifications du CHAN 2024 et s'est qualifié grâce à la règle des buts marqués à l'extérieur.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/fr/championnat-dafrique-des-nations/teams/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Qui a marqué le but de la victoire du Niger face au Cameroun (1-0) au CHAN 2022 ?",
+      "options": ["Abraham Agora", "Abdouramane Mohamed", "Ousseini Badamassi", "Ali Mohamed"],
+      "correctIndex": 2,
+      "explanation": "Ousseini Badamassi a marqué à la 69e minute le but qui a permis au Niger de terminer en tête de son groupe face au Cameroun au CHAN 2022.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cafonline.com/fr/championnat-dafrique-des-nations/teams/niger"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quelle est la meilleure performance du Niger en Coupe du monde des moins de 17 ans ?",
+      "options": ["Quart de finale en 2015", "Phase de groupes en 2019", "Finale en 2017", "Huitième de finale en 2017"],
+      "correctIndex": 3,
+      "explanation": "Selon la FIFA, le Niger n'a participé qu'à une seule Coupe du monde U-17, en 2017, où sa meilleure performance est un huitième de finale.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://inside.fifa.com/associations/NIG"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel est le stade à domicile de la sélection nigérienne ?",
+      "options": ["Le Stade Général Seyni Kountché", "Le Stade Municipal de Zinder", "Le Stade de Maradi", "Le Stade d'Agadez"],
+      "correctIndex": 0,
+      "explanation": "Le Stade Général Seyni Kountché de Niamey est le plus grand stade du Niger et le terrain à domicile de la sélection.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://ssfaonline.com/stadiums/stade-general-seyni-kountche"
+    },
+    {
+      "category": "niger_sport",
+      "text": "En quelle année le Stade Général Seyni Kountché de Niamey a-t-il été inauguré ?",
+      "options": ["1974", "1985", "1989", "1995"],
+      "correctIndex": 2,
+      "explanation": "Le Stade Général Seyni Kountché a été inauguré en 1989 : c'est le plus grand stade du Niger, avec une capacité annoncée de 35 000 places.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://ssfaonline.com/stadiums/stade-general-seyni-kountche"
+    },
+    {
+      "category": "niger_sport",
+      "text": "En quelle année le Niger a-t-il participé pour la première fois aux Jeux olympiques ?",
+      "options": ["1956", "1964", "1972", "1984"],
+      "correctIndex": 1,
+      "explanation": "Après la reconnaissance du Comité olympique nigérien par le CIO en 1964, le Niger a fait ses débuts olympiques à Tokyo en 1964.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/countries/NIG"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel sport pratiquait Issaka Daboré, seul athlète du Niger aux Jeux de Tokyo 1964 ?",
+      "options": ["L'athlétisme", "Le judo", "La lutte", "La boxe"],
+      "correctIndex": 3,
+      "explanation": "Issaka Daboré, boxeur, était le seul représentant du Niger en 1964, où il fut le premier olympien nigérien.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/athletes/4807"
+    },
+    {
+      "category": "niger_sport",
+      "text": "En quelle année le Niger a-t-il remporté sa première médaille olympique ?",
+      "options": ["1972", "1964", "1968", "1984"],
+      "correctIndex": 0,
+      "explanation": "Issaka Daboré a décroché en 1972 la première médaille olympique de l'histoire du Niger.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/athletes/4807"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Dans quelle épreuve Issaka Daboré a-t-il obtenu sa médaille de bronze olympique en 1972 ?",
+      "options": ["Le poids mouches", "Le poids plumes", "Le poids super-légers", "Le poids lourds"],
+      "correctIndex": 2,
+      "explanation": "Issaka Daboré a terminé troisième de l'épreuve de boxe des poids super-légers à Munich en 1972.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/athletes/4807"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Combien de médailles olympiques le Niger a-t-il remportées au total ?",
+      "options": ["Une médaille", "Deux médailles", "Trois médailles", "Aucune médaille"],
+      "correctIndex": 1,
+      "explanation": "Le bilan olympique du Niger s'élève à deux médailles : un bronze en boxe en 1972 et un argent en taekwondo en 2016.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/countries/NIG"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Combien d'athlètes nigériens ont participé aux Jeux olympiques de Tokyo en 2020 ?",
+      "options": ["Quatre athlètes", "Sept athlètes", "Cinq athlètes", "Neuf athlètes"],
+      "correctIndex": 1,
+      "explanation": "Ismaël Alhassane était le seul judoka parmi les sept athlètes nigériens qualifiés pour les Jeux de Tokyo.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://sportnewsafrica.com/articles/jo-2024-ismael-alhassane-vivre-les-jeux-avec-mon-frere-cest-incroyable"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Dans quelle discipline olympique le Niger a-t-il envoyé le plus d'athlètes ?",
+      "options": ["L'athlétisme", "La natation", "La boxe", "Le judo"],
+      "correctIndex": 0,
+      "explanation": "Selon Olympedia, l'athlétisme est la discipline où le Niger a aligné le plus d'athlètes aux Jeux, devant la boxe et la natation.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/countries/NIG"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quelle athlète nigérienne est devenue en 2022 la première championne d'Afrique de l'histoire du pays ?",
+      "options": ["Samira Awali", "Aminatou Seyni", "Haissa Ali Garba", "Rachida Mahamane"],
+      "correctIndex": 1,
+      "explanation": "Aminatou Seyni a remporté l'or sur 200 m aux Championnats d'Afrique 2022 à Saint-Pierre, devenant la première championne d'Afrique du Niger.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/championnat-dafrique-dathletisme-aminatou-seyni-du-niger-remporte-la-medaille-dor-sur-les-200-metres-et-largent-sur-les-100-metres"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel temps Aminatou Seyni a-t-elle réalisé sur 200 m au meeting d'Ostrava le 31 mai 2022 en devançant Allyson Felix ?",
+      "options": ["23 s 04", "22 s 21", "24 s 15", "21 s 05"],
+      "correctIndex": 1,
+      "explanation": "Aminatou Seyni a battu la septuple médaillée d'or olympique Allyson Felix au meeting d'Ostrava en mai 2022 avec 22 s 21 sur 200 m.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/championnat-dafrique-dathletisme-aminatou-seyni-du-niger-remporte-la-medaille-dor-sur-les-200-metres-et-largent-sur-les-100-metres"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel Nigerien a remporté la médaille d'argent en taekwondo lourds aux Jeux de Rio 2016 ?",
+      "options": ["Issaka Daboré", "Ismaël Alhassane", "Aminatou Seyni", "Razak Alfaga"],
+      "correctIndex": 3,
+      "explanation": "Razak Alfaga a décroché l'argent dans la catégorie des lourds en taekwondo à Rio en 2016, la deuxième médaille olympique du Niger.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.olympedia.org/countries/NIG"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel judoka nigérien fut le premier de son pays à se qualifier pour les Jeux olympiques ?",
+      "options": ["Ismaël Alhassane", "Ahmed Goumar", "Abdou Alassane", "Zakari Gourouza"],
+      "correctIndex": 2,
+      "explanation": "Ancien champion national et triple médaillé africain, Abdou Alassane fut le premier judoka nigérien qualifié pour les Jeux olympiques.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://sportnewsafrica.com/articles/jo-2024-ismael-alhassane-vivre-les-jeux-avec-mon-frere-cest-incroyable"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Combien de coureurs nigériens étaient engagés avec la sélection du Niger au Tour du Faso 2026 ?",
+      "options": ["Six coureurs", "Quatre coureurs", "Huit coureurs", "Cinq coureurs"],
+      "correctIndex": 0,
+      "explanation": "La liste officielle des partants du Tour du Faso 2026 comptait six coureurs sous les couleurs du Niger (dossards 101 à 106).",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.velo-club.net/actualites/tour-du-faso-2026-liste-partants-dossards"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quelle édition du Tour du Faso s'est déroulée du 30 octobre au 8 novembre 2026 ?",
+      "options": ["La 35e édition", "La 36e édition", "La 37e édition", "La 38e édition"],
+      "correctIndex": 2,
+      "explanation": "Le Tour du Faso 2026, disputé du 30 octobre au 8 novembre, était la 37e édition de la course, avec 84 coureurs et 15 formations.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.velo-club.net/actualites/tour-du-faso-2026-liste-partants-dossards"
+    },
+    {
+      "category": "niger_sport",
+      "text": "Quel coureur était le tenant du titre du Tour du Faso 2026 ?",
+      "options": ["Gustav Basson", "Paul Daumont", "Sam van de Mieroop", "Ranford Ampaw"],
+      "correctIndex": 1,
+      "explanation": "Le Burkinabè Paul Daumont, porteur du dossard numéro 1, était le tenant du titre du Tour du Faso 2026.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.velo-club.net/actualites/tour-du-faso-2026-liste-partants-dossards"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui a été le premier président du Niger après son indépendance en 1960 ?",
+      "options": ["Hamani Diori", "Seyni Kountché", "Mahamane Ousmane", "Ibrahim Baré Maïnassara"],
+      "correctIndex": 0,
+      "explanation": "Hamani Diori a été le premier président du Niger indépendant, en fonction du 26 juillet 1960 au 15 avril 1974.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://embassyofniger-usa.ne/presidents-du-niger"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année le président Hamani Diori a-t-il été renversé par un coup d'État ?",
+      "options": ["1970", "1974", "1980", "1976"],
+      "correctIndex": 1,
+      "explanation": "Le président Hamani Diori a été renversé en 1974 par le coup d'État du 15 avril mené par Seyni Kountché.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13944995"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui a pris le pouvoir à l'issue du coup d'État du 15 avril 1974 ?",
+      "options": ["Ibrahim Baré Maïnassara", "Ali Saibou", "Seyni Kountché", "Mamadou Tandja"],
+      "correctIndex": 2,
+      "explanation": "Le général Seyni Kountché a pris le pouvoir à l'issue du coup d'État du 15 avril 1974.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/38eme-anniversaire-de-la-disparition-du-general-seyni-kountche-un-officier-au-destin-singulier"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année le général Seyni Kountché est-il décédé ?",
+      "options": ["1985", "1989", "1983", "1987"],
+      "correctIndex": 3,
+      "explanation": "Le général Seyni Kountché est décédé le 10 novembre 1987.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/38eme-anniversaire-de-la-disparition-du-general-seyni-kountche-un-officier-au-destin-singulier"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Où le général Seyni Kountché est-il né ?",
+      "options": ["Fandou", "Zinder", "Agadez", "Maradi"],
+      "correctIndex": 0,
+      "explanation": "Seyni Kountché est né en 1931 à Damana Fandou, dans la localité de Filingué dans la région du Tillabéri.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/38eme-anniversaire-de-la-disparition-du-general-seyni-kountche-un-officier-au-destin-singulier"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui est devenu en 1993 le premier président du Niger élu au scrutin multipartite ?",
+      "options": ["Ali Saibou", "Mahamane Ousmane", "Mamadou Tandja", "Ibrahim Baré Maïnassara"],
+      "correctIndex": 1,
+      "explanation": "Mahamane Ousmane est devenu en 1993 le premier président du Niger élu démocratiquement au scrutin multipartite.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/onthisday/hi/dates/stories/april/9/newsid_2463000/2463927.stm"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel président nigérien a été assassiné le 9 avril 1999 ?",
+      "options": ["Mahamane Ousmane", "Mamadou Tandja", "Ibrahim Baré Maïnassara", "Ali Saibou"],
+      "correctIndex": 2,
+      "explanation": "Le président Ibrahim Baré Maïnassara a été assassiné le 9 avril 1999 lors d'un coup d'État.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://press.un.org/en/1999/19990409.sgsm6954.html"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année le colonel Ibrahim Baré Maïnassara a-t-il renversé Mahamane Ousmane ?",
+      "options": ["1993", "1995", "1997", "1996"],
+      "correctIndex": 3,
+      "explanation": "Le colonel Ibrahim Baré Maïnassara a renversé Mahamane Ousmane en janvier 1996.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.bbc.co.uk/news/world-africa-13944995"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quelle nigérienne est devenue en 1987 la première femme de son pays à entrer au gouvernement ?",
+      "options": ["Aïssata Moumouni", "Halima Maïnassara", "Djibo Fatouma", "Mariatou Ali"],
+      "correctIndex": 0,
+      "explanation": "Nommée secrétaire d'État à la santé publique le 20 novembre 1987, Aïssata Moumouni fut la première femme nigérienne à occuper un poste ministériel.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://nigerdiaspora.net/?catid=33&id=12622:hommage-a-feue-hadjia-aissata-moumouni&view=article"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui a dirigé la transition du Niger de février 2010 à avril 2011 ?",
+      "options": ["Seyni Kountché", "Salou Djibo", "Mahamane Ousmane", "Abdourahamane Tchiani"],
+      "correctIndex": 1,
+      "explanation": "Le général Salou Djibo a dirigé le Niger de février 2010 à avril 2011 à la tête de la transition.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.archontology.org/nations/niger/00_1958_td_s.php"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année Mahamadou Issoufou a-t-il quitté la présidence du Niger ?",
+      "options": ["2011", "2015", "2021", "2023"],
+      "correctIndex": 2,
+      "explanation": "Mahamadou Issoufou a présidé le Niger de 2011 à 2021, avant de céder la place à Mohamed Bazoum.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://embassyofniger-usa.ne/presidents-du-niger"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel président du Niger a été renversé par le coup d'État du 26 juillet 2023 ?",
+      "options": ["Mahamadou Issoufou", "Abdourahamane Tchiani", "Salou Djibo", "Mohamed Bazoum"],
+      "correctIndex": 3,
+      "explanation": "Le président Mohamed Bazoum a été renversé le 26 juillet 2023.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.archontology.org/nations/niger/00_1958_td_s.php"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel général est à la tête du Niger depuis le coup d'État de 2023 ?",
+      "options": ["Abdourahamane Tchiani", "Salou Djibo", "Seyni Kountché", "Ibrahim Daukoi"],
+      "correctIndex": 0,
+      "explanation": "Le général Abdourahamane Tchiani, à la tête du CNSP, dirige le Niger depuis le coup d'État de juillet 2023.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.archontology.org/nations/niger/00_1958_td_s.php"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui est devenu le 20 mai 1957 premier chef du gouvernement autonome du Niger ?",
+      "options": ["Boubou Hama", "Djibo Bakary", "Amadou Cissé", "Harouna Djibril"],
+      "correctIndex": 1,
+      "explanation": "Djibo Bakary est devenu le 20 mai 1957 le premier chef du gouvernement autonome du Niger.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://mjp.univ-perp.fr/constit/ne1959.htm"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel est le surnom de l'homme d'État nigérien Hama Amadou ?",
+      "options": ["Le baobab", "Le lion", "Le phénix", "Le foudre"],
+      "correctIndex": 2,
+      "explanation": "Hama Amadou, figure politique nigérienne, est surnommé « le phénix ».",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.dw.com/fr/niger-hama-amadou-phénix-décès-niamey/a-70592166"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année Hama Amadou est-il devenu pour la première fois Premier ministre du Niger ?",
+      "options": ["1991", "1993", "1999", "1995"],
+      "correctIndex": 3,
+      "explanation": "Hama Amadou a été Premier ministre pour la première fois de 1995 à 1996, sous la présidence de Mahamane Ousmane.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.dw.com/fr/niger-hama-amadou-phénix-décès-niamey/a-70592166"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année Idé Oumarou est-il élu secrétaire général de l'Organisation de l'unité africaine ?",
+      "options": ["1985", "1975", "1990", "1980"],
+      "correctIndex": 0,
+      "explanation": "Idé Oumarou a été élu secrétaire général de l'OUA le 20 juillet 1985 après sept scrutins.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.lesahel.org/ide-oumarou-5eme-secretaire-general-de-loua-hommage-posthume-a-un-fils-du-terroir"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quelle reine nigérienne a résisté en 1899 à la colonne française Voulet-Chanoine ?",
+      "options": ["Ousman dan Fodio", "Saraounia Mangou", "Seyni Kountché", "Djibo Bakary"],
+      "correctIndex": 1,
+      "explanation": "La reine Saraounia Mangou de Lougou a résisté à la colonne Voulet-Chanoine en 1899.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/fr/listesindicatives/5046"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel roman d'Abdoulaye Mamani met en scène la reine de Lougou ?",
+      "options": ["Le Fauve est déjà passé", "L'Aventure ambiguë", "Sarraouina", "Les Soleils des indépendances"],
+      "correctIndex": 2,
+      "explanation": "Sarraouina, publié en 1980, est le roman d'Abdoulaye Mamani consacré à la reine Saraounia Mangou.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cilf-litteratures-francophones.fr/pages/abdoulaye-mamani.html"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Comment le romancier nigérien Abdoulaye Mamani est-il mort en 1993 ?",
+      "options": ["D'une maladie", "D'une attaque cardiaque", "Dans un incendie", "Dans un accident de la route"],
+      "correctIndex": 3,
+      "explanation": "Abdoulaye Mamani est mort en 1993 dans un accident de la route survenu sur la route de Niamey.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.cilf-litteratures-francophones.fr/pages/abdoulaye-mamani.html"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui est devenu en 1929 le premier instituteur nigérien ?",
+      "options": ["Boubou Hama", "Djibo Bakary", "Idé Oumarou", "Ibrahim Issa"],
+      "correctIndex": 0,
+      "explanation": "Boubou Hama a obtenu son diplôme d'instituteur en 1929 et fut le premier instituteur nigérien.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://ricochet-jeunes.org/auteurs/boubou-hama"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "De quelle année à quelle année Boubou Hama a-t-il présidé l'Assemblée nationale du Niger ?",
+      "options": ["De 1960 à 1965", "De 1958 à 1974", "De 1946 à 1958", "De 1974 à 1982"],
+      "correctIndex": 1,
+      "explanation": "Boubou Hama a présidé l'Assemblée nationale à partir de 1958 et l'est resté jusqu'au coup d'État de 1974.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://ricochet-jeunes.org/auteurs/boubou-hama"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Combien de volumes compte l'ouvrage Contes et légendes du Niger de Boubou Hama ?",
+      "options": ["Trois volumes", "Cinq volumes", "Six volumes", "Quatre volumes"],
+      "correctIndex": 2,
+      "explanation": "Contes et légendes du Niger de Boubou Hama a été publié en six volumes (I à VI) aux éditions Présence Africaine.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://www.boubouhama.com/bibliographie"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel nom porte le musée national de Niamey depuis 2008 ?",
+      "options": ["Musée national du Niger", "Musée national Seyni Kountché", "Musée national Hamani Diori", "Musée national Boubou Hama"],
+      "correctIndex": 3,
+      "explanation": "Le musée national de Niamey a été rebaptisé Musée national Boubou Hama en 2008.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/patrimoine-pres-de-250-000-visiteurs-au-musee-national-boubou-hama-de-niamey-en-2025"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui est reconnu comme le premier écrivain nigérien ?",
+      "options": ["Ibrahim Issa", "Boubou Hama", "Abdoulaye Mamani", "Ousmane Sow"],
+      "correctIndex": 0,
+      "explanation": "Selon l'Agence de presse nigérienne, Ibrahim Issa est le journaliste et le premier écrivain nigérien.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://anp.ne/il-y-a-34-ans-que-disparaissait-le-journaliste-et-premier-ecrivain-nigerien-ibrahim-issa"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Qui est le premier agrégé de sciences physiques de l'Afrique francophone ?",
+      "options": ["Cheikh Anta Diop", "Abdou Moumouni Dioffo", "Souleymane Cissé", "Paul Nikiéma"],
+      "correctIndex": 1,
+      "explanation": "Abdou Moumouni Dioffo est devenu en 1956 le premier agrégé de sciences physiques de l'Afrique francophone.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://scienceetbiencommun.pressbooks.pub/educationmoumouni/back-matter/biographie-dabdou-moumouni-dioffo-%E2%80%89aime-souffre-potasse%E2%80%89"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quelle nigérienne est devenue directrice générale du CERMES en février 2017 ?",
+      "options": ["Aminatou Seyni", "Djibo Fatouma", "Halima Maïnassara", "Mariatou Ali"],
+      "correctIndex": 2,
+      "explanation": "Halima Maïnassara a été nommée en février 2017 première femme directrice générale du CERMES au Niger.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.pasteur.fr/fr/institut-pasteur/institut-pasteur-monde/actualites/halima-mainassara-enquetrice-terrain-directrice-du-cermes-au-niger"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année le musicien nigérien Mammane Sani a-t-il enregistré ses morceaux pour la Radio nationale du Niger ?",
+      "options": ["1975", "1981", "1972", "1978"],
+      "correctIndex": 3,
+      "explanation": "Mammane Sani a enregistré ses morceaux en 1978 pour la Radio nationale du Niger.",
+      "difficulty": 2,
+      "timeLimitSeconds": 30,
+      "source": "https://www.nova.fr/news/mammane-sani-dans-les-70s-la-musique-electronique-au-niger-18298-12-01-2018"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "Quel humoriste nigérien, de son vrai nom Mohamed Mustapha, est chroniqueur sur RFI ?",
+      "options": ["Mamane", "Idrissa", "Boubacar", "Soumana"],
+      "correctIndex": 0,
+      "explanation": "Mamane, humoriste et chroniqueur nigérien sur RFI, se nomme de son vrai nom Mohamed Mustapha.",
+      "difficulty": 1,
+      "timeLimitSeconds": 30,
+      "source": "https://www.seneweb.com/fr/news/Immigration/c-ur-ouvert-avec-mamane-chroniqueur-et-humoriste-sur-rfi-en-france-les-boulots-les-moins-valorisants-sont-laiss-s-aux-africains_n_22062.html"
+    },
+    {
+      "category": "niger_personnalites",
+      "text": "En quelle année le sultan Souleymane Dan Tanimoune a-t-il installé le siège du Damagaram à Birni, futur Zinder ?",
+      "options": ["1750", "1812", "1899", "1900"],
+      "correctIndex": 1,
+      "explanation": "En 1812, le sultan Souleymane Dan Tanimoune a installé le siège du sultanat du Damagaram à Birni, futur Zinder.",
+      "difficulty": 3,
+      "timeLimitSeconds": 30,
+      "source": "https://whc.unesco.org/fr/listesindicatives/5040"
+    }
+  ]
+}

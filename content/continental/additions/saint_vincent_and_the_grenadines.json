@@ -1,0 +1,124 @@
+{
+  "countryId": "saint_vincent_and_the_grenadines",
+  "continentId": "north_america",
+  "status": "fiche",
+  "country": {
+    "id": "saint_vincent_and_the_grenadines",
+    "name": "Saint-Vincent-et-les Grenadines",
+    "countryCode": "VC",
+    "continentId": "north_america",
+    "capital": "Kingstown",
+    "enabled": true,
+    "flagEmoji": "🇻🇨",
+    "color": 4293212469,
+    "categoryIds": [
+      "saint_vincent_and_the_grenadines_histoire",
+      "saint_vincent_and_the_grenadines_culture",
+      "saint_vincent_and_the_grenadines_gastronomie",
+      "saint_vincent_and_the_grenadines_sport",
+      "saint_vincent_and_the_grenadines_personnalites",
+      "saint_vincent_and_the_grenadines_musique",
+      "saint_vincent_and_the_grenadines_nature",
+      "saint_vincent_and_the_grenadines_geographie"
+    ]
+  },
+  "categories": [
+    {
+      "id": "saint_vincent_and_the_grenadines_histoire",
+      "name": "Histoire",
+      "description": "Histoire · Saint-Vincent-et-les Grenadines",
+      "color": 4293212469,
+      "icon": "",
+      "order": 0,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_culture",
+      "name": "Culture",
+      "description": "Culture · Saint-Vincent-et-les Grenadines",
+      "color": 4286141768,
+      "icon": "",
+      "order": 1,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_gastronomie",
+      "name": "Gastronomie",
+      "description": "Gastronomie · Saint-Vincent-et-les Grenadines",
+      "color": 4294938368,
+      "icon": "",
+      "order": 2,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_sport",
+      "name": "Sport",
+      "description": "Sport · Saint-Vincent-et-les Grenadines",
+      "color": 4280191205,
+      "icon": "",
+      "order": 3,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_personnalites",
+      "name": "Personnalités",
+      "description": "Personnalités · Saint-Vincent-et-les Grenadines",
+      "color": 4278238420,
+      "icon": "",
+      "order": 4,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_musique",
+      "name": "Musique",
+      "description": "Musique · Saint-Vincent-et-les Grenadines",
+      "color": 4288423856,
+      "icon": "",
+      "order": 5,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_nature",
+      "name": "Nature",
+      "description": "Nature · Saint-Vincent-et-les Grenadines",
+      "color": 4281236786,
+      "icon": "",
+      "order": 6,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    },
+    {
+      "id": "saint_vincent_and_the_grenadines_geographie",
+      "name": "Géographie",
+      "description": "Géographie · Saint-Vincent-et-les Grenadines",
+      "color": 4283215696,
+      "icon": "",
+      "order": 7,
+      "enabled": true,
+      "countryIds": [
+        "saint_vincent_and_the_grenadines"
+      ]
+    }
+  ],
+  "questions": []
+}
